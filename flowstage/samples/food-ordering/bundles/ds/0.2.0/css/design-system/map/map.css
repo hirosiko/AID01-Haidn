@@ -1,0 +1,41 @@
+/* Map (custom) · design system core · spec: spec.md
+   Bản đồ tĩnh (ảnh) + ghim giữa + marker. Kéo bản đồ là hành vi của màn, không nằm trong CSS này.
+   Chỉ dùng token --ds-* khai trong ../tokens/tokens.css.
+   Tham số runtime do màn gán trên từng marker: --ds-map-marker-x, --ds-map-marker-y (mặc định giữa khung).
+   State ép tĩnh khi đang kéo: .is-pressed */
+.ds-map {
+  position: relative; overflow: hidden; box-sizing: border-box;
+  width: 100%; height: 260px;
+  background: var(--ds-color-surface-container-high);
+  touch-action: none;
+}
+.ds-map--draggable { cursor: grab; }
+.ds-map--draggable:active, .ds-map--draggable.is-pressed { cursor: grabbing; }
+.ds-map--compact { height: 200px; }
+/* Ảnh: mặc định phủ kín khung, nền giữ chỗ khi ảnh chưa tải; màn ghi đè vị trí, kích thước khi cho kéo */
+.ds-map__image {
+  left: 0; top: 0; width: 100%; height: 100%; object-fit: cover;
+  background: var(--ds-color-surface-container-highest);
+}
+.ds-map__image { position: absolute; user-select: none; -webkit-user-drag: none; pointer-events: none; max-width: none; }
+/* Ghim chọn vị trí: đứng giữa bản đồ, đầu nhọn chạm tâm */
+.ds-map__pin {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%);
+  color: var(--ds-color-error); pointer-events: none;
+}
+.ds-map__pin svg, .ds-map__pin-icon { display: block; width: 44px; height: 44px; fill: currentColor; }
+/* Marker: điểm trên bản đồ theo dõi (quán, tài xế, nhà) */
+.ds-map__marker {
+  position: absolute; left: var(--ds-map-marker-x, 50%); top: var(--ds-map-marker-y, 50%); transform: translate(-50%, -50%);
+  display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: var(--ds-radius-full);
+  background: var(--ds-color-surface); color: var(--ds-color-primary);
+  box-shadow: var(--ds-elevation-2); pointer-events: none;
+}
+.ds-map__marker svg, .ds-map__marker-icon { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); fill: currentColor; }
+.ds-map__marker--moving { background: var(--ds-color-primary); color: var(--ds-color-on-primary); }
+.ds-map__marker--destination { background: var(--ds-color-error); color: var(--ds-color-on-error); }
+/* Chú thích địa chỉ dưới bản đồ */
+.ds-map__caption { padding: var(--ds-space-md) var(--ds-space-lg) var(--ds-space-xs); }
+.ds-map__street { font: var(--ds-type-title-medium); letter-spacing: var(--ds-type-title-medium-tracking); color: var(--ds-color-on-surface); }
+.ds-map__area { font: var(--ds-type-body-medium); letter-spacing: var(--ds-type-body-medium-tracking); color: var(--ds-color-on-surface-variant); }

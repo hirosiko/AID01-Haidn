@@ -1,0 +1,65 @@
+/* Icon button · design system 2food · spec: spec.md
+   Chỉ dùng token --ds-* khai trong ../tokens/tokens.css.
+   Class: .ds-icon-button + .ds-icon-button--<variant>; phần con .ds-icon-button__icon.
+   State ép tĩnh: .is-hover .is-focus .is-pressed .is-disabled .is-selected */
+.ds-icon-button {
+  position: relative; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  box-sizing: border-box; width: var(--ds-icon-button-size); height: var(--ds-icon-button-size);
+  padding: 0; margin: 0; border: 0; border-radius: var(--ds-icon-button-radius);
+  background: transparent; color: var(--ds-color-on-surface-variant); cursor: pointer;
+}
+/* Vùng chạm tối thiểu, lớn hơn container */
+.ds-icon-button::after {
+  content: ""; position: absolute; top: 50%; left: 50%;
+  width: var(--ds-size-touch-target); height: var(--ds-size-touch-target);
+  transform: translate(-50%, -50%);
+}
+.ds-icon-button::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: currentColor; opacity: 0; pointer-events: none;
+  transition: opacity var(--ds-motion-duration-short-2) var(--ds-motion-easing-standard);
+}
+.ds-icon-button:hover::before, .ds-icon-button.is-hover::before { opacity: var(--ds-state-hover-opacity); }
+.ds-icon-button:focus-visible::before, .ds-icon-button.is-focus::before { opacity: var(--ds-state-focus-opacity); }
+.ds-icon-button:active::before, .ds-icon-button.is-pressed::before { opacity: var(--ds-state-pressed-opacity); }
+.ds-icon-button:focus-visible, .ds-icon-button.is-focus {
+  outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring-color); outline-offset: var(--ds-focus-ring-offset);
+}
+.ds-icon-button__icon { width: var(--ds-icon-button-icon-size); height: var(--ds-icon-button-icon-size); fill: currentColor; flex: none; }
+
+/* Standard: toggle đã chọn đổi màu icon */
+.ds-icon-button[aria-pressed="true"], .ds-icon-button.is-selected { color: var(--ds-color-primary); }
+
+/* Filled */
+.ds-icon-button--filled { background: var(--ds-color-primary); color: var(--ds-color-on-primary); }
+.ds-icon-button--filled[aria-pressed="false"] { background: var(--ds-color-surface-container-highest); color: var(--ds-color-primary); }
+.ds-icon-button--filled[aria-pressed="true"], .ds-icon-button--filled.is-selected { background: var(--ds-color-primary); color: var(--ds-color-on-primary); }
+
+/* Tonal */
+.ds-icon-button--tonal { background: var(--ds-color-secondary-container); color: var(--ds-color-on-secondary-container); }
+.ds-icon-button--tonal[aria-pressed="false"] { background: var(--ds-color-surface-container-highest); color: var(--ds-color-on-surface-variant); }
+.ds-icon-button--tonal[aria-pressed="true"], .ds-icon-button--tonal.is-selected { background: var(--ds-color-secondary-container); color: var(--ds-color-on-secondary-container); }
+
+/* Outlined */
+.ds-icon-button--outlined { box-shadow: inset 0 0 0 var(--ds-icon-button-outline-width) var(--ds-color-outline); color: var(--ds-color-on-surface-variant); }
+.ds-icon-button--outlined[aria-pressed="true"], .ds-icon-button--outlined.is-selected { box-shadow: none; background: var(--ds-color-inverse-surface); color: var(--ds-color-inverse-on-surface); }
+
+/* Cỡ nhỏ: container nhỏ hơn 8px, vùng chạm giữ nguyên (dùng trong Quantity stepper) */
+.ds-icon-button--small { width: calc(var(--ds-icon-button-size) - var(--ds-space-sm)); height: calc(var(--ds-icon-button-size) - var(--ds-space-sm)); }
+.ds-icon-button--small .ds-icon-button__icon { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); }
+
+/* Disabled */
+.ds-icon-button:disabled, .ds-icon-button[aria-disabled="true"], .ds-icon-button.is-disabled {
+  cursor: default;
+  color: color-mix(in srgb, var(--ds-color-on-surface) calc(var(--ds-state-disabled-content-opacity) * 100%), transparent);
+}
+.ds-icon-button--filled:disabled, .ds-icon-button--filled[aria-disabled="true"], .ds-icon-button--filled.is-disabled,
+.ds-icon-button--tonal:disabled, .ds-icon-button--tonal[aria-disabled="true"], .ds-icon-button--tonal.is-disabled {
+  background: color-mix(in srgb, var(--ds-color-on-surface) calc(var(--ds-state-disabled-container-opacity) * 100%), transparent);
+}
+.ds-icon-button--outlined:disabled, .ds-icon-button--outlined[aria-disabled="true"], .ds-icon-button--outlined.is-disabled {
+  background: transparent;
+  box-shadow: inset 0 0 0 var(--ds-icon-button-outline-width) color-mix(in srgb, var(--ds-color-on-surface) calc(var(--ds-state-disabled-container-opacity) * 100%), transparent);
+}
+.ds-icon-button:disabled::before, .ds-icon-button[aria-disabled="true"]::before, .ds-icon-button.is-disabled::before { opacity: 0; }

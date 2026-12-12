@@ -1,0 +1,305 @@
+/* CSS của shell Flowstage. Sinh từ CSS của wireframe v6 (đổi tên class sang tiền tố fs-), rồi sửa tay từ đây.
+   Data: bundle contract 3, nạp qua registry → config → manifest.json (store.js).
+   v6 dựng theo việc chính: xem output, chọn một màn, thấy nó phải đúng điều gì, mở nguồn.
+   Control lấy từ Core: SegmentedControl (Flow, Prototype), Button, IconButton, Badge, Menu. Phần tự vẽ vì Core chưa có: dòng của cột trái, panel nổi.
+   Lệch với Core, chờ owner chốt: font Inter (owner đã chốt), bo góc panel 14 px (radius-md; Core để card dùng radius-lg). Panel kiểu glass đã bỏ ở 0.3.3. */
+:root { --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; --dw: 440; --dh: 956; --mark: var(--status-info-fg); --none: var(--status-warning-fg); }
+:root { --fs-duration-slow: 300ms; } /* đổi mode và canvas trượt (bảng Motion của EXPERIENCE.md, owner chọn); Core chưa có token 300 ms. JS đọc qua dur() ở store.js */
+@property --z { syntax: "<number>"; inherits: true; initial-value: 1; } /* zoom của canvas; đăng ký kiểu số để chuyển động cùng transform khi glide, nhãn frame nghịch scale theo nó */
+html, body { height: 100%; overflow: hidden; }
+button { font-family: inherit; }
+p { margin: 0; }
+[hidden] { display: none !important; }
+* { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.fs-tree:hover, .fs-pane:hover, .fs-doc table:hover, .fs-doc pre:hover { scrollbar-color: var(--border-strong) transparent; }
+.fs-mut { color: var(--text-secondary); }
+.fs-code { font: 400 12px/16px var(--font-sans); color: var(--text-secondary); }
+.ds-button:disabled { cursor: default; } .ds-button:disabled:active { transform: none; }
+.ds-button small { font: 400 12px/16px var(--font-sans); color: var(--text-secondary); }
+
+/* Nền: canvas phủ kín, mọi thứ khác nổi phía trên */
+.fs-stage { position: fixed; inset: 0; --wl: 264px; --wr: 340px; --wd: 480px; --pl: calc(var(--wl) + 24px); --pr: calc(var(--wr) + 24px); background-color: var(--bg-canvas); background-image: radial-gradient(var(--border-strong) 1px, transparent 1px); background-size: 20px 20px; }
+.fs-stage.fs-doc { --pr: calc(var(--wd) + 24px); } .fs-stage.fs-no-left { --pl: 12px; } .fs-stage.fs-no-right { --pr: 12px; }
+/* Kéo mép trong của panel để đổi bề rộng; bề rộng giữ lại cho lần mở sau */
+.fs-rz { top: 12px; bottom: 12px; width: 10px; z-index: 7; cursor: col-resize; } .fs-rz::after { content: ""; position: absolute; top: 24px; bottom: 24px; left: 4px; width: 2px; border-radius: 2px; background: transparent; transition: background var(--duration-base) var(--ease-out); }
+.fs-rz:hover::after, .fs-rzing .fs-rz.fs-on::after { background: var(--border-strong); }
+.fs-rz-l { left: calc(12px + var(--wl) - 5px); } .fs-rz-r { right: calc(var(--pr) - 12px - 5px); } .fs-no-left .fs-rz-l, .fs-no-right .fs-rz-r { display: none; }
+.fs-rzing, .fs-rzing * { transition: none !important; user-select: none; } .fs-rzing iframe { pointer-events: none; }
+.fs-float { position: absolute; z-index: 5; }
+.fs-panel, .fs-zoomc { background: var(--bg-surface); box-shadow: var(--shadow-ring), var(--shadow-sm); } /* đúng Core: bề mặt là bg-surface, cạnh là ring + shadow-sm; Core không có kính mờ */
+.fs-panel { border-radius: var(--radius-md); display: flex; flex-direction: column; overflow: hidden; }
+
+/* Hai panel: cùng một nút ẩn hiện (IconButton), cùng vị trí ở góc trên phía ngoài, đứng yên khi panel ẩn */
+.fs-ptog { top: 20px; z-index: 6; } .fs-ptog-l { left: 20px; } .fs-ptog-r { right: 20px; }
+.fs-left { top: 12px; left: 12px; bottom: 12px; width: var(--wl); } .fs-left { transition: transform var(--duration-base) var(--ease-out), opacity var(--duration-base) var(--ease-out), visibility 0s; } .fs-no-left .fs-left { transform: translateX(calc(-100% - 12px)); opacity: 0; visibility: hidden; transition-delay: 0s, 0s, var(--duration-base); }
+.fs-right { top: 12px; right: 12px; bottom: 12px; width: var(--wr); transition: width var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out), opacity var(--duration-base) var(--ease-out), visibility 0s; } .fs-right.is-doc { width: var(--wd); } .fs-no-right .fs-right { transform: translateX(calc(100% + 12px)); opacity: 0; visibility: hidden; transition-delay: 0s, 0s, 0s, var(--duration-base); }
+.fs-lh { display: flex; align-items: center; min-height: 48px; padding: 0 var(--space-4) 0 52px; }
+/* Về trang Home: cùng kiểu nút với nút ẩn panel, ở góc dưới trái của panel trái (chỗ của lối vào menu), đứng yên khi panel ẩn */
+.fs-ptog.fs-pback { top: auto; bottom: 20px; left: 20px; font: 700 14px/1 var(--font-sans); color: var(--text-primary); } /* chữ F: dấu hiệu của Flowstage, lối về trang Home */
+#left .fs-tree { padding-bottom: 52px; }
+.fs-lh-feature { display: inline-flex; align-items: center; gap: 6px; min-width: 0; flex: 0 1 auto; border: 0; background: transparent; padding: 0; color: var(--text-primary); text-align: left; }
+.fs-lh-feature:not(:disabled) { cursor: pointer; }
+.fs-lh-feature b { font: 600 14px/20px var(--font-sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fs-lh .ds-badge { flex: none; margin-left: var(--space-2); }
+
+/* Cột trái: danh sách flow; flow đang xem mở ra step liền nhau ("1. Tên"), rồi các branch ("A4 Tên") chia nhóm theo tài liệu */
+/* Cột trái dựng bằng Menu của Core (ds-menu__label, ds-menu__item): tên nhóm flow, rồi mọi flow; flow đang xem mở ra tại chỗ thành Main flow và từng kind của branch.
+   Không có đường kẻ chia phần: các phần cách nhau bằng khoảng trống. CSS riêng chỉ còn: chỗ đặt, cột mã rộng cố định, cắt chữ dài */
+.fs-tree { flex: 1; min-height: 0; overflow: auto; padding: 0 var(--space-2) var(--space-3); }
+.fs-tree .ds-menu__label:not(:first-child) { margin-top: var(--space-3); }
+.fs-row-code { flex: none; width: 24px; font-weight: 400; color: var(--text-secondary); }
+.fs-row-t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Chữ dài thì xuống dòng, không cắt (owner: không muốn phải hover mới đọc được); mã và mũi tên đứng ngang dòng đầu */
+.fs-tree .ds-menu__item { height: auto; min-height: var(--size-control-sm); padding-top: 6px; padding-bottom: 6px; align-items: flex-start; box-sizing: border-box; }
+.fs-tree .fs-row-t { white-space: normal; overflow: visible; }
+.fs-tree .ds-menu__shortcut { line-height: 20px; } .fs-tree .ds-menu__item > .ds-icon { margin-top: 2px; }
+.fs-row-in { font-weight: 400; } /* dòng con không thụt lề: mọi chữ trong cột trái thẳng một mép trái; flow đậm hơn, dòng con thường */
+.fs-tree .fs-cap.fs-row-in { margin-top: var(--space-2); }
+.fs-cap { text-transform: uppercase; letter-spacing: .04em; } /* nhãn chrome do shell in: viết hoa để tách khỏi tên lấy từ data */
+/* Flow đang xem mở ra kiểu accordion: dòng con luôn có trong DOM, chỉ trượt chiều cao (grid 0fr → 1fr) nên dòng bên dưới trượt mượt thay vì nhảy; mũi tên xoay thay vì đổi icon */
+.fs-kids { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--duration-base) var(--ease-out), visibility 0s linear var(--duration-base); }
+.fs-kids.is-open { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.fs-kids-in { min-height: 0; overflow: hidden; opacity: 0; transform: translateY(-4px); transition: opacity var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out); } /* dòng con hiện dần, trượt xuống 4 px */
+.fs-kids.is-open .fs-kids-in { opacity: 1; transform: none; }
+.fs-tree [data-flow] > .ds-icon { transition: transform var(--duration-base) var(--ease-out); }
+.fs-tree [data-flow][aria-expanded="true"] > .ds-icon { transform: rotate(90deg); }
+
+/* Thanh xem ở giữa trên vùng canvas không bị panel che; zoom ở góc dưới phải vùng đó */
+.fs-bar { left: calc(var(--pl) + (100% - var(--pl) - var(--pr)) / 2); top: 20px; transform: translateX(-50%); display: flex; align-items: center; gap: var(--space-2); white-space: nowrap; transition: left var(--duration-base) var(--ease-out); }
+.fs-zoomc { left: auto; right: calc(var(--pr) + 8px); top: auto; bottom: 20px; transform: none; gap: 0; padding: var(--space-1); border-radius: var(--radius-full); transition: right var(--duration-base) var(--ease-out); }
+/* Toolbar giữa trên nằm trong .fs-barbox, rộng đúng bằng vùng canvas giữa hai panel (cùng --pl, --pr với phần còn lại). Chữ dễ đọc hơn icon nên giữ chữ; chỉ khi toolbar không còn vừa (main.js đo, thêm class fs-tight) thì nút device bỏ tên và kích thước, còn icon điện thoại */
+.fs-barbox { position: absolute; z-index: 5; top: 20px; left: var(--pl); right: var(--pr); display: flex; justify-content: center; pointer-events: none; transition: left var(--duration-base) var(--ease-out), right var(--duration-base) var(--ease-out); }
+#bar { pointer-events: auto; transform: none; } /* .fs-bar cũ tự căn giữa bằng left + translate; giờ .fs-barbox căn giữa */
+.fs-ico { display: none; }
+.fs-tight #b-device .fs-lbl, .fs-tight #b-device > .ds-icon { display: none; }
+.fs-tight #b-device .fs-ico { display: inline-grid; place-items: center; }
+.fs-tight #b-device { width: var(--size-control-sm); padding: 0; justify-content: center; }
+/* Cụm zoom là một ô duy nhất (như Figma): control bên trong phẳng, chỉ hover mới có nền */
+.fs-zoomc .ds-icon-button, .fs-zoomc .ds-button { background: transparent; box-shadow: none; transition: background var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out); }
+.fs-zoomc .ds-icon-button:hover, .fs-zoomc .ds-button:hover { background: var(--bg-overlay-hover); }
+#z-pct { min-width: 36px; padding: 0 var(--space-1); justify-content: center; } /* số % sát hai nút −/+: khoảng từ icon tới chữ ≈ 13–15px, gần bằng khoảng từ icon tới mép cụm (12px) */
+.fs-zoomc .ds-button[data-z="fit"] { padding: 0 var(--space-2); }
+.fs-tip { position: fixed; z-index: 30; max-width: 340px; padding: 4px 8px; border-radius: 6px; background: var(--accent-default); color: var(--text-on-accent); font: 500 12px/16px var(--font-sans); pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fs-pop { position: fixed; z-index: 20; min-width: 240px; animation: pop-in var(--duration-base) var(--ease-out); }
+@keyframes pop-in { from { opacity: 0; transform: translateY(4px); } }
+.fs-pop .fs-slot { width: 16px; flex: none; display: inline-grid; padding-top: 0; } /* bỏ padding-top 36px của .fs-slot (ô trống trên canvas) */
+.fs-err { left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 480px; text-align: center; color: var(--status-danger-fg); }
+
+/* Canvas (mode Flow). Mỗi flow một khung: hàng trên là luồng chính có mũi tên; dưới đó mỗi kind của branch một dải có nhãn (Alternative flow, Exception flow), frame xếp theo hàng, mỗi frame kèm mã branch;
+   state không thuộc step hay branch nào nằm ở một khung riêng cạnh flow, mỗi screen một hàng mang tên screen */
+.fs-canvas { position: absolute; inset: 0; cursor: grab; }
+.fs-world.fs-glide { transition: transform var(--fs-duration-slow) var(--ease-out), --z var(--fs-duration-slow) var(--ease-out); } /* chỉ khi shell tự đưa canvas đi (chọn dòng, Fit, nút zoom); kéo và cuộn thì không */ .fs-canvas.fs-drag { cursor: grabbing; }
+.fs-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; --lk: max(var(--z), 0.7); --s: .42; --fw: calc(var(--dw) * var(--s) * 1px); --fh: calc(var(--dh) * var(--s) * 1px); padding: 24px; width: max-content; display: flex; align-items: flex-start; gap: 32px; }
+.fs-flow { flex: none; padding: 28px; border-radius: 28px; background: color-mix(in srgb, var(--text-primary) 4%, transparent); }
+.fs-flow-h { display: flex; gap: var(--space-2); align-items: baseline; margin-bottom: var(--space-12); font: 600 20px/28px var(--font-sans); letter-spacing: -0.01em; }
+.fs-map { display: flex; align-items: flex-start; gap: 56px; }
+.fs-col, .fs-fr { --fw: calc(var(--dw) * var(--s) * 1px); --fh: calc(var(--dh) * var(--s) * 1px); } /* tính lại theo --dw, --dh của từng frame (device của state, G4) */
+.fs-col { position: relative; flex: none; display: flex; flex-direction: column; gap: 36px; width: var(--fw); }
+.fs-col .fs-top { min-height: calc(var(--fh) + 36px); }
+
+.fs-rest { display: flex; flex-wrap: wrap; gap: 36px 56px; max-width: calc(var(--cols, 4) * (var(--fw) + 56px)); }
+.fs-band-h { min-height: 24px; margin: 40px 0 var(--space-12); font: 600 16px/24px var(--font-sans); color: var(--text-secondary); }
+.fs-grp + .fs-grp { margin-top: 56px; }
+.fs-fr, .fs-slot { position: relative; padding-top: 36px; } /* chỗ cho nhãn phía trên device */
+.fs-fr { cursor: pointer; width: var(--fw); }
+/* Nhãn frame: từ zoom 70% trở lên cỡ cố định trên màn hình như Figma (nghịch scale theo zoom), hiện đủ tên (xuống dòng, không cắt bằng …) trong bề rộng của cột (frame cộng khoảng hở tới frame bên cạnh), mọc lên phía trên frame. Dưới 70% nhãn co theo canvas và sát frame (--lk giữ 0.7), một dòng cắt bằng …: zoom nhỏ không cần đọc tên, chỉ còn vệt mờ */
+.fs-fr-name { position: absolute; left: 0; bottom: calc(100% - 36px + 13px * var(--s) + 12px / var(--lk)); width: calc((var(--fw) + 56px) * var(--lk) - 8px); display: flex; align-items: flex-start; transform-origin: 0 100%; transform: scale(calc(1 / var(--lk))); font: 500 12px/16px var(--font-sans); color: var(--text-primary); }
+.fs-nm { transition: background var(--duration-base) var(--ease-out), color var(--duration-base) var(--ease-out); display: block; box-sizing: border-box; min-width: 0; flex: 0 1 auto; padding: 4px var(--space-2); margin-left: calc(var(--space-2) * -1); border-radius: 12px; overflow-wrap: anywhere; }
+.fs-nm-t { color: var(--text-secondary); }
+.fs-world[data-lab="line"] .fs-nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* zoom thấp: một dòng, cắt bằng … (canvas.js đặt data-lab) */
+.fs-bcode { flex: none; margin-right: var(--space-2); padding: 4px 0; font: 500 12px/16px var(--font-sans); color: var(--text-secondary); } .fs-bcode.fs-exception { color: var(--status-danger-fg); }
+.fs-bcode + .fs-nm { margin-left: 0; }
+.fs-fr.is-sel .fs-fr-name .fs-nm { background: var(--accent-default); color: var(--text-on-accent); }
+.fs-world .fs-fr .fs-fr-view { outline: calc(2px / var(--z, 1)) solid transparent; outline-offset: calc(13px * var(--s) + 2px / var(--z, 1)); transition: outline-color var(--duration-base) var(--ease-out); } .fs-world .fs-fr.is-sel .fs-fr-view { outline-color: var(--text-primary); } /* selection của frame: viền kiểu focus ring của Core quanh device, cộng pill tên */
+.fs-fr.is-sel .fs-nm-t { color: inherit; opacity: .7; }
+.fs-fr-warn { margin-left: var(--space-2); flex: none; }
+.fs-fr-audio { flex: none; display: inline-flex; padding: 4px 0; margin-left: var(--space-1); color: var(--text-secondary); cursor: default; } /* icon loa của audio note: cao bằng dòng chữ của nhãn, không co khi tên bị cắt */
+.fs-d-pre { white-space: pre-line; }
+.fs-d-ctxb { max-width: 100%; margin-top: var(--space-1); } .fs-d-ctxb .fs-row-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fs-cell.fs-slot { cursor: pointer; }
+.fs-cell.fs-slot .fs-fr-view { background: transparent; box-shadow: none; border: 2px dashed var(--border-strong); box-sizing: border-box; }
+.fs-cell.fs-slot .fs-fr-view::before, .fs-cell.fs-slot .fs-fr-view::after { display: none; }
+.fs-cell.fs-slot.is-sel .fs-fr-view { border-color: var(--accent-default); }
+
+/* Device mockup: kích thước thật rồi thu nhỏ theo --s */
+.fs-fr-view { width: calc(var(--dw) * var(--s) * 1px); height: calc(var(--dh) * var(--s) * 1px); border-radius: calc(58px * var(--s)); background: #fff; box-shadow: 0 0 0 calc(3px * var(--s)) #3a3a3c, 0 0 0 calc(12px * var(--s)) #0a0a0a, 0 0 0 calc(13px * var(--s)) #4a4a4e, var(--shadow-sm); position: relative; }
+.fs-fr-view::before, .fs-fr-view::after { content: ""; position: absolute; width: calc(4px * var(--s)); background: #1c1c1e; border-radius: 2px; }
+.fs-fr-view::before { left: calc(-16px * var(--s)); top: 22%; height: 9%; box-shadow: 0 calc(110px * var(--s)) 0 #1c1c1e; }
+.fs-fr-view::after { right: calc(-16px * var(--s)); top: 30%; height: 13%; }
+.fs-dev { position: absolute; left: 0; top: 0; width: calc(var(--dw) * 1px); height: calc(var(--dh) * 1px); transform: scale(var(--s)); transform-origin: 0 0; border-radius: 58px; overflow: hidden; background: #fff; }
+.fs-dev iframe { width: 100%; height: 100%; border: 0; display: block; }
+.fs-canvas .fs-dev iframe { pointer-events: none; }
+.fs-sb { position: absolute; left: 0; right: 0; top: 0; height: 62px; display: flex; align-items: center; justify-content: space-between; padding: 6px 36px 0 52px; font: 600 17px/22px -apple-system, "SF Pro Text", var(--font-sans); color: #000; pointer-events: none; }
+.fs-sb svg { height: 13px; display: block; } .fs-sb-r { display: flex; align-items: center; gap: 7px; }
+.fs-island { position: absolute; left: 50%; top: 14px; width: 124px; height: 36px; margin-left: -62px; border-radius: 20px; background: #000; pointer-events: none; }
+.fs-android .fs-island { width: 14px; height: 14px; margin-left: -7px; top: 22px; border-radius: 50%; }
+.fs-android .fs-sb { padding: 6px 28px 0; font: 500 15px/20px Roboto, var(--font-sans); }
+.fs-hi { position: absolute; left: 50%; bottom: 9px; width: 144px; height: 5px; margin-left: -72px; border-radius: 3px; background: #000; opacity: .9; pointer-events: none; }
+/* Hướng và tablet (FR-64; số đo: product/specs/spec-device-frames/frame-geometry.md). fs-land: kích thước đang chọn rộng hơn cao, như máy xoay ngược chiều kim đồng hồ: island sang cạnh trái, ẩn status bar, nút cạnh sang cạnh trên và dưới. Vùng screen luôn bằng kích thước đã khai; viền nằm ngoài */
+.fs-land .fs-sb { display: none; }
+.fs-land .fs-island { left: 14px; top: 50%; width: 36px; height: 124px; margin: -62px 0 0; }
+.fs-land .fs-fr-view::before { left: 22%; top: auto; bottom: calc(-16px * var(--s)); width: 9%; height: calc(4px * var(--s)); box-shadow: calc(110px * var(--s)) 0 0 #1c1c1e; }
+.fs-land .fs-fr-view::after { left: 30%; right: auto; top: calc(-16px * var(--s)); width: 13%; height: calc(4px * var(--s)); }
+.fs-tablet .fs-fr-view { border-radius: calc(18px * var(--s)); box-shadow: 0 0 0 calc(2px * var(--s)) #3a3a3c, 0 0 0 calc(20px * var(--s)) #0a0a0a, 0 0 0 calc(21px * var(--s)) #4a4a4e, var(--shadow-sm); }
+.fs-tablet .fs-dev { border-radius: 18px; }
+.fs-tablet .fs-island, .fs-tablet .fs-fr-view::before { display: none; }
+.fs-tablet .fs-sb, .fs-tablet.fs-land .fs-sb { display: flex; height: 24px; padding: 0 20px; font: 600 12px/16px -apple-system, "SF Pro Text", var(--font-sans); }
+.fs-tablet .fs-sb svg { height: 10px; } .fs-tablet .fs-sb-r { gap: 5px; }
+.fs-tablet .fs-hi { bottom: 8px; width: 200px; margin-left: -100px; }
+.fs-tablet .fs-fr-view::after { left: auto; right: 10%; top: calc(-24px * var(--s)); width: 6%; height: calc(4px * var(--s)); }
+.fs-tablet.fs-land .fs-fr-view::after { left: calc(-24px * var(--s)); right: auto; top: 10%; width: calc(4px * var(--s)); height: 6%; }
+
+/* Mode Prototype: một frame, tên đặt như ở Flow và không dùng kiểu selected */
+.fs-proto { position: absolute; inset: 0; padding: 72px var(--pr) 24px var(--pl); display: flex; align-items: center; justify-content: center; transition: padding var(--duration-base) var(--ease-out); }
+.fs-proto .fs-fr { cursor: default; width: calc(var(--dw) * var(--s) * 1px); } /* bề rộng đúng bằng device để device luôn ở tâm; nhãn tên là phần tử absolute nên tên dài không nới khung */
+.fs-proto .fs-fr-name { bottom: calc(100% - 36px + 13px * var(--s) + 16px); left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - var(--pl) - var(--pr) - 32px); justify-content: center; text-align: center; } /* hiện đủ tên, rộng tới hết vùng canvas rồi mới xuống dòng; căn giữa device */
+.fs-proto .fs-fr-name .fs-nm { margin-left: 0; }
+.fs-proto .fs-fr.is-sel .fs-fr-name .fs-nm { background: transparent; color: inherit; }
+.fs-proto .fs-fr.is-sel .fs-nm-t { color: var(--text-secondary); opacity: 1; }
+
+/* Lớp Source kiểu Inspect: rê chuột vào phần tử mới hiện khung và tên đoạn tài liệu; phần tử thiếu Source luôn hiện */
+.fs-ov { position: absolute; left: 0; top: 0; width: calc(var(--dw) * 1px); height: calc(var(--dh) * 1px); transform: scale(var(--s)); transform-origin: 0 0; --k: calc(var(--s) * var(--z, 1)); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity var(--duration-base) var(--ease-out), visibility 0s linear var(--duration-base); } .fs-src-on .fs-ov { opacity: 1; visibility: visible; transition-delay: 0s; } /* nằm ngoài .fs-dev để số ở sát mép không bị device cắt */
+/* Lớp Spec: mọi phần tử khoanh nét đứt mờ như nhau, kèm số; số ứng với danh sách ở panel phải. Phần tử không có trong tài liệu: số màu warning */
+.fs-bx { position: absolute; border-radius: 6px; pointer-events: auto; cursor: pointer; outline: calc(1px / var(--k)) dashed color-mix(in srgb, var(--text-primary) 35%, transparent); outline-offset: 1px; }
+.fs-bx:hover, .fs-bx.is-hot { outline-style: solid; outline-color: var(--text-primary); background: color-mix(in srgb, var(--text-primary) 8%, transparent); }
+/* Số trên frame cùng kiểu Badge của Core như ở panel phải: nền sáng, viền; cỡ đứng yên khi zoom. Rê vào mới tô đặc */
+.fs-bx i { position: absolute; top: calc(-9px / var(--k)); left: calc(-9px / var(--k)); min-width: calc(18px / var(--k)); height: calc(18px / var(--k)); padding: 0 calc(4px / var(--k)); box-sizing: border-box; border-radius: var(--radius-full); background: var(--bg-surface-raised); color: var(--text-primary); box-shadow: inset 0 0 0 calc(1px / var(--k)) var(--border-strong); font: 600 calc(11px / var(--k))/calc(18px / var(--k)) var(--font-sans); font-style: normal; text-align: center; }
+.fs-bx:hover i, .fs-bx.is-hot i, .fs-sp.is-hot .fs-sp-n { background: var(--accent-default); color: var(--text-on-accent); box-shadow: none; }
+.fs-bx.fs-none i, .fs-sp-n.fs-none { background: var(--status-warning-bg); color: var(--status-warning-fg); box-shadow: none; }
+.fs-sp-n { flex: none; width: 24px; padding: 0; justify-content: center; margin-top: 0; }
+#pane-main .ds-menu__item.fs-sp { height: auto; min-height: var(--size-control-sm); padding: 6px var(--space-2); margin: 0 calc(var(--space-2) * -1); align-items: flex-start; font-weight: 400; }
+#pane-main .fs-sp .fs-row-t { white-space: normal; } .fs-sp.is-hot { background: var(--bg-overlay-hover); } .fs-sp.fs-none { cursor: default; }
+
+/* Panel phải: hai pane trượt ngang (frame đang chọn ↔ tài liệu gốc) */
+.fs-track { flex: 1; min-height: 0; display: flex; width: 200%; transition: transform var(--duration-base) var(--ease-out); } .is-doc .fs-track { transform: translateX(-50%); }
+.fs-pane { width: 50%; overflow: auto; padding: var(--space-4); box-sizing: border-box; transition: opacity var(--duration-base) var(--ease-out); }
+.fs-right:not(.is-doc) #pane-doc, .fs-right.is-doc #pane-main { opacity: 0; pointer-events: none; }
+/* Panel phải dựng bằng Core: chữ theo ds-text, mỗi acceptance criteria một Card kèm Badge mã và Button mở Source. CSS riêng chỉ còn khoảng cách */
+#pane-main { padding: var(--space-4) var(--space-4) var(--space-5); color: var(--text-primary); }
+#pane-main > :nth-child(-n+2) { padding-right: 44px; } /* tên screen và state cùng hàng với nút thu gọn panel */
+#pane-main p, #pane-main h1 { margin: 0; }
+.fs-d-sec { color: var(--text-secondary); }
+.fs-d-ctx { display: flex; margin-top: var(--space-3) !important; }
+.fs-d-ctx + .fs-d-ctx { margin-top: var(--space-1) !important; }
+.fs-d-gap { margin-top: var(--space-4) !important; }
+#pane-main .ds-menu__label { padding-left: 0; margin-top: var(--space-5); }
+.fs-d-card { margin-top: var(--space-2); padding: var(--space-4); border-radius: var(--radius-md); }
+.fs-d-card-f { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+.fs-d-card-f .ds-button { margin-left: auto; text-transform: uppercase; }
+.fs-d-nav { display: flex; gap: var(--space-2); margin-top: var(--space-5); }
+.fs-link { border: 0; background: transparent; padding: 0; color: var(--text-secondary); font: 500 12px/16px var(--font-sans); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; } .fs-link:hover { color: var(--text-primary); }
+.fs-srow { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: var(--size-control-sm); padding: 6px var(--space-2); margin: 0 calc(var(--space-2) * -1); box-sizing: content-box; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-primary); font: 400 14px/20px var(--font-sans); text-align: left; }
+button.fs-srow { cursor: pointer; } button.fs-srow:hover { background: var(--bg-overlay-hover); }
+.fs-srow-d { flex: none; min-width: 32px; max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 11px/16px var(--font-sans); color: var(--text-secondary); } /* id của doc dài ngắn tuỳ project */
+.fs-srow-t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fs-srow.fs-none { color: var(--none); } .fs-srow.fs-none .fs-srow-d { color: var(--none); } .fs-srow .fs-mut { flex: none; font-size: 12px; }
+.fs-chips { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+button.ds-badge { border: 0; cursor: pointer; font-family: inherit; max-width: 100%; } button.ds-badge:hover { background: var(--bg-surface); } button.ds-badge:disabled { cursor: default; }
+button.ds-badge span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-badge.is-here { background: var(--accent-default); color: var(--text-on-accent); box-shadow: none; }
+.fs-rh b { display: block; font: 600 16px/24px var(--font-sans); } .fs-rh p { font: 400 12px/16px var(--font-sans); color: var(--text-secondary); margin-top: 2px; }
+.fs-doc-head { display: flex; flex-direction: column; gap: var(--space-2); position: sticky; top: calc(var(--space-4) * -1); z-index: 2; margin: calc(var(--space-4) * -1) calc(var(--space-4) * -1) var(--space-4); padding: var(--space-2) 56px var(--space-2) var(--space-3); background: var(--bg-surface); }
+.fs-doc-row { display: flex; align-items: center; gap: var(--space-2); min-height: 40px; }
+.fs-doc { font-size: 14px; line-height: 22px; }
+.fs-doc h1, .fs-doc h2 { font: 600 20px/28px var(--font-sans); letter-spacing: -0.01em; margin: var(--space-6) 0 var(--space-3); }
+.fs-doc h3, .fs-doc h4 { font: 600 16px/24px var(--font-sans); margin: var(--space-5) 0 var(--space-2); }
+.fs-doc p, .fs-doc li { margin: 0 0 var(--space-2); }
+.fs-doc p, .fs-doc h1, .fs-doc h2, .fs-doc h3, .fs-doc h4 { padding: 2px 6px; margin-left: -6px; border-radius: 6px; }
+.fs-doc ul, .fs-doc ol { padding-left: 20px; margin: 0 0 var(--space-2); }
+.fs-doc table { display: block; overflow-x: auto; border-collapse: collapse; margin: 0 0 var(--space-3); font-size: 12px; line-height: 18px; }
+.fs-doc th, .fs-doc td { padding: 6px 8px; border: 1px solid var(--border-subtle); vertical-align: top; text-align: left; min-width: 64px; }
+.fs-doc th { color: var(--text-secondary); font-weight: 500; }
+.fs-doc pre { overflow-x: auto; padding: var(--space-3); border-radius: var(--radius-sm); background: var(--bg-surface-sunken); font: 12px/18px ui-monospace, Menlo, monospace; }
+.fs-doc-chart { margin: 0 0 var(--space-3); padding: var(--space-3); border-radius: var(--radius-sm); background: var(--bg-surface-raised); box-shadow: var(--shadow-ring); overflow-x: auto; text-align: center; }
+.fs-doc-chart svg { max-width: 100%; height: auto; }
+.fs-doc code { font: 12px ui-monospace, Menlo, monospace; }
+.fs-doc .fs-hl { background: var(--status-warning-bg); box-shadow: -3px 0 0 var(--status-warning-fg); } .fs-doc tr.fs-hl td { background: var(--status-warning-bg); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+[data-motion="off"] *, [data-motion="off"] *::before, [data-motion="off"] *::after { transition: none !important; animation: none !important; } /* store.js đặt khi không có motion: prefers-reduced-motion, tab ẩn, trang không được vẽ (AD-17) */
+
+/* Khung device theo `frame` của device (AD-10): phone có viền máy và status bar; browser, none và page là khung phẳng. Class fs-frame-flat đặt trên từng frame (device của state), trên ô trống theo device mặc định, trên ảnh thẻ ở Home */
+.fs-frame-flat .fs-fr-name { bottom: calc(100% - 36px + 12px / var(--lk)); } /* khung phẳng không có bezel */
+.fs-proto .fs-frame-flat .fs-fr-name { bottom: calc(100% - 36px + 16px); }
+.fs-tablet .fs-fr-name { bottom: calc(100% - 36px + 21px * var(--s) + 12px / var(--lk)); } /* bezel tablet dày 21 */
+.fs-proto .fs-tablet .fs-fr-name { bottom: calc(100% - 36px + 21px * var(--s) + 16px); }
+.fs-frame-flat .fs-fr-view { border-radius: calc(8px * var(--s)); box-shadow: var(--shadow-ring), var(--shadow-sm); }
+.fs-frame-flat .fs-fr-view::before, .fs-frame-flat .fs-fr-view::after, .fs-frame-flat .fs-sb, .fs-frame-flat .fs-island, .fs-frame-flat .fs-hi { display: none; }
+.fs-frame-flat .fs-dev { border-radius: 8px; }
+.fs-world .fs-fr.fs-frame-flat .fs-fr-view { outline-offset: calc(2px / var(--z, 1)); }
+.fs-dev img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top; }
+.fs-err { white-space: pre-line; }
+
+/* ===== THỬ NGHIỆM 2026-11-30 (Hirosi): bớt nổi, bề mặt phẳng. Muốn về như cũ thì xoá cả khối này (hoặc git revert commit 0.3.2). =====
+   Lệch Core, chờ owner chốt: Core để nút và card nổi (bg-surface-raised, shadow). Ở đây dùng bg-canvas làm nền phẳng; nếu giữ thì thêm token riêng ở artifact Core. */
+.fs-ptog { background: var(--bg-canvas); box-shadow: none; } /* nút thu/mở hai panel */
+.fs-ptog:hover { background: var(--bg-track); }
+.fs-no-left .fs-ptog-l, .fs-no-right .fs-ptog-r { box-shadow: inset 0 0 0 1px var(--border-strong); } /* panel đã thu: nút nằm trên canvas cùng màu nên cần nét viền, cùng kiểu Button ghost của Core */
+.fs-d-card { background: var(--bg-canvas); box-shadow: none; } /* ô acceptance criteria ở panel phải */
+/* Phần tử trong ô xám phân cấp lại: badge là nhãn tĩnh nên chỉ có stroke; button là thứ bấm được nên có nền như đang hover (tối hơn ô, không sáng hơn) */
+.fs-d-card .ds-badge { background: transparent; box-shadow: inset 0 0 0 1px var(--border-strong); }
+.fs-d-card button.ds-badge:hover { background: var(--bg-overlay-hover); }
+.fs-d-card .ds-button { background: var(--bg-overlay-hover); box-shadow: none; }
+.fs-d-card .ds-button:hover { background: color-mix(in srgb, var(--text-primary) 10%, transparent); }
+
+/* Trang Home: phủ kín stage. Sidebar project dùng lại panel trái (fs-panel, fs-left, fs-tree, Menu của Core); bên phải là lưới thẻ feature.
+   Thẻ: ảnh là device thu nhỏ (dùng lại fs-fr-view, fs-dev với --s riêng), tên feature, id version. */
+.fs-home { position: absolute; inset: 0; z-index: 30; background-color: var(--bg-canvas); }
+.fs-home-side .fs-tree { padding-top: var(--space-3); }
+.fs-home-main { position: absolute; top: 0; bottom: 0; right: 0; left: calc(var(--wl) + 24px); overflow: auto; padding: var(--space-6) var(--space-8) var(--space-12) var(--space-6); }
+.fs-home-h { margin: 0 0 var(--space-5); font: 600 20px/28px var(--font-sans); color: var(--text-primary); }
+.fs-home-err { white-space: pre-line; color: var(--status-danger-fg); font: 400 14px/20px var(--font-sans); }
+.fs-home-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); gap: var(--space-5); }
+.fs-card { display: flex; flex-direction: column; padding: var(--space-2) var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--bg-surface); box-shadow: var(--shadow-ring), var(--shadow-sm); color: var(--text-primary); text-decoration: none; transition: box-shadow var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out); }
+.fs-card:hover { box-shadow: var(--shadow-ring), var(--shadow-lg); transform: translateY(-1px); }
+.fs-card:focus-visible { outline: 2px solid var(--accent-default); outline-offset: 2px; }
+.fs-card-im { display: grid; place-items: center; height: 272px; border-radius: var(--radius-sm); background: var(--bg-surface-sunken); overflow: hidden; }
+.fs-card-im iframe { pointer-events: none; }
+.fs-card-e { padding: var(--space-3); font: 400 12px/16px var(--font-sans); color: var(--status-danger-fg); text-align: center; }
+.fs-card-t { margin: var(--space-3) var(--space-1) 0; font: 600 14px/20px var(--font-sans); }
+.fs-card-v { margin: 2px var(--space-1) 0; font: 400 12px/16px var(--font-sans); color: var(--text-secondary); }
+@media (prefers-reduced-motion: reduce) { .fs-card { transition: none; } .fs-card:hover { transform: none; } }
+
+/* ---------- Màn DS docs (ds.js): library canvas, cùng bố cục màn review (DESIGN.md mục DS docs) ---------- */
+.fs-ds { position: absolute; inset: 0; z-index: 30; --wl: 264px; --wr: 340px; --pl: calc(var(--wl) + 24px); --pr: calc(var(--wr) + 24px); background-color: var(--bg-canvas); background-image: radial-gradient(var(--border-strong) 1px, transparent 1px); background-size: 20px 20px; }
+.fs-ds.fs-no-left { --pl: 12px; } .fs-ds.fs-no-right { --pr: 12px; }
+.fs-ds-canvas { position: absolute; inset: 0; cursor: grab; overflow: hidden; } .fs-ds-canvas.fs-drag { cursor: grabbing; }
+.fs-ds-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; padding: 40px; display: flex; flex-direction: column; gap: 72px; width: max-content; }
+.fs-ds-world.fs-glide { transition: transform var(--fs-duration-slow, 300ms) var(--ease-out); }
+.fs-ds-grp-h { margin: 0 0 var(--space-6); font: 600 28px/36px var(--font-sans); letter-spacing: -0.01em; color: var(--text-primary); }
+.fs-ds-row { display: flex; align-items: flex-start; gap: 64px; }
+.fs-ds-cv-name { display: flex; align-items: center; height: 32px; margin-bottom: var(--space-3); font: 500 16px/20px var(--font-sans); color: var(--text-primary); }
+.fs-ds-nm { display: flex; align-items: center; height: 32px; padding: 0 var(--space-3); margin-left: calc(var(--space-3) * -1); border-radius: var(--radius-full); transition: background var(--duration-base) var(--ease-out), color var(--duration-base) var(--ease-out); }
+.fs-ds-sub { margin-left: var(--space-2); color: var(--text-secondary); font-weight: 400; }
+.fs-ds-cv.is-sel .fs-ds-nm { background: var(--accent-default); color: var(--text-on-accent); }
+.fs-ds-view { position: relative; background: #fff; border-radius: 16px; box-shadow: var(--shadow-sm); outline: calc(2px / var(--z, 1)) solid transparent; outline-offset: calc(6px / var(--z, 1)); transition: outline-color var(--duration-base) var(--ease-out); }
+.fs-ds-cv.is-sel .fs-ds-view { outline-color: var(--text-primary); }
+.fs-ds-view iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 16px; pointer-events: none; }
+.fs-ds-bx { position: absolute; pointer-events: none; border-radius: 6px; outline: calc(1px / var(--z, 1)) dashed color-mix(in srgb, var(--text-primary) 45%, transparent); outline-offset: calc(3px / var(--z, 1)); }
+.fs-ds-bx.is-on { outline: calc(2px / var(--z, 1)) solid var(--accent-default); }
+.fs-ds .fs-zoomc { z-index: 6; }
+.fs-ds-title { font: 600 14px/20px var(--font-sans); color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.fs-ds-ins { padding: 0; }
+.fs-ds-ih { padding: 14px 52px var(--space-2) var(--space-4); min-height: 48px; box-sizing: border-box; }
+.fs-ds-ih-t { font: 600 16px/24px var(--font-sans); color: var(--text-primary); word-break: break-word; }
+.fs-ds-pane { flex: 1; min-height: 0; overflow: auto; padding: 0 var(--space-4) var(--space-6); font: 400 13px/20px var(--font-sans); color: var(--text-primary); }
+.fs-ds-pane p { margin: 0 0 var(--space-2); }
+.fs-ds-mut { color: var(--text-secondary); }
+.fs-ds-sec { margin-top: var(--space-5); }
+.fs-ds-sec > .ds-menu__label { padding-left: 0; text-transform: uppercase; letter-spacing: .04em; }
+.fs-ds-kv { display: grid; grid-template-columns: minmax(84px, auto) 1fr; gap: 4px var(--space-3); align-items: baseline; }
+.fs-ds-kv > :nth-child(odd) { color: var(--text-secondary); }
+.fs-ds-tk { display: grid; grid-template-columns: minmax(56px, auto) minmax(0, 1fr) minmax(0, 120px); gap: 6px var(--space-2); align-items: center; }
+.fs-ds-k { color: var(--text-secondary); }
+.fs-ds-tk code, .fs-ds-tbl code { font: 500 12px/16px ui-monospace, "SF Mono", Menlo, monospace; overflow-wrap: anywhere; }
+.fs-ds-v { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 12px; overflow-wrap: anywhere; }
+.fs-ds-sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-primary) 15%, transparent); flex: none; }
+.fs-ds-use { margin: 0 0 var(--space-2); }
+.fs-ds-use b { display: block; font: 500 11px/16px var(--font-sans); color: var(--text-secondary); }
+.fs-ds-tbl { overflow-x: auto; margin: 0 calc(var(--space-4) * -1); padding: 0 var(--space-4); }
+.fs-ds-tbl table { border-collapse: collapse; font: 400 12px/16px var(--font-sans); white-space: nowrap; }
+.fs-ds-tbl th { text-align: left; font-weight: 500; color: var(--text-secondary); padding: 4px 12px 4px 0; }
+.fs-ds-tbl td { padding: 4px 12px 4px 0; vertical-align: middle; }
+.fs-ds-pane:hover, .fs-ds-tbl:hover { scrollbar-color: var(--border-strong) transparent; }
+.fs-ds-thumb { position: relative; display: block; overflow: hidden; background: #fff; border-radius: 6px; }
+.fs-ds-thumb iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; pointer-events: none; }

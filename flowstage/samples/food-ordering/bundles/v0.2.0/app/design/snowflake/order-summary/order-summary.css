@@ -1,0 +1,42 @@
+/* Order summary (L5 Snowflake của 2food) · spec: spec.md
+   Phần nghiệp vụ đặt trong Bottom action bar của core (../../design-system/bottom-action-bar/): dòng tổng thanh toán và nút giỏ hàng.
+   Chỉ dùng token --ds-* khai trong ../../design-system/tokens/tokens.css. */
+/* total: dòng tổng thanh toán, đặt trên nút chính của thanh */
+.ds-order-summary__total { display: flex; justify-content: space-between; align-items: baseline; gap: var(--ds-space-md); }
+.ds-order-summary__total-label { font: var(--ds-type-body-large); letter-spacing: var(--ds-type-body-large-tracking); color: var(--ds-color-on-surface-variant); }
+.ds-order-summary__total-value { font: var(--ds-type-title-large); letter-spacing: var(--ds-type-title-large-tracking); }
+/* Đang tính tổng: giá trị ẩn hẳn, Skeleton đặt trong __total đứng đúng chỗ giá trị */
+.ds-order-summary__total.is-loading { align-items: center; }
+.ds-order-summary__total.is-loading .ds-order-summary__total-value { display: none; }
+.ds-order-summary__total > .ds-skeleton { flex: none; width: calc(var(--ds-size-touch-target) * 2.5); height: var(--ds-type-title-large-size); margin: 0; }
+
+/* cart: nút giỏ hàng nổi, chứa số món + tổng tiền; đặt trong Bottom action bar --floating */
+.ds-order-summary__cart {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-md);
+  box-sizing: border-box; width: 100%; height: calc(var(--ds-size-touch-target) + var(--ds-space-sm)); margin: 0;
+  padding: 0 var(--ds-space-xl); border: 0; border-radius: var(--ds-radius-lg);
+  background: var(--ds-color-primary); color: var(--ds-color-on-primary);
+  box-shadow: var(--ds-elevation-2); cursor: pointer; text-align: left;
+  font: var(--ds-type-label-large); letter-spacing: var(--ds-type-label-large-tracking);
+}
+.ds-order-summary__cart::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: currentColor; opacity: 0; pointer-events: none;
+  transition: opacity var(--ds-motion-duration-short-2) var(--ds-motion-easing-standard);
+}
+.ds-order-summary__cart:hover::before, .ds-order-summary__cart.is-hover::before { opacity: var(--ds-state-hover-opacity); }
+.ds-order-summary__cart:focus-visible::before, .ds-order-summary__cart.is-focus::before { opacity: var(--ds-state-focus-opacity); }
+.ds-order-summary__cart:active::before, .ds-order-summary__cart.is-pressed::before { opacity: var(--ds-state-pressed-opacity); }
+.ds-order-summary__cart:focus-visible, .ds-order-summary__cart.is-focus {
+  outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring-color); outline-offset: var(--ds-focus-ring-offset);
+}
+.ds-order-summary__count {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: var(--ds-size-icon); height: var(--ds-size-icon); padding: 0 var(--ds-space-xs); box-sizing: border-box;
+  border-radius: var(--ds-radius-full); background: var(--ds-color-on-primary); color: var(--ds-color-primary);
+  font: var(--ds-type-label-medium); letter-spacing: var(--ds-type-label-medium-tracking);
+}
+.ds-order-summary__cart-label { flex: 1; display: flex; align-items: center; gap: var(--ds-space-md); }
+.ds-order-summary__cart-icon { flex: none; width: var(--ds-size-icon); height: var(--ds-size-icon); fill: currentColor; }
+.ds-order-summary__cart-value { font: var(--ds-type-title-medium); letter-spacing: var(--ds-type-title-medium-tracking); }

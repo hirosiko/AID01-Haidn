@@ -1,0 +1,607 @@
+[
+  {
+    "code": "K7M2Q9",
+    "customerId": "cus-01",
+    "storeId": "bunCha",
+    "addressId": "home",
+    "driverId": null,
+    "status": "CHO_QUAN_XAC_NHAN",
+    "createdAt": "2026-11-28T12:00",
+    "routeKm": 2.4,
+    "paymentMethod": "Ví liên kết",
+    "lines": [
+      {
+        "dishId": "bunCha",
+        "name": "Bún chả đặc biệt",
+        "basePrice": 45000,
+        "options": [
+          {
+            "groupId": "them",
+            "optionId": "them-1",
+            "name": "Thêm chả",
+            "price": 10000
+          }
+        ],
+        "qty": 1,
+        "note": "",
+        "lineTotal": 55000
+      },
+      {
+        "dishId": "nem",
+        "name": "Nem rán",
+        "basePrice": 15000,
+        "options": [],
+        "qty": 2,
+        "note": "Ít cay",
+        "lineTotal": 30000
+      }
+    ],
+    "subtotal": 85000,
+    "fees": {
+      "distanceFee": 15000,
+      "surcharge": 0,
+      "storeSponsor": 0,
+      "deliveryFee": 15000,
+      "serviceFee": 3000,
+      "smallOrderFee": 0
+    },
+    "total": 103000
+  },
+  {
+    "code": "T3VN8C",
+    "customerId": "cus-01",
+    "storeId": "traSua",
+    "addressId": "work",
+    "driverId": "drv-02",
+    "status": "DANG_CHUAN_BI",
+    "createdAt": "2026-11-28T11:52",
+    "routeKm": 4.1,
+    "paymentMethod": "Ví liên kết",
+    "lines": [
+      {
+        "dishId": "traSua",
+        "name": "Trà sữa trân châu",
+        "basePrice": 35000,
+        "options": [
+          {
+            "groupId": "size",
+            "optionId": "size-2",
+            "name": "L",
+            "price": 6000
+          },
+          {
+            "groupId": "duong",
+            "optionId": "duong-1",
+            "name": "100%",
+            "price": 0
+          },
+          {
+            "groupId": "topping",
+            "optionId": "topping-1",
+            "name": "Trân châu đen",
+            "price": 4000
+          }
+        ],
+        "qty": 1,
+        "note": "",
+        "lineTotal": 45000
+      },
+      {
+        "dishId": "caPheSuaDa",
+        "name": "Cà phê sữa đá",
+        "basePrice": 29000,
+        "options": [
+          {
+            "groupId": "da",
+            "optionId": "da-2",
+            "name": "Ít đá",
+            "price": 0
+          }
+        ],
+        "qty": 1,
+        "note": "",
+        "lineTotal": 29000
+      }
+    ],
+    "subtotal": 74000,
+    "fees": {
+      "distanceFee": 25000,
+      "surcharge": 0,
+      "storeSponsor": 25000,
+      "deliveryFee": 0,
+      "serviceFee": 3000,
+      "smallOrderFee": 0
+    },
+    "total": 77000
+  },
+  {
+    "code": "P5HX2R",
+    "customerId": "cus-04",
+    "storeId": "bunBoHue",
+    "addressId": "linh-work",
+    "driverId": "drv-01",
+    "status": "DANG_GIAO",
+    "createdAt": "2026-11-28T11:35",
+    "routeKm": 2.9,
+    "paymentMethod": "Ví liên kết",
+    "lines": [
+      {
+        "dishId": "bunBoDb",
+        "name": "Bún bò đặc biệt",
+        "basePrice": 60000,
+        "options": [
+          {
+            "groupId": "bunCay",
+            "optionId": "bunCay-2",
+            "name": "Cay vừa",
+            "price": 0
+          },
+          {
+            "groupId": "bunBoThem",
+            "optionId": "bunBoThem-3",
+            "name": "Thêm chả cua",
+            "price": 10000
+          }
+        ],
+        "qty": 2,
+        "note": "",
+        "lineTotal": 140000
+      },
+      {
+        "dishId": "banhCuon",
+        "name": "Bánh cuốn nóng",
+        "basePrice": 35000,
+        "options": [],
+        "qty": 1,
+        "note": "",
+        "lineTotal": 35000
+      }
+    ],
+    "subtotal": 175000,
+    "fees": {
+      "distanceFee": 15000,
+      "surcharge": 5000,
+      "storeSponsor": 0,
+      "deliveryFee": 20000,
+      "serviceFee": 3000,
+      "smallOrderFee": 0
+    },
+    "total": 198000
+  },
+  {
+    "code": "B8QW4L",
+    "customerId": "cus-02",
+    "storeId": "gaRan",
+    "addressId": "ha-home",
+    "driverId": "drv-03",
+    "status": "DA_GIAO",
+    "createdAt": "2026-11-27T19:10",
+    "routeKm": 5.6,
+    "paymentMethod": "Tiền mặt",
+    "lines": [
+      {
+        "dishId": "gaRan2",
+        "name": "Gà rán 2 miếng",
+        "basePrice": 59000,
+        "options": [
+          {
+            "groupId": "vi",
+            "optionId": "vi-2",
+            "name": "Cay",
+            "price": 0
+          },
+          {
+            "groupId": "sot",
+            "optionId": "sot-2",
+            "name": "Mayonnaise",
+            "price": 3000
+          }
+        ],
+        "qty": 1,
+        "note": "",
+        "lineTotal": 62000
+      },
+      {
+        "dishId": "khoaiTay",
+        "name": "Khoai tây chiên",
+        "basePrice": 25000,
+        "options": [
+          {
+            "groupId": "khoaiSize",
+            "optionId": "khoaiSize-2",
+            "name": "Lớn",
+            "price": 10000
+          }
+        ],
+        "qty": 1,
+        "note": "",
+        "lineTotal": 35000
+      },
+      {
+        "dishId": "pepsi",
+        "name": "Nước ngọt lon",
+        "basePrice": 15000,
+        "options": [],
+        "qty": 2,
+        "note": "",
+        "lineTotal": 30000
+      }
+    ],
+    "subtotal": 127000,
+    "fees": {
+      "distanceFee": 30000,
+      "surcharge": 0,
+      "storeSponsor": 0,
+      "deliveryFee": 30000,
+      "serviceFee": 3000,
+      "smallOrderFee": 0
+    },
+    "total": 160000,
+    "deliveredAt": "2026-11-27T19:48"
+  },
+  {
+    "code": "M2ZC7D",
+    "customerId": "cus-01",
+    "storeId": "pho",
+    "addressId": "home",
+    "driverId": "drv-04",
+    "status": "DA_GIAO",
+    "createdAt": "2026-11-26T07:20",
+    "routeKm": 5.2,
+    "paymentMethod": "Ví liên kết",
+    "lines": [
+      {
+        "dishId": "phoTai",
+        "name": "Phở bò tái",
+        "basePrice": 50000,
+        "options": [
+          {
+            "groupId": "phoSize",
+            "optionId": "phoSize-1",
+            "name": "Thường",
+            "price": 0
+          }
+        ],
+        "qty": 2,
+        "note": "",
+        "lineTotal": 100000
+      }
+    ],
+    "subtotal": 100000,
+    "fees": {
+      "distanceFee": 30000,
+      "surcharge": 5000,
+      "storeSponsor": 0,
+      "deliveryFee": 35000,
+      "serviceFee": 3000,
+      "smallOrderFee": 0
+    },
+    "total": 138000,
+    "deliveredAt": "2026-11-26T08:02"
+  },
+  {
+    "code": "R9KD3S",
+    "customerId": "cus-05",
+    "storeId": "banhMi",
+    "addressId": "huy-home",
+    "driverId": "drv-05",
+    "status": "DA_GIAO",
+    "createdAt": "2026-11-25T06:45",
+    "routeKm": 1.3,
+    "paymentMethod": "Tiền mặt",
+    "lines": [
+      {
+        "dishId": "banhMiPate",
+        "name": "Bánh mì pate",
+        "basePrice": 25000,
+        "options": [
+          {
+            "groupId": "banhMiThem",
+            "optionId": "banhMiThem-1",
+            "name": "Thêm trứng",
+            "price": 5000
+          }
+        ],
+        "qty": 1,
+        "note": "",
+        "lineTotal": 30000
+      }
+    ],
+    "subtotal": 30000,
+    "fees": {
+      "distanceFee": 15000,
+      "surcharge": 0,
+      "storeSponsor": 0,
+      "deliveryFee": 15000,
+      "serviceFee": 3000,
+      "smallOrderFee": 5000
+    },
+    "total": 53000,
+    "deliveredAt": "2026-11-25T07:05"
+  },
+  {
+    "code": "H4FT6N",
+    "customerId": "cus-04",
+    "storeId": "salad",
+    "addressId": "linh-work",
+    "driverId": "drv-06",
+    "status": "DA_GIAO",
+    "createdAt": "2026-11-24T12:05",
+    "routeKm": 3.9,
+    "paymentMethod": "Ví liên kết",
+    "lines": [
+      {
+        "dishId": "saladGa",
+        "name": "Salad ức gà",
+        "basePrice": 55000,
+        "options": [
+          {
+            "groupId": "sotSalad",
+            "optionId": "sotSalad-1",
+            "name": "Sốt mè",
+            "price": 0
+          },
+          {
+            "groupId": "saladThem",
+            "optionId": "saladThem-2",
+            "name": "Bơ",
+            "price": 12000
+          }
+        ],
+        "qty": 1,
+        "note": "",
+        "lineTotal": 67000
+      },
+      {
+        "dishId": "goiCuon",
+        "name": "Gỏi cuốn chay",
+        "basePrice": 35000,
+        "options": [],
+        "qty": 1,
+        "note": "",
+        "lineTotal": 35000
+      },
+      {
+        "dishId": "nuocEpTao",
+        "name": "Nước ép táo cần tây",
+        "basePrice": 39000,
+        "options": [],
+        "qty": 1,
+        "note": "",
+        "lineTotal": 39000
+      }
+    ],
+    "subtotal": 141000,
+    "fees": {
+      "distanceFee": 20000,
+      "surcharge": 0,
+      "storeSponsor": 0,
+      "deliveryFee": 20000,
+      "serviceFee": 3000,
+      "smallOrderFee": 0
+    },
+    "total": 164000,
+    "deliveredAt": "2026-11-24T12:41"
+  },
+  {
+    "code": "C6JY9P",
+    "customerId": "cus-03",
+    "storeId": "comGa",
+    "addressId": "bao-home",
+    "driverId": "drv-01",
+    "status": "GIAO_THAT_BAI",
+    "createdAt": "2026-11-27T12:15",
+    "routeKm": 4.4,
+    "paymentMethod": "Ví liên kết",
+    "lines": [
+      {
+        "dishId": "comGaXe",
+        "name": "Cơm gà xé",
+        "basePrice": 45000,
+        "options": [
+          {
+            "groupId": "phan",
+            "optionId": "phan-2",
+            "name": "Đùi gà",
+            "price": 10000
+          }
+        ],
+        "qty": 1,
+        "note": "",
+        "lineTotal": 55000
+      },
+      {
+        "dishId": "nuocSam",
+        "name": "Nước sâm",
+        "basePrice": 15000,
+        "options": [],
+        "qty": 1,
+        "note": "",
+        "lineTotal": 15000
+      }
+    ],
+    "subtotal": 70000,
+    "fees": {
+      "distanceFee": 25000,
+      "surcharge": 0,
+      "storeSponsor": 0,
+      "deliveryFee": 25000,
+      "serviceFee": 3000,
+      "smallOrderFee": 0
+    },
+    "total": 98000,
+    "failedReason": "Khách không ra nhận sau 10 phút"
+  },
+  {
+    "code": "W1LA5G",
+    "customerId": "cus-02",
+    "storeId": "bunCha",
+    "addressId": "ha-home",
+    "driverId": null,
+    "status": "DA_HUY",
+    "createdAt": "2026-11-28T11:40",
+    "routeKm": 3.3,
+    "paymentMethod": "Tiền mặt",
+    "lines": [
+      {
+        "dishId": "traChanh",
+        "name": "Trà chanh",
+        "basePrice": 25000,
+        "options": [],
+        "qty": 1,
+        "note": "",
+        "lineTotal": 25000
+      }
+    ],
+    "subtotal": 25000,
+    "fees": {
+      "distanceFee": 20000,
+      "surcharge": 0,
+      "storeSponsor": 0,
+      "deliveryFee": 20000,
+      "serviceFee": 3000,
+      "smallOrderFee": 5000
+    },
+    "total": 53000,
+    "cancelledBy": "Quán",
+    "cancelReason": "Quán quá tải"
+  },
+  {
+    "code": "E7UB2M",
+    "customerId": "cus-01",
+    "storeId": "comGa",
+    "addressId": "home",
+    "driverId": null,
+    "status": "DA_HUY",
+    "createdAt": "2026-11-23T18:30",
+    "routeKm": 4.1,
+    "paymentMethod": "Ví liên kết",
+    "lines": [
+      {
+        "dishId": "comGaDui",
+        "name": "Cơm gà đùi luộc",
+        "basePrice": 55000,
+        "options": [],
+        "qty": 1,
+        "note": "",
+        "lineTotal": 55000
+      },
+      {
+        "dishId": "miQuang",
+        "name": "Mì Quảng gà",
+        "basePrice": 50000,
+        "options": [],
+        "qty": 1,
+        "note": "",
+        "lineTotal": 50000
+      }
+    ],
+    "subtotal": 105000,
+    "fees": {
+      "distanceFee": 25000,
+      "surcharge": 0,
+      "storeSponsor": 0,
+      "deliveryFee": 25000,
+      "serviceFee": 3000,
+      "smallOrderFee": 0
+    },
+    "total": 133000,
+    "cancelledBy": "Khách",
+    "cancelReason": "Đổi ý"
+  },
+  {
+    "code": "N5PS8V",
+    "customerId": "cus-05",
+    "storeId": "bunBoNamBo",
+    "addressId": "huy-home",
+    "driverId": "drv-02",
+    "status": "DA_HUY",
+    "createdAt": "2026-11-22T19:05",
+    "routeKm": 2.7,
+    "paymentMethod": "Ví liên kết",
+    "lines": [
+      {
+        "dishId": "bunBoNb",
+        "name": "Bún bò Nam Bộ",
+        "basePrice": 50000,
+        "options": [
+          {
+            "groupId": "nbThem",
+            "optionId": "nbThem-1",
+            "name": "Thêm bò",
+            "price": 15000
+          }
+        ],
+        "qty": 1,
+        "note": "",
+        "lineTotal": 65000
+      },
+      {
+        "dishId": "banhXeo",
+        "name": "Bánh xèo",
+        "basePrice": 45000,
+        "options": [],
+        "qty": 1,
+        "note": "",
+        "lineTotal": 45000
+      }
+    ],
+    "subtotal": 110000,
+    "fees": {
+      "distanceFee": 15000,
+      "surcharge": 0,
+      "storeSponsor": 0,
+      "deliveryFee": 15000,
+      "serviceFee": 3000,
+      "smallOrderFee": 0
+    },
+    "total": 128000,
+    "cancelledBy": "Hệ thống",
+    "cancelReason": "Không có tài xế nhận đơn"
+  },
+  {
+    "code": "Y3GR6K",
+    "customerId": "cus-04",
+    "storeId": "traSua",
+    "addressId": "linh-work",
+    "driverId": null,
+    "status": "CHO_QUAN_XAC_NHAN",
+    "createdAt": "2026-11-28T11:59",
+    "routeKm": 2.0,
+    "paymentMethod": "Ví liên kết",
+    "lines": [
+      {
+        "dishId": "traDao",
+        "name": "Trà đào cam sả",
+        "basePrice": 39000,
+        "options": [
+          {
+            "groupId": "size",
+            "optionId": "size-1",
+            "name": "M",
+            "price": 0
+          },
+          {
+            "groupId": "da",
+            "optionId": "da-2",
+            "name": "Ít đá",
+            "price": 0
+          }
+        ],
+        "qty": 1,
+        "note": "",
+        "lineTotal": 39000
+      }
+    ],
+    "subtotal": 39000,
+    "fees": {
+      "distanceFee": 15000,
+      "surcharge": 0,
+      "storeSponsor": 15000,
+      "deliveryFee": 0,
+      "serviceFee": 3000,
+      "smallOrderFee": 5000
+    },
+    "total": 47000
+  }
+]

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nạp tiền vào ví · Stub · 2food prototype</title>
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/button/button.css">
+<link rel="stylesheet" href="../../../../design-system/text-field/text-field.css">
+<link rel="stylesheet" href="../../../../design-system/snackbar/snackbar.css">
+<link rel="stylesheet" href="../../../../design-system/dialog/dialog.css">
+<link rel="stylesheet" href="../../../../design-system/bottom-sheet/bottom-sheet.css">
+<link rel="stylesheet" href="../../../../design-system/chip/chip.css">
+<link rel="stylesheet" href="../../../../design-system/switch/switch.css">
+<link rel="stylesheet" href="../../../../design-system/checkbox/checkbox.css">
+<link rel="stylesheet" href="../../../../design-system/radio-button/radio-button.css">
+<link rel="stylesheet" href="../../../../design-system/quantity-stepper/quantity-stepper.css">
+<link rel="stylesheet" href="../../../../design-system/icon-button/icon-button.css">
+<link rel="stylesheet" href="../../../../design-system/skeleton/skeleton.css">
+<link rel="stylesheet" href="../../../../design-system/tag/tag.css">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body data-step="cart-checkout" data-states="stub/wallet-topup">
+<div class="screen" id="app"></div>
+<script src="../../../../../planning/_generated/code-index/F001-food-ordering.js"></script>
+<script src="../../../../_shared/sample-data/sample-data.js"></script>
+<script src="../data/cart-checkout.js"></script>
+<script src="../assets/logic/common.js"></script>
+<script src="../assets/logic/cart-checkout.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/bridge.js"></script>
+<script>
+(function () {
+  var D = P.data, L = P.L, esc = P.esc;
+  var params = P.params();
+  var sess = P.session();
+  P.currentScenario = sess.scenario || "happy";
+  P.init({ title: "Nạp tiền vào ví · stub", onHash: function () { render(); } });
+  function cartSummary() {
+    var lines = sess.model ? sess.model.lines : D.carts.normal.map(function (l) { var it = P.sd.dish(l.item) || { price: 0 }; return { price: it.price, options: l.options, qty: l.qty }; });
+    return { n: L.itemCount(lines), sub: L.subtotal(lines) };
+  }
+  var TAG = '<div class="stub-tag" data-src="none" data-note="Màn của bước khác hoặc ngoài phạm vi: chỉ là stub, chưa dựng">Chưa làm</div>';
+  function render() {
+    var h = P.statusBar() + '<div class="screen-body" id="body"><div class="stub">';
+    h += '<div class="stub-name" data-src="MSG-12" data-msg="MSG-12">' + esc(P.msg("MSG-12").buttons[0] || "") + '</div>';
+    h += '<div class="stub-tag" data-src="none" data-note="Ví điện tử ngoài phạm vi (SRS mục 1): chỉ là stub">Ví liên kết · ngoài phạm vi</div>';
+    h += '<button class="ds-button ds-button--tonal" data-act="back" data-src="none" data-note="Nút quay lại của stub, không thuộc giao diện app">Quay lại giỏ hàng</button>';
+    h += "</div></div>";
+
+    document.getElementById("app").innerHTML = h;
+    P.setState("stub/wallet-topup");
+    P.rendered();
+  }
+  document.getElementById("app").addEventListener("click", function (ev) {
+    var el = ev.target.closest("[data-act]");
+    if (!el) return;
+    var act = el.getAttribute("data-act");
+    if (act === "back") P.go("scr-05-cart-checkout.html#resume=1");
+  });
+  render();
+})();
+</script>
+</body>
+</html>

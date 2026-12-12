@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240">
+  <!-- Ảnh giao tĩnh giả lập: túi đồ ăn đặt ở quầy lễ tân (không phải ảnh thật) -->
+  <rect width="400" height="240" fill="#E9E4DC"/>
+  <rect x="0" y="150" width="400" height="90" fill="#B89B7A"/>
+  <rect x="0" y="140" width="400" height="14" fill="#9C8061"/>
+  <rect x="250" y="30" width="110" height="70" rx="4" fill="#CFD8DC"/>
+  <rect x="258" y="38" width="94" height="54" rx="2" fill="#ECEFF1"/>
+  <path d="M150 70 h90 l10 80 h-110 z" fill="#F3E3C3" stroke="#C7A877" stroke-width="2"/>
+  <path d="M172 70 q23 -34 46 0" fill="none" stroke="#C7A877" stroke-width="5"/>
+  <rect x="168" y="96" width="54" height="30" rx="4" fill="#FFFFFF" opacity=".85"/>
+  <rect x="176" y="104" width="38" height="4" rx="2" fill="#9E9E9E"/>
+  <rect x="176" y="113" width="26" height="4" rx="2" fill="#BDBDBD"/>
+</svg>

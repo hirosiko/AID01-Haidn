@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCR-10 Lịch sử đơn & chi tiết · 2food prototype</title>
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/button/button.css">
+<link rel="stylesheet" href="../../../../design-system/text-field/text-field.css">
+<link rel="stylesheet" href="../../../../design-system/snackbar/snackbar.css">
+<link rel="stylesheet" href="../../../../design-system/dialog/dialog.css">
+<link rel="stylesheet" href="../../../../design-system/bottom-sheet/bottom-sheet.css">
+<link rel="stylesheet" href="../../../../design-system/chip/chip.css">
+<link rel="stylesheet" href="../../../../design-system/switch/switch.css">
+<link rel="stylesheet" href="../../../../design-system/checkbox/checkbox.css">
+<link rel="stylesheet" href="../../../../design-system/radio-button/radio-button.css">
+<link rel="stylesheet" href="../../../../design-system/quantity-stepper/quantity-stepper.css">
+<link rel="stylesheet" href="../../../../design-system/icon-button/icon-button.css">
+<link rel="stylesheet" href="../../../../design-system/skeleton/skeleton.css">
+<link rel="stylesheet" href="../../../../design-system/tag/tag.css">
+<link rel="stylesheet" href="../../../../design-system/top-app-bar/top-app-bar.css">
+<link rel="stylesheet" href="../../../../design-system/list-item/list-item.css">
+<link rel="stylesheet" href="../../../../design-system/card/card.css">
+<link rel="stylesheet" href="../../../../design-system/banner/banner.css">
+<link rel="stylesheet" href="../../../../design-system/tabs/tabs.css">
+<link rel="stylesheet" href="../../../../design-system/bottom-action-bar/bottom-action-bar.css">
+<link rel="stylesheet" href="../../../../design-system/rating/rating.css">
+<link rel="stylesheet" href="../../../../design-system/empty-state/empty-state.css">
+<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="../assets/cancel-rate-report.css">
+</head>
+<body data-step="cancel-rate-report cart-checkout" data-screen="SCR-10"
+  data-states="scr-10/tab-active scr-10/tab-delivered scr-10/tab-cancelled scr-10/tab-empty scr-10/detail-delivered scr-10/detail-reviewed scr-10/detail-failed scr-10/detail-cancelled scr-10/detail-issue-sent scr-10/detail-issue-pending scr-10/detail-issue-refunded scr-10/detail-issue-rejected scr-10/issue-expired scr-10/reorder-replace-cart scr-10/reorder-all-out scr-10/offline stub/scr-10">
+<div class="screen" id="app"></div>
+<script src="../../../../../planning/_generated/code-index/F001-food-ordering.js"></script>
+<script src="../../../../_shared/sample-data/sample-data.js"></script>
+<script src="../data/cancel-rate-report.js"></script>
+<script src="../assets/logic/common.js"></script>
+<script src="../assets/logic/cancel-rate-report.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/bridge.js"></script>
+<script>
+(function () {
+  var D = P.data, L = P.L, esc = P.esc, money = L.money, num = L.number;
+  var m = null;
+  var timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function stopTimers() { timers.forEach(clearTimeout); timers = []; }
+  var TMP = "Câu tạm: SRS, PRD không có câu này. Giả định, xem Open Questions của spec";
+  var TABS = [["active", "Đang giao"], ["delivered", "Đã giao"], ["cancelled", "Đã huỷ"]];
+  /* Tiêu đề trạng thái theo bảng "Khách thấy gì trên SCR-07" */
+  var STATUS_TITLE = { CHO_QUAN_XAC_NHAN: "Chờ quán xác nhận", DANG_CHUAN_BI: "Quán đang chuẩn bị", DANG_GIAO: "Đang giao tới bạn",
+    DA_GIAO: "Đã giao", GIAO_THAT_BAI: "Giao không thành công", DA_HUY: "Đơn đã huỷ" };
+  var ISSUE_LABEL = { DA_GUI: "Đã gửi yêu cầu", CHO_DUYET: "Đang chờ duyệt", DA_HOAN_TIEN: "Đã hoàn tiền", TU_CHOI: "Yêu cầu bị từ chối" };
+  var ISSUE_VIEW = { DA_GUI: "scr-10/detail-issue-sent", CHO_DUYET: "scr-10/detail-issue-pending", DA_HOAN_TIEN: "scr-10/detail-issue-refunded", TU_CHOI: "scr-10/detail-issue-rejected" };
+
+  var SRC_TAG = {
+    CHO_QUAN_XAC_NHAN: 'data-src="SCR-10#2 S4.3:CHO_QUAN_XAC_NHAN"',
+    DANG_CHUAN_BI: 'data-src="SCR-10#2 S4.3:DANG_CHUAN_BI"',
+    DANG_GIAO: 'data-src="SCR-10#2 S4.3:DANG_GIAO"',
+    DA_GIAO: 'data-src="SCR-10#2 S4.3:DA_GIAO"',
+    GIAO_THAT_BAI: 'data-src="SCR-10#2 S4.3:GIAO_THAT_BAI"',
+    DA_HUY: 'data-src="SCR-10#2 S4.3:DA_HUY"'
+  };
+  var SRC_ISSUE = {
+    DA_GUI: 'data-src="SCR-10#3 S4.4:DA_GUI"',
+    CHO_DUYET: 'data-src="SCR-10#3 S4.4:CHO_DUYET BR-42"',
+    DA_HOAN_TIEN: 'data-src="SCR-10#3 S4.4:DA_HOAN_TIEN BR-37"',
+    TU_CHOI: 'data-src="SCR-10#3 S4.4:TU_CHOI"'
+  };
+  var SRC_REORDER = {
+    "S4.4:DA_GIAO": 'data-src="SCR-10#4 BR-44 PRD:UC14/AC02 S4.4:DA_GIAO"',
+    "S4.4:GIAO_THAT_BAI": 'data-src="SCR-10#4 BR-44 PRD:UC14/AC02 S4.4:GIAO_THAT_BAI"',
+    "S4.4:DA_HUY": 'data-src="SCR-10#4 BR-44 PRD:UC14/AC02 S4.4:DA_HUY UC-07#B6"'
+  };
+  /* State ID → cách mở thẳng: scenario + thao tác dựng sẵn (spec mục Sample Data) */
+  var STATES = {
+    "scr-10/tab-active": { scenario: "history" },
+    "scr-10/tab-delivered": { scenario: "history", then: function () { setTab("delivered"); } },
+    "scr-10/tab-cancelled": { scenario: "history", then: function () { setTab("cancelled"); } },
+    "scr-10/tab-empty": { scenario: "history-empty", then: function () { setTab("cancelled"); } },
+    "scr-10/detail-delivered": { scenario: "history", then: function () { openDetail("delivered-1h"); } },
+    "scr-10/detail-reviewed": { scenario: "history", then: function () { openDetail("reviewed"); } },
+    "scr-10/detail-failed": { scenario: "history", then: function () { openDetail("failed"); } },
+    "scr-10/detail-cancelled": { scenario: "history", then: function () { openDetail("cancelled"); } },
+    "scr-10/detail-issue-sent": { scenario: "history", then: function () { openDetail("issue-sent"); } },
+    "scr-10/detail-issue-pending": { scenario: "history", then: function () { openDetail("issue-pending"); } },
+    "scr-10/detail-issue-refunded": { scenario: "history", then: function () { openDetail("issue-refunded"); } },
+    "scr-10/detail-issue-rejected": { scenario: "history", then: function () { openDetail("issue-rejected"); } },
+    "scr-10/issue-expired": { scenario: "history-issue-expired", then: function () { openDetail("delivered-2h-late"); tapIssue(); } },
+    "scr-10/reorder-replace-cart": { scenario: "reorder-other-store", then: function () { openDetail("delivered-3d"); tapReorder(); } },
+    "scr-10/reorder-all-out": { scenario: "reorder-all-out", then: function () { openDetail("all-out"); tapReorder(); } },
+    "scr-10/offline": { scenario: "history-offline" },
+    /* Điểm vào cũ từ Bước 2 (link stub/scr-10): chi tiết một đơn đã giao có nút Đặt lại */
+    "stub/scr-10": { scenario: "reorder", then: function () { openDetail("reorder-src"); } }
+  };
+  var SCENARIOS = ["history", "history-empty", "history-issue-expired", "reorder", "reorder-same", "reorder-other-store", "reorder-all-out", "history-offline"];
+
+  /* ---------- Model ---------- */
+  function orderOf(key) {
+    var o = P.clone(D.orders[key]);
+    var over = (P.session()["crr:orders"] || {})[key];
+    if (over) Object.keys(over).forEach(function (k) { o[k] = over[k]; });
+    o.key = key;
+    o.lineList = P.sd.lines(D.lineSets[o.lines]);
+    o.total = L.lineTotal(o.lineList, D.fees);
+    o.storeInfo = P.sd.storeRef(D[o.store || "store"]);
+    return o;
+  }
+  /* Giỏ mẫu: quán theo id trong thư viện data mẫu dùng chung, đổi sang tên để so với quán của đơn */
+  function cartOf(key) {
+    var c = key && D.carts[key] ? P.clone(D.carts[key]) : null;
+    if (c) c.store = (P.sd.store(c.store) || { name: c.store }).name;
+    return c;
+  }
+  function freshModel(name) {
+    var s = P.scenario(name);
+    var keys = D.historyOrders.filter(function (k) { return !(s.list === "no-cancelled" && D.orders[k].status === "DA_HUY"); });
+    m = {
+      scenario: s.name, s: s, orders: keys.map(orderOf), tab: "active", detail: null, hideIssue: {},
+      wallet: P.clone(D.wallets[s.wallet]), cart: cartOf(s.cart),
+      view: "scr-10/tab-active", overlay: null, toast: null, offline: false, historyUsed: false, failedApi: null
+    };
+    return m;
+  }
+  function tabView() {
+    var list = L.historyList(m.orders, m.tab, D.now);
+    if (!list.length) return "scr-10/tab-empty";
+    return "scr-10/tab-" + m.tab;
+  }
+  function detailView(o) {
+    if (o.issue) return ISSUE_VIEW[o.issue.status];
+    if (o.status === "GIAO_THAT_BAI") return "scr-10/detail-failed";
+    if (o.status === "DA_HUY") return "scr-10/detail-cancelled";
+    return o.reviewed ? "scr-10/detail-reviewed" : "scr-10/detail-delivered";
+  }
+  /* Nút theo dữ liệu lúc tải (allowed_actions của OrderDetail); bấm thì máy chủ giả lập kiểm lại */
+  function actionsOf(o) {
+    var a = L.allowedActions(o, m.s.loadedAt || D.now);
+    if (m.hideIssue[o.key]) a.issue = false;
+    if (!(m.wallet && m.wallet.linked)) a.tip = false;
+    return a;
+  }
+  function fmtTime(iso) { var p = iso.match(/^\d{4}-(\d{2})-(\d{2})T(\d{2}:\d{2})$/); return p[3] + " " + p[2] + "/" + p[1]; }
+
+  /* ---------- Vẽ ---------- */
+  function statusTag(o) {
+    var cls = o.status === "DA_GIAO" ? "ds-tag--success" : o.status === "DA_HUY" || o.status === "GIAO_THAT_BAI" ? "ds-tag--error" : "ds-tag--info";
+    return '<span class="status-tag ds-tag ' + cls + '" ' + SRC_TAG[o.status] + '>' + esc(STATUS_TITLE[o.status]) + "</span>";
+  }
+  function listHtml() {
+    var h = '<div class="ds-tabs" role="tablist" data-ds="tabs">';
+    TABS.forEach(function (t) {
+      h += '<button class="ds-tabs__tab' + (m.tab === t[0] ? " is-selected" : "") + '" role="tab" aria-selected="' + (m.tab === t[0]) + '" data-act="tab" data-t="' + t[0] + '" data-src="SCR-10#1 BR-44"><span class="ds-tabs__label">' + t[1] + "</span></button>";
+    });
+    h += "</div>";
+    h += '<div class="screen-body" id="body">';
+    if (m.view === "scr-10/offline") {
+      h += '<div class="ds-empty-state ds-empty-state--error" data-ds="empty-state"><div class="ds-empty-state__media">' + P.icon("warning") + '</div><button class="ds-button ds-button--tonal ds-empty-state__action" data-act="retry" data-src="none" data-note="' + TMP + ' (nút Thử lại khi OrderHistory, OrderDetail, Reorder lỗi sau 1 lần retry)" data-ds="button">Thử lại</button></div>';
+    } else {
+      var list = L.historyList(m.orders, m.tab, D.now);
+      if (!list.length) {
+        h += '<div class="ds-empty-state" data-ds="empty-state"><span class="ds-empty-state__media empty-emoji">🧾</span><span class="ds-empty-state__text" data-src="none" data-note="' + TMP + ' (OQ-N: tab không có đơn)">Chưa có đơn nào ở mục này</span></div>';
+      }
+      list.forEach(function (o) {
+        var sum = L.cardSummary(o.lineList);
+        h += '<button class="ds-card ds-card--outlined order-card" data-act="open" data-k="' + o.key + '" data-src="SCR-10#2 BR-44 PRD:UC14/AC01" data-ds="card">' +
+          '<div class="avatar" style="background:' + o.storeInfo.color + '">' + esc(o.storeInfo.name.charAt(0)) + P.imgTag(o.storeInfo.image, o.storeInfo.name) + "</div>" +
+          '<div class="body"><div class="t1"><span>' + esc(o.storeInfo.name) + "</span><span>" + money(o.total) + "</span></div>" +
+          '<div class="t2">' + esc(fmtTime(o.placedAt)) + " · " + esc(sum.first) + (sum.more ? " +" + sum.more + " món" : "") + "</div>" + statusTag(o) + "</div></button>";
+      });
+    }
+    h += '<div style="height:24px"></div></div>';
+    return h;
+  }
+  function issueBlock(o) {
+    var is = o.issue;
+    var cls = is.status === "DA_HOAN_TIEN" ? "success" : is.status === "TU_CHOI" ? "error" : "warning";
+    var h = '<div class="ds-banner ds-banner--' + cls + '" ' + SRC_ISSUE[is.status] + ' data-ds="banner"><div class="ds-banner__body">';
+    h += '<div class="ds-banner__title" data-src="none" data-note="' + TMP + ' (OQ-L: nhãn trạng thái yêu cầu sự cố)">' + esc(ISSUE_LABEL[is.status]) + "</div>";
+    h += "<div>" + esc(is.type) + (is.items ? " · " + esc(is.items) : "") + " · " + money(is.amount) + "</div>";
+    if (is.status === "CHO_DUYET") h += '<div data-src="MSG-34 S4.4:CHO_DUYET" data-msg="MSG-34" data-note="Giả định: hiện lại câu MSG-34 ở chi tiết đơn">' + esc(P.msg("MSG-34").text) + "</div>";
+    if (is.status === "DA_HOAN_TIEN") {
+      h += is.refunded < is.amount
+        ? '<div data-src="none" data-note="' + TMP + ' (OQ-L: hoàn một phần)">Đã hoàn ' + money(is.refunded) + " vào ví (yêu cầu " + money(is.amount) + ")</div>"
+        : '<div data-src="none" data-note="' + TMP + ' (OQ-L)">Đã hoàn ' + money(is.refunded) + " vào ví</div>";
+    }
+    if (is.status === "TU_CHOI") h += '<div data-src="S4.4:TU_CHOI"><span data-src="none" data-note="' + TMP + ' (OQ-L: lý do từ chối là dữ liệu mẫu)">Lý do: </span>' + esc(is.reason) + "</div>";
+    return h + "</div></div>";
+  }
+  function reviewBlock(o) {
+    var r = o.reviewed;
+    var h = '<div class="ds-banner" data-src="SCR-10#3 BR-38" data-ds="banner"><div class="ds-banner__body">';
+    h += '<div class="ds-banner__title" data-src="none" data-note="' + TMP + ' (OQ-I: tiêu đề khối đánh giá đã gửi)">Đánh giá của bạn</div>';
+    var star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>';
+    h += '<div class="ds-rating ds-rating--readonly" role="img" aria-label="' + r.stars + ' trên 5 sao" data-ds="rating">' + new Array(r.stars + 1).join('<span class="ds-rating__star is-selected">' + star + "</span>") + new Array(6 - r.stars).join('<span class="ds-rating__star">' + star + "</span>") + "</div>";
+    if (r.tags && r.tags.length) h += "<div>" + esc(r.tags.join(" · ")) + "</div>";
+    if (r.comment) h += "<div>“" + esc(r.comment) + "”</div>";
+    if (r.photos) h += '<div class="photo-grid" style="padding:4px 0 0">' + new Array(r.photos + 1).join('<div class="photo-cell" style="width:56px;height:56px"><img src="../assets/photo-sample.svg" alt="Ảnh đánh giá"></div>') + "</div>";
+    return h + "</div></div>";
+  }
+  function cancelBlock(o) {
+    var c = o.cancel;
+    var h = '<div class="ds-banner ds-banner--error" data-src="SCR-10#3 S4.4:DA_HUY UC-07" data-note="Giả định: hiện lý do huỷ, số tiền hoàn như SCR-07 khi đơn đã huỷ (OQ-P)" data-ds="banner"><div class="ds-banner__body">';
+    h += '<div><span data-src="none" data-note="' + TMP + ' (OQ-P)">Lý do huỷ: </span>' + esc(c.reason) + "</div>";
+    if (o.payment === "wallet" && c.refunded) h += '<div data-src="BR-37"><span data-src="none" data-note="' + TMP + ' (OQ-P)">Đã hoàn về ví: </span>' + money(c.refunded) + "</div>";
+    return h + "</div></div>";
+  }
+  function detailHtml() {
+    var o = m.detail, a = actionsOf(o);
+    var h = '<div class="screen-body" id="body">';
+    h += '<div class="ds-list-item" data-src="SCR-10#3" data-ds="list-item"><div class="ds-list-item__image sd-frame" style="background:' + o.storeInfo.color + '">' + esc(o.storeInfo.name.charAt(0)) + P.imgTag(o.storeInfo.image, o.storeInfo.name) + "</div>" +
+      '<span class="ds-list-item__content"><div class="ds-list-item__headline" style="font-weight:500">' + esc(o.storeInfo.name) + "</div>" + statusTag(o) + "</span></div>";
+    if (o.issue) h += issueBlock(o);
+    if (o.status === "DA_HUY" && o.cancel) h += cancelBlock(o);
+    if (o.status === "GIAO_THAT_BAI") h += '<div class="ds-banner ds-banner--error" data-src="SCR-10#3 S4.4:GIAO_THAT_BAI S4.3:GIAO_THAT_BAI" data-ds="banner"><div class="ds-banner__body"><div class="ds-banner__text">' + esc(STATUS_TITLE.GIAO_THAT_BAI) + "</div></div></div>";
+    if (o.photo) h += '<div class="section-title" data-src="SCR-10#3">Ảnh giao</div><img class="delivery-photo" src="../assets/photo-sample.svg" alt="Ảnh giao" data-src="SCR-10#3">';
+    if (o.reviewed) h += reviewBlock(o);
+    h += '<div class="section-title" data-src="SCR-10#3">Mốc thời gian</div>';
+    h += '<div class="kv" data-src="SCR-10#3" data-note="Giả định: nhãn mốc thời gian"><span class="k">Đặt lúc</span><span>' + esc(fmtTime(o.placedAt)) + "</span></div>";
+    if (o.at) h += '<div class="kv" data-src="SCR-10#3" data-note="Giả định: nhãn mốc thời gian"><span class="k">' + esc(STATUS_TITLE[o.status]) + "</span><span>" + esc(fmtTime(o.at)) + "</span></div>";
+    h += '<div class="kv" data-src="SCR-10#3"><span class="k">Mã đơn</span><span>' + esc(o.id) + "</span></div>";
+    h += '<div class="divider" style="margin:8px 16px"></div><div class="section-title" data-src="SCR-10#3">Món</div>';
+    o.lineList.forEach(function (l) {
+      var opts = (l.options || []).map(function (x) { return x.name; }).join(", ");
+      h += '<div class="kv dish" data-src="SCR-10#3"><span class="avatar dish-thumb" style="background:' + l.color + '">' + esc(l.name.charAt(0)) + P.imgTag(l.image, l.name) + '</span><span class="grow">' + esc(l.name) + (opts ? " (" + esc(opts) + ")" : "") + " × " + l.qty + "</span><span>" + money(L.unitWithOptions(l) * l.qty) + "</span></div>";
+    });
+    h += '<div class="kv" data-src="SCR-10#3"><span class="k">Tạm tính</span><span>' + money(L.orderSubtotal(o.lineList)) + "</span></div>";
+    h += '<div class="kv" data-src="SCR-10#3"><span class="k">Phí giao</span><span>' + money(D.fees.delivery) + "</span></div>";
+    h += '<div class="kv" data-src="SCR-10#3"><span class="k">Phí dịch vụ</span><span>' + money(D.fees.service) + "</span></div>";
+    h += '<div class="kv total" data-src="SCR-10#3"><span>Tổng</span><span>' + money(o.total) + "</span></div>";
+    h += '<div class="kv" data-src="SCR-10#3"><span class="k">Thanh toán</span><span>' + (o.payment === "wallet" ? "Ví liên kết" : "Tiền mặt") + "</span></div>";
+    if (o.status !== "DA_HUY") h += '<div class="kv" data-src="SCR-10#3"><span class="k">Tài xế</span><span>' + esc(D.driver.name) + " · " + esc(D.driver.plate) + "</span></div>";
+    h += '<div style="height:24px"></div></div>';
+    /* #4 Hành động theo trạng thái đơn */
+    var b = "";
+    var st = o.status === "GIAO_THAT_BAI" ? "S4.4:GIAO_THAT_BAI" : o.status === "DA_HUY" ? "S4.4:DA_HUY" : "S4.4:DA_GIAO";
+    if (a.review) b += '<button class="ds-button ds-button--filled" data-act="review" data-src="SCR-10#4 S4.4:DA_GIAO UC-08#A1 PRD:US12.1/AC01" data-ds="button">Đánh giá</button>';
+    if (a.tip) b += '<button class="ds-button ds-button--outlined" data-act="tip" data-src="SCR-10#4 S4.4:DA_GIAO UC-08#A2" data-note="Giả định: chỉ tip qua nút Tip ở chi tiết đơn (OQ-F)" data-ds="button">Tip</button>';
+    if (a.issue) {
+      b += o.status === "GIAO_THAT_BAI"
+        ? '<button class="ds-button ds-button--outlined" data-act="issue" data-src="SCR-10#4 S4.4:GIAO_THAT_BAI BR-40" data-ds="button">Báo sự cố</button>'
+        : '<button class="ds-button ds-button--outlined" data-act="issue" data-src="SCR-10#4 S4.4:DA_GIAO UC-09#B1" data-ds="button">Báo sự cố</button>';
+    }
+    if (a.reorder) {
+      if (st === "S4.4:DA_HUY") b += '<button class="ds-button ds-button--outlined" data-act="reorder" data-src="SCR-10#4 BR-44 PRD:UC14/AC02 S4.4:DA_HUY UC-07#B6" data-ds="button">Đặt lại</button>';
+      else if (st === "S4.4:GIAO_THAT_BAI") b += '<button class="ds-button ds-button--outlined" data-act="reorder" data-src="SCR-10#4 BR-44 PRD:UC14/AC02 S4.4:GIAO_THAT_BAI" data-ds="button">Đặt lại</button>';
+      else b += '<button class="ds-button ds-button--outlined" data-act="reorder" data-src="SCR-10#4 BR-44 PRD:UC14/AC02 S4.4:DA_GIAO" data-ds="button">Đặt lại</button>';
+    }
+    if (b) h += '<div class="ds-bottom-action-bar ds-bottom-action-bar--actions" data-ds="bottom-action-bar">' + b + "</div>";
+    return h;
+  }
+  function overlayHtml() {
+    var h = "";
+    if (m.overlay === "scr-10/issue-expired") {
+      var key = "đánh giá: 7 ngày / báo sự cố: 2 giờ", v = {}; v[key] = "báo sự cố: 2 giờ";
+      h += '<div class="ds-dialog__scrim"></div><div class="ds-dialog" role="dialog" data-ds="dialog">' +
+        '<div class="ds-dialog__content" data-src="MSG-32 UC-09#E1 BR-40" data-msg="MSG-32">' + esc(P.msg("MSG-32", v).text) + "</div>" +
+        '<div class="ds-dialog__actions"><button class="ds-button ds-button--text" data-act="close-expired" data-src="none" data-note="' + TMP + ' (OQ-K: nút đóng của MSG-32)" data-ds="button">Đóng</button></div></div>';
+    }
+    if (m.overlay === "scr-10/reorder-replace-cart") {
+      var mm = P.msg("MSG-04", { "quán cũ": m.cart.store, "quán mới": m.detail.storeInfo.name });
+      h += '<div class="ds-dialog__scrim"></div><div class="ds-dialog" role="dialog" data-ds="dialog">' +
+        '<div class="ds-dialog__content" data-src="MSG-04 BR-44 BR-09" data-msg="MSG-04" data-note="Giả định: hỏi MSG-04 khi giỏ có món quán khác (OQ-Q)">' + esc(mm.text) + "</div>" +
+        '<div class="ds-dialog__actions"><button class="ds-button ds-button--text" data-act="keep-cart" data-src="MSG-04 BR-09" data-msg="MSG-04" data-ds="button">' + esc(mm.buttons[1] || "") + "</button>" +
+        '<button class="ds-button ds-button--text" data-act="replace-cart" data-src="MSG-04 BR-09 BR-44" data-msg="MSG-04" data-ds="button">' + esc(mm.buttons[0] || "") + "</button></div></div>";
+    }
+    if (m.toast === "MSG-05") {
+      h += '<div class="ds-snackbar" data-ds="snackbar"><span class="ds-snackbar__text" data-src="MSG-05 BR-44" data-msg="MSG-05" data-note="Giả định: mọi món đã hết thì dùng câu không có nhánh Đặt lại, ở lại chi tiết đơn (OQ-R)">' + esc(P.msg("MSG-05", { "Tên món": m.dropped.join(", ") }).text) + "</span></div>";
+    }
+    if (m.toast === "MSG-36") {
+      h += '<div class="ds-snackbar" data-ds="snackbar"><span class="ds-snackbar__text" data-src="MSG-36" data-msg="MSG-36">' + esc(P.msg("MSG-36").text) + "</span></div>";
+    }
+    return h;
+  }
+  function render() {
+    var h = P.statusBar();
+    if (m.detail) {
+      h += '<div class="ds-top-app-bar" data-ds="top-app-bar"><button class="ds-icon-button" data-act="back" data-src="SCR-10#3" data-note="Giả định: back về tab đã mở chi tiết" aria-label="Quay lại">' + P.icon("back") + "</button>" +
+        '<div class="ds-top-app-bar__title" data-src="SCR-10#3">Chi tiết đơn</div></div>';
+      h += detailHtml();
+    } else {
+      h += '<div class="ds-top-app-bar" data-ds="top-app-bar"><div class="title" data-src="SCR-10" data-note="Giả định: danh sách không có nút back (màn Tài khoản ngoài phạm vi)">Lịch sử đơn</div></div>';
+      h += listHtml();
+    }
+    h += '<div class="layer" id="overlay">' + overlayHtml() + "</div>";
+    var body = document.getElementById("body");
+    var scroll = body ? body.scrollTop : 0;
+    document.getElementById("app").innerHTML = h;
+    document.getElementById("body").scrollTop = scroll;
+    P.setState(m.overlay || m.view);
+    P.rendered();
+  }
+
+  /* ---------- Hành vi ---------- */
+  function load() {
+    stopTimers();
+    if (m.s.history === "offline" && !m.historyUsed) {
+      m.historyUsed = true; m.failedApi = "OrderHistory";
+      P.log("OrderHistory lỗi, retry 1 lần… vẫn lỗi");
+      m.view = "scr-10/offline"; m.toast = "MSG-36";
+      render();
+      later(function () { m.toast = null; render(); }, 4000);
+      return;
+    }
+    m.view = tabView();
+    render();
+  }
+  function setTab(t) { m.tab = t; m.detail = null; m.overlay = null; m.view = tabView(); document.getElementById("app").scrollTop = 0; render(); }
+  function openDetail(key) {
+    var o = m.orders.filter(function (x) { return x.key === key; })[0] || orderOf(key);
+    m.detail = o; m.tab = L.historyTab(o.status); m.overlay = null; m.toast = null;
+    m.view = detailView(o);
+    var b = document.getElementById("body"); if (b) b.scrollTop = 0;
+    render();
+  }
+  function backToList() { m.detail = null; m.overlay = null; m.toast = null; m.view = tabView(); render(); }
+  function tapIssue() {
+    var o = m.detail;
+    if (L.issueExpired(o, D.now)) { m.overlay = "scr-10/issue-expired"; P.log("Máy chủ: đã quá 2 giờ hoặc đơn đã có yêu cầu"); render(); return; }
+    P.goForward("scr-09-report-issue.html#order=" + encodeURIComponent(o.key) + "&scenario=" + encodeURIComponent(m.scenario));
+  }
+  function tapReorder() {
+    var o = m.detail;
+    var outNames = (D.outItems[m.s.out] || []).map(function (id) { return (P.sd.dish(id) || {}).name; });
+    var plan = L.reorderPlan(o.lineList, outNames, m.cart, o.storeInfo.name);
+    m.plan = plan;
+    if (plan.askReplace) { m.overlay = "scr-10/reorder-replace-cart"; render(); return; }
+    doReorder();
+  }
+  function doReorder() {
+    var plan = m.plan;
+    m.overlay = null;
+    if (plan.allOut) {
+      m.dropped = plan.dropped; m.toast = "MSG-05"; m.overlay = "scr-10/reorder-all-out";
+      P.log("Reorder: mọi món đã hết, không thêm món nào");
+      render();
+      later(function () { m.toast = null; m.overlay = null; render(); }, 4000);
+      return;
+    }
+    P.log("Reorder: thêm " + plan.added + " dòng món" + (plan.dropped.length ? ", bỏ " + plan.dropped.join(", ") : ""));
+    P.session({ "crr:openDetail": m.detail.key });
+    if (plan.dropped.length) P.goForward("scr-05-cart-checkout.html#state=scr-05/reorder-entry");
+    else P.goForward("scr-05-cart-checkout.html#scenario=happy");
+  }
+
+  document.getElementById("app").addEventListener("click", function (ev) {
+    var el = ev.target.closest("[data-act]");
+    if (!el || el.disabled) return;
+    var act = el.getAttribute("data-act");
+    switch (act) {
+      case "tab": setTab(el.getAttribute("data-t")); break;
+      case "open":
+        var k = el.getAttribute("data-k");
+        if (L.historyTab(D.orders[k].status) === "active") P.goForward("scr-07-order-tracking.html");
+        else openDetail(k);
+        break;
+      case "back": backToList(); break;
+      case "retry": P.log("Thử lại " + (m.failedApi || "") + " (giả lập: lần này thành công)"); m.toast = null; load(); break;
+      case "review": P.goForward("scr-08-rate-tip.html#order=" + encodeURIComponent(m.detail.key) + "&scenario=" + encodeURIComponent(m.scenario)); break;
+      case "tip": P.goForward("scr-08-rate-tip.html#order=" + encodeURIComponent(m.detail.key) + "&mode=tip&scenario=" + encodeURIComponent(m.scenario)); break;
+      case "issue": tapIssue(); break;
+      case "close-expired": m.hideIssue[m.detail.key] = true; m.overlay = null; m.view = detailView(m.detail); render(); break;
+      case "reorder": tapReorder(); break;
+      case "keep-cart": m.overlay = null; m.view = detailView(m.detail); render(); break;
+      case "replace-cart": doReorder(); break;
+    }
+  });
+
+  /* ---------- Công cụ ngoài khung ---------- */
+  function enterState(id) {
+    var def = STATES[id];
+    if (!def) return;
+    stopTimers();
+    freshModel(def.scenario);
+    P.setScenario(m.scenario);
+    load();
+    if (def.then) def.then();
+  }
+  function startScenario(name) {
+    stopTimers();
+    freshModel(name);
+    P.setScenario(m.scenario);
+    load();
+  }
+  function onHash(p) {
+    if (p.state && STATES[p.state]) enterState(p.state);
+    else if (p.scenario) startScenario(p.scenario);
+  }
+  var params = P.params();
+  var sess = P.session();
+  P.currentScenario = params.scenario || "history";
+  P.init({
+    title: "SCR-10 Lịch sử đơn & chi tiết",
+    scenarios: SCENARIOS,
+    onHash: onHash
+  });
+  P.tools("sim", { title: "Giả lập", items: [
+    { note: "Đồng hồ cố định " + D.now.replace("T", " ") + ". Kết quả đánh giá, tip, báo sự cố vừa gửi giữ trong phiên." },
+    { id: "reset", label: "Xoá kết quả trong phiên", run: function () { P.session({ "crr:orders": {}, "crr:openDetail": null }); startScenario(m.scenario); } }
+  ] });
+  if (params.state && STATES[params.state]) enterState(params.state);
+  else {
+    startScenario(P.currentScenario);
+    /* Về từ Đánh giá & tip, Báo sự cố, Giỏ hàng: mở lại chi tiết đơn vừa thao tác */
+    var back = sess["crr:openDetail"];
+    if (back && D.orders[back] && m.view !== "scr-10/offline") { P.session({ "crr:openDetail": null }); openDetail(back); }
+  }
+})();
+</script>
+<script src="../../../../../../flowstage-glue.js"></script>
+<script src="../../../../../../bridge.js"></script>
+</body>
+</html>

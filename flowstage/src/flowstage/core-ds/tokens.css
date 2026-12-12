@@ -1,0 +1,138 @@
+/* Core tokens. File sinh từ tokens.json bằng build-tokens.py, không sửa tay. */
+:root {
+  --neutral-0: #ffffff;
+  --neutral-50: #fafafa;
+  --neutral-100: #f4f4f4;
+  --neutral-150: #f2f2f2;
+  --neutral-200: #ededed;
+  --neutral-250: #e5e5e2;
+  --neutral-300: #e0e0e0;
+  --neutral-350: #d8d6d4;
+  --neutral-400: #c6c4c2;
+  --neutral-450: #a4a4a4;
+  --neutral-500: #8a8a8a;
+  --neutral-550: #646464;
+  --neutral-600: #575655;
+  --neutral-700: #3b3b3b;
+  --neutral-750: #2b2b2b;
+  --neutral-800: #262626;
+  --neutral-850: #1c1c1c;
+  --neutral-900: #161616;
+  --neutral-950: #0d0d0d;
+  --neutral-1000: #0a0a0a;
+  --green-300: #7fc79b;
+  --green-600: #2e6b46;
+  --red-300: #f08a80;
+  --red-600: #a8322b;
+  --amber-300: #e0b05c;
+  --amber-700: #8a5a00;
+  --blue-300: #9db8de;
+  --blue-600: #3d5a80;
+  --bg-canvas: var(--neutral-250);
+  --bg-surface: var(--neutral-150);
+  --bg-surface-sunken: var(--neutral-200);
+  --bg-surface-raised: var(--neutral-50);
+  --bg-inverse: var(--neutral-1000);
+  --bg-overlay-hover: #0a0a0a0f;
+  --bg-track: var(--neutral-350);
+  --bg-track-inverse: var(--neutral-700);
+  --bg-scrim: #0a0a0a66;
+  --text-primary: var(--neutral-1000);
+  --text-secondary: var(--neutral-600);
+  --text-on-inverse: var(--neutral-300);
+  --text-on-inverse-secondary: var(--neutral-450);
+  --text-on-accent: var(--neutral-100);
+  --border-subtle: #0a0a0a14;
+  --border-strong: #0a0a0a26;
+  --border-on-inverse: #ffffff17;
+  --accent-default: var(--neutral-1000);
+  --accent-hover: var(--neutral-800);
+  --accent-subtle: var(--neutral-350);
+  --status-success-fg: var(--green-600);
+  --status-success-bg: #2e6b461f;
+  --status-warning-fg: var(--amber-700);
+  --status-warning-bg: #b0781424;
+  --status-danger-fg: var(--red-600);
+  --status-danger-bg: #a8322b1a;
+  --status-info-fg: var(--blue-600);
+  --status-info-bg: #3d5a801c;
+  --data-1: var(--neutral-1000);
+  --data-2: var(--neutral-550);
+  --data-3: var(--neutral-50);
+  --font-sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  --radius-full: 999px;
+  --size-control-xs: 24px;
+  --size-control-sm: 32px;
+  --size-control-md: 40px;
+  --size-control-lg: 48px;
+  --size-avatar-sm: 24px;
+  --size-avatar-md: 32px;
+  --size-avatar-lg: 40px;
+  --size-icon-sm: 16px;
+  --size-icon-md: 20px;
+  --size-dialog-md: 440px;
+  --size-content-max: 1440px;
+  --shadow-ring: inset 0 0 0 1px #0a0a0a14;
+  --shadow-sm: 0 1px 1px #0a0a0a08, 0 16px 32px -24px #0a0a0a4d;
+  --shadow-lg: 0 2px 8px #0a0a0a12, 0 32px 72px -24px #0a0a0a66;
+  --shadow-accent: 0 12px 20px -12px #0a0a0abf;
+}
+[data-theme="dark"] {
+  --bg-canvas: var(--neutral-950);
+  --bg-surface: var(--neutral-900);
+  --bg-surface-sunken: var(--neutral-850);
+  --bg-surface-raised: var(--neutral-800);
+  --bg-inverse: var(--neutral-1000);
+  --bg-overlay-hover: #ffffff12;
+  --bg-track: var(--neutral-750);
+  --bg-scrim: #000000a6;
+  --text-primary: var(--neutral-300);
+  --text-secondary: var(--neutral-450);
+  --text-on-accent: var(--neutral-1000);
+  --border-subtle: #ffffff14;
+  --border-strong: #ffffff26;
+  --border-on-inverse: #ffffff1a;
+  --accent-default: var(--neutral-300);
+  --accent-hover: var(--neutral-100);
+  --accent-subtle: var(--neutral-750);
+  --status-success-fg: var(--green-300);
+  --status-success-bg: #7fc79b21;
+  --status-warning-fg: var(--amber-300);
+  --status-warning-bg: #e0b05c21;
+  --status-danger-fg: var(--red-300);
+  --status-danger-bg: #f08a8021;
+  --status-info-fg: var(--blue-300);
+  --status-info-bg: #9db8de21;
+  --data-1: var(--neutral-300);
+  --data-2: var(--neutral-500);
+  --data-3: var(--neutral-700);
+  --shadow-ring: inset 0 0 0 1px #ffffff14;
+  --shadow-sm: 0 1px 2px #00000066, 0 16px 32px -20px #000000d9;
+  --shadow-lg: 0 2px 8px #00000080, 0 40px 80px -28px #000000f2;
+}
+
+.ds-text--display-lg { font: 600 48px/52px var(--font-sans); letter-spacing: -0.03em; }
+.ds-text--display-md { font: 600 32px/40px var(--font-sans); letter-spacing: -0.02em; }
+.ds-text--heading-lg { font: 600 24px/32px var(--font-sans); letter-spacing: -0.01em; }
+.ds-text--heading-md { font: 600 20px/28px var(--font-sans); letter-spacing: -0.01em; }
+.ds-text--heading-sm { font: 600 16px/24px var(--font-sans); }
+.ds-text--body-md { font: 400 14px/20px var(--font-sans); }
+.ds-text--body-sm { font: 400 12px/16px var(--font-sans); }
+.ds-text--label-md { font: 500 14px/20px var(--font-sans); }
+.ds-text--label-sm { font: 500 12px/16px var(--font-sans); }
+.ds-text--label-xs { font: 600 11px/16px var(--font-sans); letter-spacing: 0.01em; }

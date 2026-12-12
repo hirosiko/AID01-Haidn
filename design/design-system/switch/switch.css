@@ -1,0 +1,65 @@
+/* Switch · design system 2food · spec: spec.md
+   Chỉ dùng token --ds-* khai trong ../tokens/tokens.css.
+   Dựng: <button role="switch" aria-checked="false" class="ds-switch"><span class="ds-switch__handle"></span></button>
+   State ép tĩnh: .is-hover .is-focus .is-pressed .is-disabled .is-selected (bật) */
+.ds-switch {
+  position: relative; flex: none; display: inline-block;
+  box-sizing: border-box; width: var(--ds-switch-track-width); height: var(--ds-switch-track-height);
+  margin: 0; padding: 0; cursor: pointer;
+  border: var(--ds-switch-track-outline-width) solid var(--ds-color-outline); border-radius: var(--ds-radius-full);
+  background: var(--ds-color-surface-container-highest);
+  transition: background-color var(--ds-motion-duration-short-4) var(--ds-motion-easing-standard);
+}
+.ds-switch:focus-visible, .ds-switch.is-focus { outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring-color); outline-offset: var(--ds-focus-ring-offset); }
+
+/* Handle: tâm handle cách mép trong track đúng nửa chiều cao track */
+.ds-switch__handle {
+  --_handle-size: var(--ds-switch-handle-size);
+  position: absolute; top: 50%;
+  left: calc(var(--ds-switch-track-height) / 2 - var(--ds-switch-track-outline-width));
+  width: var(--_handle-size); height: var(--_handle-size);
+  transform: translate(-50%, -50%); border-radius: var(--ds-radius-full);
+  background: var(--ds-color-outline);
+  transition: left var(--ds-motion-duration-short-4) var(--ds-motion-easing-standard),
+              width var(--ds-motion-duration-short-2) var(--ds-motion-easing-standard),
+              height var(--ds-motion-duration-short-2) var(--ds-motion-easing-standard);
+}
+/* State layer tròn 40px quanh handle */
+.ds-switch__handle::before {
+  content: ""; position: absolute; top: 50%; left: 50%;
+  width: var(--ds-selection-state-layer-size); height: var(--ds-selection-state-layer-size);
+  transform: translate(-50%, -50%); border-radius: var(--ds-radius-full);
+  background: var(--ds-color-on-surface); opacity: 0; pointer-events: none;
+}
+.ds-switch:hover .ds-switch__handle::before, .ds-switch.is-hover .ds-switch__handle::before { opacity: var(--ds-state-hover-opacity); }
+.ds-switch:focus-visible .ds-switch__handle::before, .ds-switch.is-focus .ds-switch__handle::before { opacity: var(--ds-state-focus-opacity); }
+.ds-switch:active .ds-switch__handle::before, .ds-switch.is-pressed .ds-switch__handle::before { opacity: var(--ds-state-pressed-opacity); }
+.ds-switch:hover .ds-switch__handle, .ds-switch.is-hover .ds-switch__handle { background: var(--ds-color-on-surface-variant); }
+.ds-switch:active .ds-switch__handle, .ds-switch.is-pressed .ds-switch__handle { --_handle-size: var(--ds-switch-handle-size-pressed); }
+
+/* Bật */
+.ds-switch[aria-checked="true"], .ds-switch.is-selected { border-color: var(--ds-color-primary); background: var(--ds-color-primary); }
+.ds-switch[aria-checked="true"] .ds-switch__handle, .ds-switch.is-selected .ds-switch__handle {
+  --_handle-size: var(--ds-switch-handle-size-selected);
+  left: calc(100% - var(--ds-switch-track-height) / 2 + var(--ds-switch-track-outline-width));
+  background: var(--ds-color-on-primary);
+}
+.ds-switch[aria-checked="true"]:hover .ds-switch__handle, .ds-switch.is-selected.is-hover .ds-switch__handle { background: var(--ds-color-primary-container); }
+.ds-switch[aria-checked="true"] .ds-switch__handle::before, .ds-switch.is-selected .ds-switch__handle::before { background: var(--ds-color-primary); }
+.ds-switch[aria-checked="true"]:active .ds-switch__handle, .ds-switch.is-selected.is-pressed .ds-switch__handle { --_handle-size: var(--ds-switch-handle-size-pressed); }
+
+/* Disabled */
+.ds-switch:disabled, .ds-switch[aria-disabled="true"], .ds-switch.is-disabled {
+  cursor: default;
+  border-color: color-mix(in srgb, var(--ds-color-on-surface) calc(var(--ds-state-disabled-container-opacity) * 100%), transparent);
+  background: color-mix(in srgb, var(--ds-color-surface-container-highest) calc(var(--ds-state-disabled-container-opacity) * 100%), transparent);
+}
+.ds-switch:disabled .ds-switch__handle, .ds-switch[aria-disabled="true"] .ds-switch__handle, .ds-switch.is-disabled .ds-switch__handle {
+  background: color-mix(in srgb, var(--ds-color-on-surface) calc(var(--ds-state-disabled-content-opacity) * 100%), transparent);
+}
+.ds-switch:disabled[aria-checked="true"], .ds-switch[aria-disabled="true"][aria-checked="true"], .ds-switch.is-disabled.is-selected {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--ds-color-on-surface) calc(var(--ds-state-disabled-container-opacity) * 100%), transparent);
+}
+.ds-switch:disabled[aria-checked="true"] .ds-switch__handle, .ds-switch[aria-disabled="true"][aria-checked="true"] .ds-switch__handle, .ds-switch.is-disabled.is-selected .ds-switch__handle { background: var(--ds-color-surface); }
+.ds-switch:disabled .ds-switch__handle::before, .ds-switch[aria-disabled="true"] .ds-switch__handle::before, .ds-switch.is-disabled .ds-switch__handle::before { opacity: 0; }

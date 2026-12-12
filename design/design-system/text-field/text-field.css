@@ -1,0 +1,76 @@
+/* Text field · design system 2food · spec: spec.md
+   Chỉ dùng token --ds-* khai trong ../tokens/tokens.css.
+   Dựng: <div class="ds-text-field"><input|textarea><label>…</label><div class="ds-text-field__supporting">…</div></div>
+   Nhãn đặt SAU ô nhập trong mã (để đổi màu theo :focus), luôn nổi trên viền.
+   Nền dưới nhãn lấy --ds-text-field-container-color; vùng chứa không phải surface thì gán lại biến này.
+   State ép tĩnh: .is-hover .is-focus .is-disabled .is-readonly · status: .is-error */
+.ds-text-field { position: relative; display: block; }
+.ds-text-field > input, .ds-text-field > textarea {
+  box-sizing: border-box; display: block; width: 100%; margin: 0;
+  padding: var(--ds-text-field-padding-y) var(--ds-text-field-padding-x);
+  border: var(--ds-text-field-outline-width) solid var(--ds-color-outline); border-radius: var(--ds-text-field-radius);
+  background: transparent; color: var(--ds-color-on-surface); caret-color: var(--ds-color-primary);
+  font: var(--ds-type-body-large); letter-spacing: var(--ds-type-body-large-tracking); resize: none; outline: none;
+  transition: border-color var(--ds-motion-duration-short-2) var(--ds-motion-easing-standard), box-shadow var(--ds-motion-duration-short-2) var(--ds-motion-easing-standard);
+}
+.ds-text-field > input::placeholder, .ds-text-field > textarea::placeholder { color: var(--ds-color-on-surface-variant); opacity: 1; }
+.ds-text-field > label {
+  position: absolute; left: calc(var(--ds-text-field-padding-x) - var(--ds-space-xs)); top: 0; transform: translateY(-50%);
+  max-width: calc(100% - 2 * var(--ds-text-field-padding-x)); padding: 0 var(--ds-space-xs);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  background: var(--ds-text-field-container-color); color: var(--ds-color-on-surface-variant);
+  font: var(--ds-type-body-small); letter-spacing: var(--ds-type-body-small-tracking); pointer-events: none;
+}
+.ds-text-field__supporting {
+  display: flex; justify-content: space-between; gap: var(--ds-space-lg);
+  padding: var(--ds-space-xs) var(--ds-text-field-padding-x) 0;
+  color: var(--ds-color-on-surface-variant); font: var(--ds-type-body-small); letter-spacing: var(--ds-type-body-small-tracking);
+}
+.ds-text-field__counter { margin-left: auto; flex: none; }
+
+/* state: hover */
+.ds-text-field > input:hover, .ds-text-field > textarea:hover,
+.ds-text-field.is-hover > input, .ds-text-field.is-hover > textarea { border-color: var(--ds-color-on-surface); }
+/* state: focus (viền dày lên bằng bóng trong, ô không đổi kích thước) */
+.ds-text-field > input:focus, .ds-text-field > textarea:focus,
+.ds-text-field.is-focus > input, .ds-text-field.is-focus > textarea {
+  border-color: var(--ds-color-primary);
+  box-shadow: inset 0 0 0 calc(var(--ds-text-field-outline-width-focus) - var(--ds-text-field-outline-width)) var(--ds-color-primary);
+}
+.ds-text-field > input:focus ~ label, .ds-text-field > textarea:focus ~ label, .ds-text-field.is-focus > label { color: var(--ds-color-primary); }
+
+/* status: error (thắng hover, focus) */
+.ds-text-field.is-error > input, .ds-text-field.is-error > textarea,
+.ds-text-field > input[aria-invalid="true"], .ds-text-field > textarea[aria-invalid="true"] {
+  border-color: var(--ds-color-error); caret-color: var(--ds-color-error);
+  box-shadow: inset 0 0 0 calc(var(--ds-text-field-outline-width-focus) - var(--ds-text-field-outline-width)) var(--ds-color-error);
+}
+.ds-text-field.is-error > label, .ds-text-field.is-error > .ds-text-field__supporting { color: var(--ds-color-error); }
+
+/* disabled, readOnly */
+.ds-text-field > input:disabled, .ds-text-field > textarea:disabled,
+.ds-text-field.is-disabled > input, .ds-text-field.is-disabled > textarea {
+  border-color: color-mix(in srgb, var(--ds-color-on-surface) calc(var(--ds-state-disabled-container-opacity) * 100%), transparent);
+  color: color-mix(in srgb, var(--ds-color-on-surface) calc(var(--ds-state-disabled-content-opacity) * 100%), transparent);
+  box-shadow: none; cursor: not-allowed;
+}
+.ds-text-field > input:disabled ~ label, .ds-text-field > textarea:disabled ~ label, .ds-text-field.is-disabled > label,
+.ds-text-field > input:disabled ~ .ds-text-field__supporting, .ds-text-field > textarea:disabled ~ .ds-text-field__supporting,
+.ds-text-field.is-disabled > .ds-text-field__supporting {
+  color: color-mix(in srgb, var(--ds-color-on-surface) calc(var(--ds-state-disabled-content-opacity) * 100%), transparent);
+}
+.ds-text-field > input:read-only:not(:disabled), .ds-text-field > textarea:read-only:not(:disabled),
+.ds-text-field.is-readonly > input, .ds-text-field.is-readonly > textarea { border-style: dashed; box-shadow: none; }
+/* readOnly không đổi viền, label khi focus (error vẫn thắng) */
+.ds-text-field:not(.is-error) > input:read-only:not(:disabled):not([aria-invalid="true"]):focus,
+.ds-text-field:not(.is-error) > textarea:read-only:not(:disabled):not([aria-invalid="true"]):focus,
+.ds-text-field.is-focus:not(.is-error) > input:read-only:not(:disabled):not([aria-invalid="true"]),
+.ds-text-field.is-focus:not(.is-error) > textarea:read-only:not(:disabled):not([aria-invalid="true"]),
+.ds-text-field.is-readonly.is-focus:not(.is-error) > input, .ds-text-field.is-readonly.is-focus:not(.is-error) > textarea,
+.ds-text-field.is-readonly:not(.is-error) > input:focus, .ds-text-field.is-readonly:not(.is-error) > textarea:focus { border-color: var(--ds-color-outline); }
+.ds-text-field:not(.is-error) > input:read-only:not(:disabled):focus ~ label,
+.ds-text-field:not(.is-error) > textarea:read-only:not(:disabled):focus ~ label,
+.ds-text-field.is-focus:not(.is-error) > input:read-only:not(:disabled) ~ label,
+.ds-text-field.is-focus:not(.is-error) > textarea:read-only:not(:disabled) ~ label,
+.ds-text-field.is-readonly.is-focus:not(.is-error) > label,
+.ds-text-field.is-readonly:not(.is-error) > input:focus ~ label, .ds-text-field.is-readonly:not(.is-error) > textarea:focus ~ label { color: var(--ds-color-on-surface-variant); }

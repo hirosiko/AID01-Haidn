@@ -1,0 +1,26 @@
+<!doctype html>
+<!--
+  Trang xem ảnh của MỘT lượt research. Copy nguyên file này thành <thư mục lượt research>/index.html,
+  không sửa gì: data nằm ở data.js cạnh nó. Đường dẫn ../../../../ đúng cho cả
+  design/features/<ID>/research/<topic>/ và design/design-system/<component>/research/<topic>/.
+  Mở bằng double-click là xem được (không cần server).
+-->
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Research</title>
+<link rel="stylesheet" href="../../../../_shared/research-viewer/viewer.css" />
+</head>
+<body>
+<header>
+  <a class="back-link" href="../README.md">Mục lục research</a>
+  <h1 id="page-title"></h1>
+  <p id="page-subtitle"></p>
+</header>
+<main id="app"></main>
+<script src="data.js"></script>
+<script src="../../../../_shared/research-viewer/viewer.js"></script>
+<script>ResearchViewer.render(window.RESEARCH_DATA);</script>
+</body>
+</html>

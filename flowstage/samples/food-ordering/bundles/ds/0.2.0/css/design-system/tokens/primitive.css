@@ -1,0 +1,271 @@
+/* Tầng Primitive của core: bảng màu Tailwind CSS v3.4.17 (src/public/colors.js), chép nguyên giá trị. Không sửa tay.
+   22 họ × 11 bậc (50–950) và trắng, đen. Chỉ theme của sản phẩm (--ds-theme-*) được trỏ vào đây;
+   Semantic, component và màn không dùng --ds-primitive-*. */
+:root {
+  --ds-primitive-white: #ffffff;
+  --ds-primitive-black: #000000;
+  /* slate */
+  --ds-primitive-slate-50: #f8fafc;
+  --ds-primitive-slate-100: #f1f5f9;
+  --ds-primitive-slate-200: #e2e8f0;
+  --ds-primitive-slate-300: #cbd5e1;
+  --ds-primitive-slate-400: #94a3b8;
+  --ds-primitive-slate-500: #64748b;
+  --ds-primitive-slate-600: #475569;
+  --ds-primitive-slate-700: #334155;
+  --ds-primitive-slate-800: #1e293b;
+  --ds-primitive-slate-900: #0f172a;
+  --ds-primitive-slate-950: #020617;
+  /* gray */
+  --ds-primitive-gray-50: #f9fafb;
+  --ds-primitive-gray-100: #f3f4f6;
+  --ds-primitive-gray-200: #e5e7eb;
+  --ds-primitive-gray-300: #d1d5db;
+  --ds-primitive-gray-400: #9ca3af;
+  --ds-primitive-gray-500: #6b7280;
+  --ds-primitive-gray-600: #4b5563;
+  --ds-primitive-gray-700: #374151;
+  --ds-primitive-gray-800: #1f2937;
+  --ds-primitive-gray-900: #111827;
+  --ds-primitive-gray-950: #030712;
+  /* zinc */
+  --ds-primitive-zinc-50: #fafafa;
+  --ds-primitive-zinc-100: #f4f4f5;
+  --ds-primitive-zinc-200: #e4e4e7;
+  --ds-primitive-zinc-300: #d4d4d8;
+  --ds-primitive-zinc-400: #a1a1aa;
+  --ds-primitive-zinc-500: #71717a;
+  --ds-primitive-zinc-600: #52525b;
+  --ds-primitive-zinc-700: #3f3f46;
+  --ds-primitive-zinc-800: #27272a;
+  --ds-primitive-zinc-900: #18181b;
+  --ds-primitive-zinc-950: #09090b;
+  /* neutral */
+  --ds-primitive-neutral-50: #fafafa;
+  --ds-primitive-neutral-100: #f5f5f5;
+  --ds-primitive-neutral-200: #e5e5e5;
+  --ds-primitive-neutral-300: #d4d4d4;
+  --ds-primitive-neutral-400: #a3a3a3;
+  --ds-primitive-neutral-500: #737373;
+  --ds-primitive-neutral-600: #525252;
+  --ds-primitive-neutral-700: #404040;
+  --ds-primitive-neutral-800: #262626;
+  --ds-primitive-neutral-900: #171717;
+  --ds-primitive-neutral-950: #0a0a0a;
+  /* stone */
+  --ds-primitive-stone-50: #fafaf9;
+  --ds-primitive-stone-100: #f5f5f4;
+  --ds-primitive-stone-200: #e7e5e4;
+  --ds-primitive-stone-300: #d6d3d1;
+  --ds-primitive-stone-400: #a8a29e;
+  --ds-primitive-stone-500: #78716c;
+  --ds-primitive-stone-600: #57534e;
+  --ds-primitive-stone-700: #44403c;
+  --ds-primitive-stone-800: #292524;
+  --ds-primitive-stone-900: #1c1917;
+  --ds-primitive-stone-950: #0c0a09;
+  /* red */
+  --ds-primitive-red-50: #fef2f2;
+  --ds-primitive-red-100: #fee2e2;
+  --ds-primitive-red-200: #fecaca;
+  --ds-primitive-red-300: #fca5a5;
+  --ds-primitive-red-400: #f87171;
+  --ds-primitive-red-500: #ef4444;
+  --ds-primitive-red-600: #dc2626;
+  --ds-primitive-red-700: #b91c1c;
+  --ds-primitive-red-800: #991b1b;
+  --ds-primitive-red-900: #7f1d1d;
+  --ds-primitive-red-950: #450a0a;
+  /* orange */
+  --ds-primitive-orange-50: #fff7ed;
+  --ds-primitive-orange-100: #ffedd5;
+  --ds-primitive-orange-200: #fed7aa;
+  --ds-primitive-orange-300: #fdba74;
+  --ds-primitive-orange-400: #fb923c;
+  --ds-primitive-orange-500: #f97316;
+  --ds-primitive-orange-600: #ea580c;
+  --ds-primitive-orange-700: #c2410c;
+  --ds-primitive-orange-800: #9a3412;
+  --ds-primitive-orange-900: #7c2d12;
+  --ds-primitive-orange-950: #431407;
+  /* amber */
+  --ds-primitive-amber-50: #fffbeb;
+  --ds-primitive-amber-100: #fef3c7;
+  --ds-primitive-amber-200: #fde68a;
+  --ds-primitive-amber-300: #fcd34d;
+  --ds-primitive-amber-400: #fbbf24;
+  --ds-primitive-amber-500: #f59e0b;
+  --ds-primitive-amber-600: #d97706;
+  --ds-primitive-amber-700: #b45309;
+  --ds-primitive-amber-800: #92400e;
+  --ds-primitive-amber-900: #78350f;
+  --ds-primitive-amber-950: #451a03;
+  /* yellow */
+  --ds-primitive-yellow-50: #fefce8;
+  --ds-primitive-yellow-100: #fef9c3;
+  --ds-primitive-yellow-200: #fef08a;
+  --ds-primitive-yellow-300: #fde047;
+  --ds-primitive-yellow-400: #facc15;
+  --ds-primitive-yellow-500: #eab308;
+  --ds-primitive-yellow-600: #ca8a04;
+  --ds-primitive-yellow-700: #a16207;
+  --ds-primitive-yellow-800: #854d0e;
+  --ds-primitive-yellow-900: #713f12;
+  --ds-primitive-yellow-950: #422006;
+  /* lime */
+  --ds-primitive-lime-50: #f7fee7;
+  --ds-primitive-lime-100: #ecfccb;
+  --ds-primitive-lime-200: #d9f99d;
+  --ds-primitive-lime-300: #bef264;
+  --ds-primitive-lime-400: #a3e635;
+  --ds-primitive-lime-500: #84cc16;
+  --ds-primitive-lime-600: #65a30d;
+  --ds-primitive-lime-700: #4d7c0f;
+  --ds-primitive-lime-800: #3f6212;
+  --ds-primitive-lime-900: #365314;
+  --ds-primitive-lime-950: #1a2e05;
+  /* green */
+  --ds-primitive-green-50: #f0fdf4;
+  --ds-primitive-green-100: #dcfce7;
+  --ds-primitive-green-200: #bbf7d0;
+  --ds-primitive-green-300: #86efac;
+  --ds-primitive-green-400: #4ade80;
+  --ds-primitive-green-500: #22c55e;
+  --ds-primitive-green-600: #16a34a;
+  --ds-primitive-green-700: #15803d;
+  --ds-primitive-green-800: #166534;
+  --ds-primitive-green-900: #14532d;
+  --ds-primitive-green-950: #052e16;
+  /* emerald */
+  --ds-primitive-emerald-50: #ecfdf5;
+  --ds-primitive-emerald-100: #d1fae5;
+  --ds-primitive-emerald-200: #a7f3d0;
+  --ds-primitive-emerald-300: #6ee7b7;
+  --ds-primitive-emerald-400: #34d399;
+  --ds-primitive-emerald-500: #10b981;
+  --ds-primitive-emerald-600: #059669;
+  --ds-primitive-emerald-700: #047857;
+  --ds-primitive-emerald-800: #065f46;
+  --ds-primitive-emerald-900: #064e3b;
+  --ds-primitive-emerald-950: #022c22;
+  /* teal */
+  --ds-primitive-teal-50: #f0fdfa;
+  --ds-primitive-teal-100: #ccfbf1;
+  --ds-primitive-teal-200: #99f6e4;
+  --ds-primitive-teal-300: #5eead4;
+  --ds-primitive-teal-400: #2dd4bf;
+  --ds-primitive-teal-500: #14b8a6;
+  --ds-primitive-teal-600: #0d9488;
+  --ds-primitive-teal-700: #0f766e;
+  --ds-primitive-teal-800: #115e59;
+  --ds-primitive-teal-900: #134e4a;
+  --ds-primitive-teal-950: #042f2e;
+  /* cyan */
+  --ds-primitive-cyan-50: #ecfeff;
+  --ds-primitive-cyan-100: #cffafe;
+  --ds-primitive-cyan-200: #a5f3fc;
+  --ds-primitive-cyan-300: #67e8f9;
+  --ds-primitive-cyan-400: #22d3ee;
+  --ds-primitive-cyan-500: #06b6d4;
+  --ds-primitive-cyan-600: #0891b2;
+  --ds-primitive-cyan-700: #0e7490;
+  --ds-primitive-cyan-800: #155e75;
+  --ds-primitive-cyan-900: #164e63;
+  --ds-primitive-cyan-950: #083344;
+  /* sky */
+  --ds-primitive-sky-50: #f0f9ff;
+  --ds-primitive-sky-100: #e0f2fe;
+  --ds-primitive-sky-200: #bae6fd;
+  --ds-primitive-sky-300: #7dd3fc;
+  --ds-primitive-sky-400: #38bdf8;
+  --ds-primitive-sky-500: #0ea5e9;
+  --ds-primitive-sky-600: #0284c7;
+  --ds-primitive-sky-700: #0369a1;
+  --ds-primitive-sky-800: #075985;
+  --ds-primitive-sky-900: #0c4a6e;
+  --ds-primitive-sky-950: #082f49;
+  /* blue */
+  --ds-primitive-blue-50: #eff6ff;
+  --ds-primitive-blue-100: #dbeafe;
+  --ds-primitive-blue-200: #bfdbfe;
+  --ds-primitive-blue-300: #93c5fd;
+  --ds-primitive-blue-400: #60a5fa;
+  --ds-primitive-blue-500: #3b82f6;
+  --ds-primitive-blue-600: #2563eb;
+  --ds-primitive-blue-700: #1d4ed8;
+  --ds-primitive-blue-800: #1e40af;
+  --ds-primitive-blue-900: #1e3a8a;
+  --ds-primitive-blue-950: #172554;
+  /* indigo */
+  --ds-primitive-indigo-50: #eef2ff;
+  --ds-primitive-indigo-100: #e0e7ff;
+  --ds-primitive-indigo-200: #c7d2fe;
+  --ds-primitive-indigo-300: #a5b4fc;
+  --ds-primitive-indigo-400: #818cf8;
+  --ds-primitive-indigo-500: #6366f1;
+  --ds-primitive-indigo-600: #4f46e5;
+  --ds-primitive-indigo-700: #4338ca;
+  --ds-primitive-indigo-800: #3730a3;
+  --ds-primitive-indigo-900: #312e81;
+  --ds-primitive-indigo-950: #1e1b4b;
+  /* violet */
+  --ds-primitive-violet-50: #f5f3ff;
+  --ds-primitive-violet-100: #ede9fe;
+  --ds-primitive-violet-200: #ddd6fe;
+  --ds-primitive-violet-300: #c4b5fd;
+  --ds-primitive-violet-400: #a78bfa;
+  --ds-primitive-violet-500: #8b5cf6;
+  --ds-primitive-violet-600: #7c3aed;
+  --ds-primitive-violet-700: #6d28d9;
+  --ds-primitive-violet-800: #5b21b6;
+  --ds-primitive-violet-900: #4c1d95;
+  --ds-primitive-violet-950: #2e1065;
+  /* purple */
+  --ds-primitive-purple-50: #faf5ff;
+  --ds-primitive-purple-100: #f3e8ff;
+  --ds-primitive-purple-200: #e9d5ff;
+  --ds-primitive-purple-300: #d8b4fe;
+  --ds-primitive-purple-400: #c084fc;
+  --ds-primitive-purple-500: #a855f7;
+  --ds-primitive-purple-600: #9333ea;
+  --ds-primitive-purple-700: #7e22ce;
+  --ds-primitive-purple-800: #6b21a8;
+  --ds-primitive-purple-900: #581c87;
+  --ds-primitive-purple-950: #3b0764;
+  /* fuchsia */
+  --ds-primitive-fuchsia-50: #fdf4ff;
+  --ds-primitive-fuchsia-100: #fae8ff;
+  --ds-primitive-fuchsia-200: #f5d0fe;
+  --ds-primitive-fuchsia-300: #f0abfc;
+  --ds-primitive-fuchsia-400: #e879f9;
+  --ds-primitive-fuchsia-500: #d946ef;
+  --ds-primitive-fuchsia-600: #c026d3;
+  --ds-primitive-fuchsia-700: #a21caf;
+  --ds-primitive-fuchsia-800: #86198f;
+  --ds-primitive-fuchsia-900: #701a75;
+  --ds-primitive-fuchsia-950: #4a044e;
+  /* pink */
+  --ds-primitive-pink-50: #fdf2f8;
+  --ds-primitive-pink-100: #fce7f3;
+  --ds-primitive-pink-200: #fbcfe8;
+  --ds-primitive-pink-300: #f9a8d4;
+  --ds-primitive-pink-400: #f472b6;
+  --ds-primitive-pink-500: #ec4899;
+  --ds-primitive-pink-600: #db2777;
+  --ds-primitive-pink-700: #be185d;
+  --ds-primitive-pink-800: #9d174d;
+  --ds-primitive-pink-900: #831843;
+  --ds-primitive-pink-950: #500724;
+  /* rose */
+  --ds-primitive-rose-50: #fff1f2;
+  --ds-primitive-rose-100: #ffe4e6;
+  --ds-primitive-rose-200: #fecdd3;
+  --ds-primitive-rose-300: #fda4af;
+  --ds-primitive-rose-400: #fb7185;
+  --ds-primitive-rose-500: #f43f5e;
+  --ds-primitive-rose-600: #e11d48;
+  --ds-primitive-rose-700: #be123c;
+  --ds-primitive-rose-800: #9f1239;
+  --ds-primitive-rose-900: #881337;
+  --ds-primitive-rose-950: #4c0519;
+}

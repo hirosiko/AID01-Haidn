@@ -1,0 +1,60 @@
+/* Bottom action bar (custom) · design system 2food · spec: spec.md
+   Thanh dính đáy chứa hành động chính của màn. Ghép từ Button (../button/button.css).
+   Chỉ dùng token --ds-* khai trong ../tokens/tokens.css.
+   --ds-size-safe-area-bottom: prototype gán theo khung máy. */
+.ds-bottom-action-bar {
+  flex: none; box-sizing: border-box; width: 100%;
+  display: flex; flex-direction: column; gap: var(--ds-space-sm);
+  padding: var(--ds-space-md) var(--ds-space-lg) calc(var(--ds-space-md) + var(--ds-size-safe-area-bottom, 0px));
+  background: var(--ds-color-surface-container); color: var(--ds-color-on-surface);
+}
+.ds-bottom-action-bar--fixed { position: absolute; left: 0; right: 0; bottom: 0; }
+
+/* total: dòng tổng + nút + dòng lý do */
+.ds-bottom-action-bar__total { display: flex; justify-content: space-between; align-items: baseline; gap: var(--ds-space-md); }
+.ds-bottom-action-bar__total-label { font: var(--ds-type-body-large); letter-spacing: var(--ds-type-body-large-tracking); color: var(--ds-color-on-surface-variant); }
+.ds-bottom-action-bar__total-value { font: var(--ds-type-title-large); letter-spacing: var(--ds-type-title-large-tracking); }
+.ds-bottom-action-bar__reason {
+  margin: 0; text-align: center; color: var(--ds-color-error);
+  font: var(--ds-type-body-small); letter-spacing: var(--ds-type-body-small-tracking);
+}
+/* Đang tính tổng: giá trị ẩn hẳn, Skeleton đặt trong __total đứng đúng chỗ giá trị */
+.ds-bottom-action-bar__total.is-loading { align-items: center; }
+.ds-bottom-action-bar__total.is-loading .ds-bottom-action-bar__total-value { display: none; }
+.ds-bottom-action-bar__total > .ds-skeleton { flex: none; width: var(--ds-bottom-action-bar-total-skeleton-width); height: var(--ds-type-title-large-size); margin: 0; }
+
+/* actions: 1–2 nút trên một hàng */
+.ds-bottom-action-bar--actions { flex-direction: row; flex-wrap: wrap; }
+.ds-bottom-action-bar--actions > .ds-button { flex: 1 1 40%; height: var(--ds-size-touch-target); }
+
+/* summary: thanh giỏ nổi, một nút lớn chứa số món + tổng tiền */
+.ds-bottom-action-bar--summary { background: transparent; padding-top: 0; }
+.ds-bottom-action-bar__summary {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-md);
+  box-sizing: border-box; width: 100%; height: 56px; margin: 0;
+  padding: 0 var(--ds-space-xl); border: 0; border-radius: var(--ds-radius-lg);
+  background: var(--ds-color-primary); color: var(--ds-color-on-primary);
+  box-shadow: var(--ds-elevation-2); cursor: pointer; text-align: left;
+  font: var(--ds-type-label-large); letter-spacing: var(--ds-type-label-large-tracking);
+}
+.ds-bottom-action-bar__summary::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: currentColor; opacity: 0; pointer-events: none;
+  transition: opacity var(--ds-motion-duration-short-2) var(--ds-motion-easing-standard);
+}
+.ds-bottom-action-bar__summary:hover::before, .ds-bottom-action-bar__summary.is-hover::before { opacity: var(--ds-state-hover-opacity); }
+.ds-bottom-action-bar__summary:focus-visible::before, .ds-bottom-action-bar__summary.is-focus::before { opacity: var(--ds-state-focus-opacity); }
+.ds-bottom-action-bar__summary:active::before, .ds-bottom-action-bar__summary.is-pressed::before { opacity: var(--ds-state-pressed-opacity); }
+.ds-bottom-action-bar__summary:focus-visible, .ds-bottom-action-bar__summary.is-focus {
+  outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring-color); outline-offset: var(--ds-focus-ring-offset);
+}
+.ds-bottom-action-bar__count {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: var(--ds-size-icon); height: var(--ds-size-icon); padding: 0 var(--ds-space-xs); box-sizing: border-box;
+  border-radius: var(--ds-radius-full); background: var(--ds-color-on-primary); color: var(--ds-color-primary);
+  font: var(--ds-type-label-medium); letter-spacing: var(--ds-type-label-medium-tracking);
+}
+.ds-bottom-action-bar__summary-label { flex: 1; display: flex; align-items: center; gap: var(--ds-space-md); }
+.ds-bottom-action-bar__summary-icon { flex: none; width: var(--ds-size-icon); height: var(--ds-size-icon); fill: currentColor; }
+.ds-bottom-action-bar__summary-value { font: var(--ds-type-title-medium); letter-spacing: var(--ds-type-title-medium-tracking); }

@@ -1,0 +1,45 @@
+/* Progress indicator · design system 2food · spec: spec.md
+   Chỉ dùng token --ds-* khai trong ../tokens/tokens.css.
+   Class: .ds-progress-indicator--linear · .ds-progress-indicator--circular; .is-indeterminate (không biết tiến độ).
+   Determinate: đặt biến --ds-progress-value (0–1) trên phần tử. Phần con: __indicator (linear); track là nền của chính phần tử. */
+.ds-progress-indicator { display: block; box-sizing: border-box; color: var(--ds-color-primary); }
+
+/* Linear */
+.ds-progress-indicator--linear {
+  position: relative; overflow: hidden; width: 100%; height: var(--ds-progress-linear-height);
+  border-radius: var(--ds-radius-full); background: var(--ds-color-surface-container-highest);
+}
+.ds-progress-indicator--linear .ds-progress-indicator__indicator {
+  position: absolute; top: 0; bottom: 0; left: 0; border-radius: inherit; background: currentColor;
+  width: calc(var(--ds-progress-value, 0) * 100%);
+  transition: width var(--ds-motion-duration-medium-2) var(--ds-motion-easing-standard);
+}
+.ds-progress-indicator--linear.is-indeterminate .ds-progress-indicator__indicator {
+  width: 40%; animation: ds-progress-linear 1600ms var(--ds-motion-easing-standard) infinite;
+}
+
+/* Circular: vòng tròn vẽ bằng conic-gradient + mask */
+.ds-progress-indicator--circular {
+  --_stroke: var(--ds-progress-circular-stroke);
+  position: relative; width: var(--ds-progress-circular-size); height: var(--ds-progress-circular-size);
+  border-radius: var(--ds-radius-full);
+  background: conic-gradient(currentColor calc(var(--ds-progress-value, 0) * 360deg), var(--ds-color-surface-container-highest) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--_stroke)), currentColor calc(100% - var(--_stroke) + 0.5px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - var(--_stroke)), currentColor calc(100% - var(--_stroke) + 0.5px));
+}
+/* Indeterminate: cung 1/4 vòng quay trên track (track tròn đều nên quay không lộ) */
+.ds-progress-indicator--circular.is-indeterminate {
+  background: conic-gradient(currentColor 0 90deg, var(--ds-color-surface-container-highest) 0);
+  animation: ds-progress-spin 1000ms linear infinite;
+}
+/* Nhỏ: cỡ icon, nét mảnh hơn; chưa khai token nét nhỏ thì dùng nét mặc định */
+.ds-progress-indicator--small {
+  --ds-progress-circular-size: var(--ds-size-icon);
+  --_stroke: var(--ds-progress-circular-stroke-small, var(--ds-progress-circular-stroke));
+}
+
+@keyframes ds-progress-linear { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@keyframes ds-progress-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .ds-progress-indicator.is-indeterminate, .ds-progress-indicator.is-indeterminate .ds-progress-indicator__indicator { animation-duration: 3000ms; }
+}

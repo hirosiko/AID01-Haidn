@@ -1,0 +1,45 @@
+/* Search · design system 2food · spec: spec.md
+   Chỉ dùng token --ds-* khai trong ../tokens/tokens.css.
+   Class: .ds-search--bar (ô tìm dạng viên thuốc) · .ds-search--view (màn tìm toàn khung); phần con __icon, __input, __header, __body.
+   State ép tĩnh: .is-hover .is-focus .is-pressed .is-disabled */
+.ds-search { box-sizing: border-box; color: var(--ds-color-on-surface); }
+.ds-search__icon { width: var(--ds-size-icon); height: var(--ds-size-icon); fill: currentColor; flex: none; color: var(--ds-color-on-surface-variant); }
+.ds-search__input {
+  flex: 1; min-width: 0; border: 0; outline: none; background: transparent; padding: 0; margin: 0;
+  font: var(--ds-type-body-large); letter-spacing: var(--ds-type-body-large-tracking); color: var(--ds-color-on-surface);
+}
+.ds-search__input::placeholder { color: var(--ds-color-on-surface-variant); }
+
+/* Bar */
+.ds-search--bar {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; align-items: center; gap: var(--ds-space-lg);
+  height: var(--ds-search-bar-height); padding: 0 var(--ds-space-lg);
+  border-radius: var(--ds-search-bar-radius); background: var(--ds-color-surface-container-high);
+  cursor: text;
+}
+.ds-search--bar::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: var(--ds-color-on-surface); opacity: 0; pointer-events: none;
+  transition: opacity var(--ds-motion-duration-short-2) var(--ds-motion-easing-standard);
+}
+.ds-search--bar:hover::before, .ds-search--bar.is-hover::before { opacity: var(--ds-state-hover-opacity); }
+.ds-search--bar:active::before, .ds-search--bar.is-pressed::before { opacity: var(--ds-state-pressed-opacity); }
+.ds-search--bar:focus-within, .ds-search--bar.is-focus { outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring-color); outline-offset: var(--ds-focus-ring-offset); }
+.ds-search--bar.is-disabled, .ds-search--bar:has(.ds-search__input:disabled) { cursor: default; color: color-mix(in srgb, var(--ds-color-on-surface) calc(var(--ds-state-disabled-content-opacity) * 100%), transparent); }
+.ds-search--bar.is-disabled .ds-search__icon, .ds-search--bar:has(.ds-search__input:disabled) .ds-search__icon,
+.ds-search--bar.is-disabled .ds-search__input, .ds-search--bar:has(.ds-search__input:disabled) .ds-search__input,
+.ds-search--bar.is-disabled .ds-search__input::placeholder, .ds-search--bar:has(.ds-search__input:disabled) .ds-search__input::placeholder { color: inherit; }
+.ds-search--bar.is-disabled::before, .ds-search--bar:has(.ds-search__input:disabled)::before { opacity: 0; }
+
+/* View: chiếm toàn vùng chứa (position: relative) */
+.ds-search--view {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  background: var(--ds-color-surface-container-high);
+}
+.ds-search__header {
+  display: flex; align-items: center; gap: var(--ds-space-xs);
+  height: var(--ds-search-view-header-height); padding: 0 var(--ds-space-xs); flex: none;
+}
+.ds-search--view .ds-search__header { border-bottom: var(--ds-divider-thickness) solid var(--ds-color-outline); }
+.ds-search__body { flex: 1; overflow-y: auto; }

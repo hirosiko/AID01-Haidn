@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCR-03 Trang quán · 2food prototype</title>
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/button/button.css">
+<link rel="stylesheet" href="../../../../design-system/text-field/text-field.css">
+<link rel="stylesheet" href="../../../../design-system/snackbar/snackbar.css">
+<link rel="stylesheet" href="../../../../design-system/dialog/dialog.css">
+<link rel="stylesheet" href="../../../../design-system/bottom-sheet/bottom-sheet.css">
+<link rel="stylesheet" href="../../../../design-system/chip/chip.css">
+<link rel="stylesheet" href="../../../../design-system/switch/switch.css">
+<link rel="stylesheet" href="../../../../design-system/checkbox/checkbox.css">
+<link rel="stylesheet" href="../../../../design-system/radio-button/radio-button.css">
+<link rel="stylesheet" href="../../../../design-system/quantity-stepper/quantity-stepper.css">
+<link rel="stylesheet" href="../../../../design-system/icon-button/icon-button.css">
+<link rel="stylesheet" href="../../../../design-system/skeleton/skeleton.css">
+<link rel="stylesheet" href="../../../../design-system/tag/tag.css">
+<link rel="stylesheet" href="../../../../design-system/top-app-bar/top-app-bar.css">
+<link rel="stylesheet" href="../../../../design-system/list-item/list-item.css">
+<link rel="stylesheet" href="../../../../design-system/banner/banner.css">
+<link rel="stylesheet" href="../../../../design-system/search/search.css">
+<link rel="stylesheet" href="../../../../design-system/tabs/tabs.css">
+<link rel="stylesheet" href="../../../../design-system/bottom-action-bar/bottom-action-bar.css">
+<link rel="stylesheet" href="../../../../snowflake/order-summary/order-summary.css">
+<link rel="stylesheet" href="../../../../design-system/empty-state/empty-state.css">
+<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="../assets/discovery.css">
+</head>
+<body data-step="discovery" data-screen="SCR-03"
+  data-states="scr-03/loading scr-03/open scr-03/scrolled scr-03/closing-soon scr-03/closed scr-03/paused scr-03/with-cart scr-03/switch-cart-dialog scr-03/item-just-sold-out scr-03/menu-search scr-03/menu-search-empty scr-03/out-of-range scr-03/load-error scr-03/add-error">
+<div class="screen" id="app"></div>
+<script src="../../../../../planning/_generated/code-index/F001-food-ordering.js"></script>
+<script src="../../../../_shared/sample-data/sample-data.js"></script>
+<script src="../data/cart-checkout.js"></script>
+<script src="../data/discovery.js"></script>
+<script src="../assets/logic/common.js"></script>
+<script src="../assets/logic/discovery.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/bridge.js"></script>
+<script src="../assets/discovery-shared.js"></script>
+<script>
+(function () {
+  var X = window.DISC, D = X.D, L = P.L, esc = P.esc;
+  var m = null;
+  var timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function stopTimers() { timers.forEach(clearTimeout); timers = []; }
+
+  var STATES = {
+    "scr-03/loading": { scenario: "store-slow" },
+    "scr-03/open": { scenario: "store", skip: true },
+    "scr-03/scrolled": { scenario: "store", skip: true, then: function () { scrollBody(430); } },
+    "scr-03/closing-soon": { scenario: "store-closing", skip: true },
+    "scr-03/closed": { scenario: "store-closed", skip: true },
+    "scr-03/paused": { scenario: "store-paused", skip: true },
+    "scr-03/with-cart": { scenario: "store-cart", skip: true },
+    "scr-03/switch-cart-dialog": { scenario: "store-switch", skip: true, then: function () { plus("traDa"); } },
+    "scr-03/item-just-sold-out": { scenario: "store-sold-out", skip: true, then: function () { plus("nem"); } },
+    "scr-03/menu-search": { scenario: "store-search", skip: true, then: function () { openSearch("nem"); } },
+    "scr-03/menu-search-empty": { scenario: "store-search", skip: true, then: function () { openSearch("zzz"); } },
+    "scr-03/out-of-range": { scenario: "store-share-far", skip: true },
+    "scr-03/load-error": { scenario: "menu-fail", skip: true, then: function () { showError(); } },
+    "scr-03/add-error": { scenario: "store-add-fail", skip: true, then: function () { plus("nem"); } }
+  };
+  var SCENARIOS = ["store", "store-slow", "store-closing", "store-closed", "store-paused", "store-cart", "store-switch", "store-sold-out",
+    "store-just-closed", "store-add-fail", "store-search", "store-share-far", "menu-fail"];
+
+  function freshModel(name, storeKey) {
+    var s = name ? X.applyScenario(name) : X.scen();
+    return { scenario: s.name, store: storeKey || s.store, cartAdd: s.cartAdd, menu: s.menu, share: !!s.share,
+      view: "scr-03/loading", searchOn: false, q: "", prev: null, overlay: null, toast: null, toastItem: null, pending: null, scrolled: false };
+  }
+  function store() { return X.store(m.store, X.address(), m.share ? { km: D.shareFarKm } : null); }
+  function isOut(it) { return !!it.out || (X.flags(m.store).out || []).indexOf(it.id) >= 0; }
+  function cartHere() { var c = X.cart(); return c && c.store === m.store ? c : null; }
+  /* State nội dung theo trạng thái quán và giỏ */
+  function contentState() {
+    var s = store();
+    if (m.share && !L.inRadius(s.km)) return "scr-03/out-of-range";
+    if (s.status === "DONG_CUA") return "scr-03/closed";
+    if (s.status === "TAM_NGUNG") return "scr-03/paused";
+    if (cartHere()) return "scr-03/with-cart";
+    if (s.status === "SAP_DONG") return "scr-03/closing-soon";
+    return "scr-03/open";
+  }
+  var LOADING = { "scr-03/loading": 1, "scr-03/load-error": 1 };
+  function shown() {
+    if (m.overlay) return m.overlay;
+    if (m.searchOn) return m.view;
+    if (m.scrolled && (m.view === "scr-03/open" || m.view === "scr-03/with-cart")) return "scr-03/scrolled";
+    return m.view;
+  }
+
+  /* ---------- Vẽ ---------- */
+  function skel(w, h, extra) { return '<div class="ds-skeleton ds-skeleton--line" style="width:' + w + ";height:" + (h || 14) + "px;" + (extra || "") + '"></div>'; }
+  function backBtn() { return '<button class="ds-icon-button" data-act="back" data-src="SCR-03#1" data-note="Giả định: back về màn đã mở SCR-03 (nhớ trong phiên), chưa có thì SCR-01" aria-label="Quay lại">' + P.icon("back") + "</button>"; }
+  function loadingView() {
+    var h = '<div class="d-cover ds-skeleton" style="border-radius:var(--ds-radius-none)" data-src="UC-02#B1" data-note="Giả định: skeleton ảnh bìa, dòng thông tin, 4 dòng món trong lúc gọi StoreMenu (OQ-2)"><div class="d-cover-actions">' + backBtn() + "</div></div>";
+    h += '<div style="padding:12px 16px" data-src="UC-02#B1">' + skel("60%", 24) + skel("85%") + "</div>";
+    for (var i = 0; i < 4; i++) h += '<div class="d-item"><div class="info">' + skel("50%", 16) + skel("90%") + skel("30%") + '</div><div class="ds-skeleton" style="width:88px;height:88px;border-radius:var(--ds-radius-md)"></div></div>';
+    return h;
+  }
+  function infoLine(s) {
+    return '<div class="d-store-info" data-src="SCR-03#2">' +
+      '<span data-src="BR-06">' + (L.isNewStore(s.reviews) ? "" : "★ ") + esc(L.ratingLabel(s.rating, s.reviews)) + "</span>" +
+      '<span class="dot" data-src="BR-06 BR-02">' + esc(L.kmLabel(s.km)) + "</span>" +
+      '<span class="dot" data-src="BR-03">' + esc(L.etaLabel(s.etaMin)) + "</span>" +
+      '<span class="dot' + (s.free ? " d-free" : "") + '" data-src="BR-05">' + esc(L.feeLabel(s, s.km)) + "</span>" +
+      '<span class="dot" data-src="SCR-03#2" data-note="Giả định định dạng giờ mở cửa: {hh:mm}–{hh:mm}">' + esc(s.open + "–" + s.close) + "</span></div>";
+  }
+  function banner(s) {
+    if (s.status === "SAP_DONG") return '<div class="ds-banner ds-banner--warning" data-src="SCR-03#3 BR-04" data-ds="banner">' + P.icon("schedule", "ds-banner__icon") + '<span class="ds-banner__body"><span class="ds-banner__text">' + esc(P.quoted("BR-04", 0).replace("{giờ}", s.close)) + "</span></span></div>";
+    if (s.status === "DONG_CUA") {
+      return '<div class="ds-banner ds-banner--warning" data-src="SCR-03#3 MSG-03 BR-04 UC-02#E1 PRD:US3.1/AC03" data-msg="MSG-03" data-note="Giả định: {giờ} là giờ mở lại, kèm ngày nếu không phải hôm nay (OQ-1)" data-ds="banner">' + P.icon("store", "ds-banner__icon") + '<span class="ds-banner__body"><span class="ds-banner__text">' + esc(P.msg("MSG-03", { "giờ": X.reopenLabel(s) }).text) + "</span></span></div>";
+    }
+    if (s.status === "TAM_NGUNG") return '<div class="ds-banner ds-banner--warning" data-src="SCR-03#3 BR-04 PRD:US3.1/AC03" data-ds="banner">' + P.icon("store", "ds-banner__icon") + '<span class="ds-banner__body"><span class="ds-banner__text" data-src="none" data-note="Câu tạm: SRS mục 9 không có câu cho quán TAM_NGUNG trên SCR-03. Giả định, xem Open Questions của spec (OQ-1)">Quán đang tạm ngưng nhận đơn. Bạn vẫn có thể xem menu</span></span></div>';
+    return "";
+  }
+  function lineOfItem(it) { var c = cartHere(); return c ? c.lines.filter(function (l) { return l.item === it.id && !(l.options || []).length; })[0] || null : null; }
+  function qtyInCart(it) { var c = cartHere(); return c ? c.lines.filter(function (l) { return l.item === it.id; }).reduce(function (s, l) { return s + l.qty; }, 0) : 0; }
+  function itemRow(it, s) {
+    var out = isOut(it), closed = L.isClosed(s.status);
+    var tags = (it.best ? '<span class="label-tag ds-tag ds-tag--sm ds-tag--warning" data-src="BR-08">Bán chạy</span>' : "") + (out ? '<span class="label-tag ds-tag ds-tag--sm ds-tag--error" data-src="BR-08 PRD:US3.1/AC02">Hết món</span>' : "");
+    var price = '<div class="price" data-src="BR-08">' + esc(L.money(it.price)) + (it.was ? "<s>" + esc(L.money(it.was)) + "</s>" : "") + "</div>";
+    var info = '<div class="name">' + X.highlight(it.name, m.searchOn ? m.q : "") + '</div><div class="desc" data-src="BR-08 SCR-03#6">' + esc(it.desc.slice(0, L.ITEM_DESC_MAX)) + "</div>" + (tags ? "<div>" + tags + "</div>" : "") + price;
+    var infoEl = out
+      ? '<div class="info" aria-disabled="true">' + info + "</div>"
+      : '<div class="info" data-act="item" data-id="' + it.id + '" data-src="SCR-03#6 UC-02#B2" role="button" tabindex="0">' + info + "</div>";
+    var hasOpts = it.groups.length > 0;
+    var line = !hasOpts && !closed && !out ? lineOfItem(it) : null;
+    var ctrl;
+    if (line) {
+      ctrl = '<div class="ds-quantity-stepper" data-ds="quantity-stepper">' +
+        '<button class="ds-quantity-stepper__button" data-act="dec" data-id="' + it.id + '" data-src="SCR-03#6 UC-02#A2 BR-10" data-note="Giả định: − ở số lượng 1 bỏ món khỏi giỏ, không hỏi (OQ-7)" aria-label="Giảm">' + P.icon("remove", "sm") + "</button>" +
+        '<span class="ds-quantity-stepper__value">' + line.qty + "</span>" +
+        '<button class="ds-quantity-stepper__button" data-act="inc" data-id="' + it.id + '" data-src="SCR-03#6 UC-02#A2 BR-10" aria-label="Tăng"' + (line.qty >= L.ITEM_QTY_MAX ? " disabled" : "") + ">" + P.icon("add", "sm") + "</button></div>";
+    } else if (hasOpts) {
+      var q = qtyInCart(it);
+      ctrl = (q ? '<span class="qty-badge" data-src="UC-02#A2 S4.1:DA_THEM" data-note="Giả định: món có tuỳ chọn đã trong giỏ hiện số lượng, sửa ở SCR-05 (OQ-7)">' + q + "</span>" : "") +
+        '<button class="d-add add" data-act="plus" data-id="' + it.id + '" data-src="SCR-03#6 UC-02#A1" data-note="Giả định: + món có tuỳ chọn mở SCR-04 (OQ-7)" aria-label="Thêm"' + (out || closed ? " disabled" : "") + ">" + P.icon("add", "sm") + "</button>";
+    } else {
+      ctrl = '<button class="d-add add" data-act="plus" data-id="' + it.id + '" data-src="SCR-03#6 UC-02#A1 BR-04" aria-label="Thêm"' + (out || closed ? " disabled" : "") + ">" + P.icon("add", "sm") + "</button>";
+    }
+    return '<div class="d-item' + (out ? " out" : "") + '" data-ds="list-item">' + infoEl + '<div class="pic" style="background:' + it.color + '">' + X.pic(it.name, it.image) + ctrl + "</div></div>";
+  }
+  function menuBlocks(s) {
+    var h = "";
+    X.menu(m.store).forEach(function (g, gi) {
+      h += '<div class="d-group-title" id="grp-' + gi + '" data-src="SCR-03#5 PRD:US3.1/AC01">' + esc(g.group) + "</div>";
+      g.items.forEach(function (it) { h += itemRow(it, s); });
+    });
+    return h;
+  }
+  function searchView(s) {
+    var h = '<div class="d-menu-search"><button class="ds-icon-button" data-act="close-search" data-src="SCR-03#4" aria-label="Đóng tìm">' + P.icon("back") + "</button>" +
+      '<div class="ds-search ds-search--bar" data-ds="search">' + P.icon("search", "ds-search__icon") + '<input id="mq" class="ds-search__input" autocomplete="off" aria-label="Tìm món trong quán" data-src="SCR-03#4" data-note="Giả định: so khớp tên món không dấu, như BR-07" value="' + esc(m.q) + '"></div></div>';
+    h += '<div class="screen-body" id="body">';
+    var found = L.menuSearch(m.q, X.items(m.store));
+    if (!found.length) {
+      h += '<div class="ds-empty-state" data-ds="empty-state"><div class="ds-empty-state__media">' + P.icon("search") + '</div><div class="ds-empty-state__text" data-src="none" data-note="Câu tạm: SRS không có câu khi tìm trong quán không có món khớp. Giả định, xem Open Questions của spec (OQ-9)">Quán không có món nào khớp “' + esc(m.q) + "”</div></div>";
+    } else {
+      found.forEach(function (it) { h += itemRow(it, s); });
+    }
+    return h + '<div class="d-cart-bar-spacer"></div></div>';
+  }
+  function cartBar() {
+    var c = X.cart();
+    if (!c) return "";
+    var b = L.cartBar(c.lines);
+    return '<div class="ds-bottom-action-bar ds-bottom-action-bar--floating ds-bottom-action-bar--fixed" data-ds="bottom-action-bar order-summary"><button class="ds-order-summary__cart" data-act="cart" data-src="SCR-03#7 UC-02#B7 UC-03#B1"' + (c.store !== m.store ? ' data-note="Giả định: xem quán khác vẫn hiện thanh giỏ của quán cũ (OQ-7)"' : "") + ">" +
+      '<span class="ds-order-summary__cart-label"><span class="cb-text">' + b.n + " món · " + esc(L.money(b.subtotal)) + " · Xem giỏ</span></span>" + P.icon("chevron") + "</button></div>";
+  }
+  function dialogHtml() {
+    if (m.overlay !== "scr-03/switch-cart-dialog") return "";
+    var c = X.cart();
+    var dm = P.msg("MSG-04", { "quán cũ": c ? c.storeName : "", "quán mới": store().name });
+    return '<div class="ds-dialog__scrim"></div><div class="ds-dialog" role="dialog" data-ds="dialog">' +
+      '<div class="ds-dialog__content" data-src="MSG-04 BR-09 UC-02#A4" data-msg="MSG-04">' + esc(dm.text) + "</div>" +
+      '<div class="ds-dialog__actions"><button class="ds-button ds-button--text" data-act="keep-cart" data-src="MSG-04 BR-09" data-msg="MSG-04" data-ds="button">' + esc(dm.buttons[1] || "") + "</button>" +
+      '<button class="ds-button ds-button--text" data-act="new-cart" data-src="MSG-04 BR-09 PRD:US3.2/AC04" data-msg="MSG-04" data-ds="button">' + esc(dm.buttons[0] || "") + "</button></div></div>";
+  }
+  function toastHtml() {
+    var bottom = X.cart() ? 112 : 48;
+    if (m.toast === "MSG-05") return '<div class="ds-snackbar" style="bottom:' + bottom + 'px" data-ds="snackbar"><span class="ds-snackbar__text" data-src="MSG-05 UC-02#E2 BR-08" data-msg="MSG-05">' + esc(P.msg("MSG-05", { "Tên món": m.toastItem || "" }).text) + "</span></div>";
+    if (m.toast === "qty-cap") return '<div class="ds-snackbar" style="bottom:' + bottom + 'px" data-ds="snackbar"><span class="ds-snackbar__text" data-src="none" data-note="Câu tạm: BR-10 giới hạn 1–20 nhưng SRS mục 9 không có câu báo khi gộp dòng vượt 20; xem Open Questions của spec">Mỗi món tối đa 20 phần, giỏ đã giữ ở 20</span></div>';
+    if (m.toast === "MSG-06") return '<div class="ds-snackbar" style="bottom:' + bottom + 'px" data-ds="snackbar"><span class="ds-snackbar__text" data-src="MSG-06 UC-02#E3" data-msg="MSG-06">' + esc(P.msg("MSG-06").text) + "</span></div>";
+    return "";
+  }
+  function render() {
+    var v = m.view;
+    var s = store();
+    var h = P.statusBar();
+    if (LOADING[v]) {
+      h += '<div class="screen-body" id="body">' + loadingView();
+      if (v === "scr-03/load-error") h += '<div style="padding:12px 16px"><button class="ds-button ds-button--tonal" data-act="retry" data-src="none" data-note="Câu tạm cho nút thử lại khi StoreMenu lỗi sau 1 lần retry. Giả định, xem Open Questions của spec (OQ-2)" data-ds="button">Thử lại</button></div>';
+      h += "</div>";
+    } else if (v === "scr-03/out-of-range") {
+      var e = P.msg("MSG-01");
+      h += '<div class="ds-top-app-bar" data-ds="top-app-bar">' + backBtn() + '<div class="ds-top-app-bar__title" data-src="SCR-03#1">' + esc(s.name) + "</div></div>";
+      h += '<div class="screen-body" id="body"><div class="ds-empty-state" data-ds="empty-state"><div class="ds-empty-state__media">' + P.icon("place") + "</div>" +
+        '<div class="ds-empty-state__text" data-src="MSG-01 BR-02" data-msg="MSG-01">' + esc(e.text) + "</div>" +
+        '<button class="ds-button ds-button--filled ds-empty-state__action" data-act="address" data-src="MSG-01 BR-02" data-msg="MSG-01" data-ds="button">' + esc(e.buttons[0] || "") + "</button></div></div>";
+    } else if (m.searchOn) {
+      h += searchView(s);
+    } else {
+      var tabs = X.menu(m.store).map(function (g, gi) { return '<button class="ds-tabs__tab' + (gi === (m.tab || 0) ? " is-selected" : "") + '" data-act="tab" data-g="' + gi + '" data-src="SCR-03#5 PRD:US3.1/AC01"><span class="ds-tabs__label">' + esc(g.group) + "</span></button>"; }).join("");
+      h += '<div class="screen-body' + (m.scrolled ? " scrolled" : "") + '" id="body">';
+      h += '<div class="d-cover" style="background:' + s.color + '" data-src="SCR-03 SCR-03#1 UC-02" data-ds="top-app-bar">' + X.pic(s.name, s.cover) +
+        '<div class="d-cover-actions">' + backBtn() + '<button class="ds-icon-button" data-act="search" data-src="SCR-03#4" aria-label="Tìm trong quán">' + P.icon("search") + "</button></div></div>";
+      h += '<div class="d-store-name" data-src="SCR-03#1">' + esc(s.name) + "</div>" + infoLine(s) + banner(s);
+      h += '<div class="d-sticky"><div class="d-mini ds-top-app-bar" data-ds="top-app-bar" data-src="SCR-03#1" data-note="Header thu gọn còn tên quán khi cuộn">' + backBtn() + '<div class="ds-top-app-bar__title">' + esc(s.name) + "</div>" +
+        '<button class="ds-icon-button" data-act="search" data-src="SCR-03#4" aria-label="Tìm trong quán">' + P.icon("search") + '</button></div><div class="ds-tabs ds-tabs--scrollable" data-ds="tabs">' + tabs + "</div></div>";
+      h += menuBlocks(s);
+      h += '<div class="d-cart-bar-spacer"></div></div>';
+    }
+    if (!LOADING[v] && v !== "scr-03/out-of-range") h += cartBar();
+    h += '<div class="layer" id="overlay">' + dialogHtml() + toastHtml() + "</div>";
+    var body = document.getElementById("body");
+    var scroll = body ? body.scrollTop : 0;
+    var focusQ = document.activeElement && document.activeElement.id === "mq";
+    document.getElementById("app").innerHTML = h;
+    var nb = document.getElementById("body");
+    if (!m.searchOn) nb.scrollTop = scroll;
+    nb.addEventListener("scroll", onScroll);
+    var mq = document.getElementById("mq");
+    if (mq && (focusQ || !m.q)) { mq.focus(); mq.setSelectionRange(mq.value.length, mq.value.length); }
+    P.setState(shown());
+    P.session({ "d:store": m, store: m.store });
+    P.rendered();
+  }
+
+  /* ---------- Hành vi ---------- */
+  function load() {
+    stopTimers();
+    m.view = "scr-03/loading"; m.overlay = null; m.toast = null; m.scrolled = false; m.searchOn = false;
+    render();
+    P.log("StoreMenu " + store().name + "…");
+    later(function () {
+      if (m.menu === "fail") {
+        P.log("StoreMenu lỗi, retry 1 lần…");
+        later(function () { P.log("StoreMenu lỗi sau retry"); showError(); }, 700);
+        return;
+      }
+      m.view = contentState(); render();
+    }, m.menu === "slow" ? 3000 : 1000);
+  }
+  function showError() {
+    stopTimers();
+    m.view = "scr-03/load-error"; m.toast = "MSG-06"; render();
+    later(function () { m.toast = null; render(); }, 4000);
+  }
+  function toast(code, item) {
+    m.toast = code; m.toastItem = item || null; render();
+    later(function () { m.toast = null; render(); }, 4000);
+  }
+  function itemById(id) { return X.item(m.store, id); }
+  function openItem(id) {
+    stopTimers();
+    P.session({ "d:store": m });
+    P.goForward("scr-04-item-options.html#store=" + m.store + "&item=" + id);
+  }
+  /* "+" trên dòng món: món có tuỳ chọn mở SCR-04; món không tuỳ chọn kiểm giỏ quán khác rồi gọi CartAdd */
+  function plus(id) {
+    var it = itemById(id);
+    if (!it || isOut(it) || L.isClosed(store().status)) return;
+    if (it.groups.length) { openItem(id); return; }
+    if (L.otherStore(X.cart(), m.store)) { m.pending = id; m.overlay = "scr-03/switch-cart-dialog"; render(); return; }
+    cartAdd(it, false);
+  }
+  function cartAdd(it, replace) {
+    stopTimers();
+    m.overlay = null; m.toast = null;
+    P.log("CartAdd " + it.name + (replace ? " (replace_cart)" : "") + "…");
+    var r = m.cartAdd;
+    if (r === "store-closed") {
+      m.cartAdd = "ok"; X.setFlag(m.store, { mode: "closed" });
+      P.log("CartAdd: quán vừa đóng"); m.view = contentState(); render(); return;
+    }
+    if (r === "sold-out") {
+      m.cartAdd = "ok"; X.setFlag(m.store, { out: (X.flags(m.store).out || []).concat([it.id]) });
+      P.log("CartAdd: món vừa hết"); m.view = "scr-03/item-just-sold-out"; toast("MSG-05", it.name); return;
+    }
+    if (r === "fail") {
+      m.cartAdd = "ok"; P.log("CartAdd lỗi, retry 1 lần… lỗi sau retry");
+      m.view = "scr-03/add-error"; toast("MSG-06"); return;
+    }
+    var c = X.cart();
+    var base = replace || !c ? [] : c.lines;
+    var added = L.addLine(base, X.lineOf(m.store, it, [], 1, ""));
+    X.setCart(X.makeCart(m.store, added));
+    m.view = contentState(); render();
+    if (added.clamped) toast("qty-cap");
+  }
+  function changeQty(id, d) {
+    var c = cartHere(); if (!c) return;
+    var lines = P.clone(c.lines);
+    var i = -1;
+    lines.forEach(function (l, k) { if (i < 0 && l.item === id && !(l.options || []).length) i = k; });
+    if (i < 0) return;
+    if (d < 0 && lines[i].qty === 1) lines.splice(i, 1);
+    else lines[i].qty = L.clampItemQty(lines[i].qty + d);
+    X.setCart(lines.length ? X.makeCart(m.store, lines) : null);
+    m.view = contentState(); render();
+  }
+  function openSearch(q) {
+    m.prev = m.view; m.searchOn = true; m.q = q || "";
+    m.view = L.menuSearch(m.q, X.items(m.store)).length ? "scr-03/menu-search" : "scr-03/menu-search-empty";
+    render();
+  }
+  function closeSearch() { m.searchOn = false; m.q = ""; m.view = m.prev && !/menu-search/.test(m.prev) ? m.prev : contentState(); render(); }
+  function scrollBody(y) { var b = document.getElementById("body"); if (b) { b.scrollTop = y; onScroll({ target: b }); } }
+  /* Cuộn qua header: header thu gọn còn tên quán, thanh nhóm dính, tab đổi theo nhóm đang xem */
+  function onScroll(ev) {
+    var b = ev.target;
+    if (m.searchOn || LOADING[m.view] || m.view === "scr-03/out-of-range") return;
+    var sc = b.scrollTop > 200;
+    if (sc !== m.scrolled) { m.scrolled = sc; b.classList.toggle("scrolled", sc); P.setState(shown()); P.session({ "d:store": m }); P.rendered(); }
+    var tab = 0;
+    X.menu(m.store).forEach(function (g, gi) { var el = document.getElementById("grp-" + gi); if (el && el.offsetTop - 130 <= b.scrollTop) tab = gi; });
+    if (tab !== (m.tab || 0)) {
+      m.tab = tab;
+      var tabs = document.querySelectorAll(".ds-tabs__tab");
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle("is-selected", i === tab);
+    }
+  }
+  function goTab(gi) {
+    var b = document.getElementById("body"), el = document.getElementById("grp-" + gi);
+    if (!b || !el) return;
+    b.scrollTop = Math.max(210, el.offsetTop - 110);
+    onScroll({ target: b });
+  }
+
+  document.getElementById("app").addEventListener("click", function (ev) {
+    var el = ev.target.closest("[data-act]");
+    if (!el || el.disabled) return;
+    var id = el.getAttribute("data-id");
+    switch (el.getAttribute("data-act")) {
+      case "back": stopTimers(); P.go(P.backTarget("scr-01-home.html") + "#resume=1"); break;
+      case "item": openItem(id); break;
+      case "plus": plus(id); break;
+      case "inc": changeQty(id, 1); break;
+      case "dec": changeQty(id, -1); break;
+      case "keep-cart": m.overlay = null; m.pending = null; m.view = contentState(); render(); break;
+      case "new-cart": var it = itemById(m.pending); m.pending = null; cartAdd(it, true); break;
+      case "cart": stopTimers(); P.session({ "d:store": m }); P.goForward("scr-05-cart-checkout.html#cart=1"); break;
+      case "search": openSearch(""); break;
+      case "close-search": closeSearch(); break;
+      case "tab": goTab(+el.getAttribute("data-g")); break;
+      case "address": stopTimers(); P.go("scr-06-delivery-address.html#from=home"); break;
+      case "retry": P.log("Thử lại (giả lập: lần này thành công)"); m.menu = "ok"; load(); break;
+    }
+  });
+  document.getElementById("app").addEventListener("input", function (ev) {
+    if (ev.target.id !== "mq") return;
+    m.q = ev.target.value;
+    m.view = L.menuSearch(m.q, X.items(m.store)).length ? "scr-03/menu-search" : "scr-03/menu-search-empty";
+    render();
+  });
+
+  function enterState(id) {
+    var def = STATES[id];
+    if (!def) return;
+    stopTimers();
+    m = freshModel(def.scenario);
+    P.setScenario(m.scenario);
+    if (!def.skip) { load(); return; }
+    m.view = contentState(); render();
+    if (def.then) def.then();
+  }
+  function startScenario(name) {
+    stopTimers();
+    m = freshModel(name);
+    P.setScenario(m.scenario);
+    load();
+  }
+  function onHash(p) {
+    if (p.state && STATES[p.state]) enterState(p.state);
+    else if (p.scenario) startScenario(p.scenario);
+  }
+
+  var params = P.params();
+  var sess = P.session();
+  P.currentScenario = params.scenario || sess.dscen || "store";
+  P.init({ title: "SCR-03 Trang quán", scenarios: SCENARIOS, onHash: onHash });
+  if (params.resume === "1" && sess["d:store"]) {
+    /* Về từ SCR-04 hoặc SCR-05: giỏ, cờ quán đọc lại từ phiên */
+    m = sess["d:store"]; m.overlay = null; m.toast = null; m.searchOn = false;
+    P.setScenario(m.scenario);
+    var f = X.flags(m.store);
+    if (LOADING[m.view]) load();
+    else {
+      m.view = contentState();
+      if (f.last === "sold" && !L.isClosed(store().status)) { m.view = "scr-03/item-just-sold-out"; X.setFlag(m.store, { last: null }); }
+      render();
+      if (f.last === "cap") { X.setFlag(m.store, { last: null }); toast("qty-cap"); }
+      if (m.scrolled) scrollBody(Math.max(210, document.getElementById("body").scrollTop));
+    }
+  } else if (params.state && STATES[params.state]) {
+    enterState(params.state);
+  } else if (params.scenario) {
+    startScenario(params.scenario);
+  } else {
+    /* Mở từ SCR-01, SCR-02, SCR-05: quán theo tham số, giỏ, địa chỉ của phiên */
+    m = freshModel(null, params.store || (X.cart() && X.cart().store) || sess.store);
+    P.setScenario(m.scenario);
+    load();
+  }
+})();
+</script>
+<script src="../../../../../../flowstage-glue.js"></script>
+<script src="../../../../../../bridge.js"></script>
+</body>
+</html>

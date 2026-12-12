@@ -1,0 +1,40 @@
+/* Menu · design system 2food · spec: spec.md
+   Chỉ dùng token --ds-* khai trong ../tokens/tokens.css.
+   Class: .ds-menu (danh sách nổi) + .ds-menu__item; phần con .ds-menu__icon, .ds-menu__label.
+   State ép tĩnh: .is-hover .is-focus .is-pressed .is-disabled .is-selected */
+.ds-menu {
+  position: absolute; z-index: 5; box-sizing: border-box;
+  min-width: var(--ds-menu-min-width); max-width: var(--ds-menu-max-width);
+  padding: var(--ds-space-sm) 0; margin: 0; list-style: none;
+  border-radius: var(--ds-menu-radius); background: var(--ds-color-surface-container);
+  box-shadow: var(--ds-elevation-2); color: var(--ds-color-on-surface);
+}
+.ds-menu--static { position: relative; display: inline-block; }
+.ds-menu__item {
+  position: relative; isolation: isolate; display: flex; align-items: center; gap: var(--ds-space-md);
+  box-sizing: border-box; width: 100%; height: var(--ds-menu-item-height); padding: 0 var(--ds-space-md);
+  border: 0; margin: 0; background: transparent; color: inherit; text-align: left; cursor: pointer;
+  font: var(--ds-type-label-large); letter-spacing: var(--ds-type-label-large-tracking);
+}
+.ds-menu__item::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: currentColor; opacity: 0; pointer-events: none;
+  transition: opacity var(--ds-motion-duration-short-2) var(--ds-motion-easing-standard);
+}
+.ds-menu__item:hover::before, .ds-menu__item.is-hover::before { opacity: var(--ds-state-hover-opacity); }
+.ds-menu__item:focus-visible::before, .ds-menu__item.is-focus::before { opacity: var(--ds-state-focus-opacity); }
+.ds-menu__item:active::before, .ds-menu__item.is-pressed::before { opacity: var(--ds-state-pressed-opacity); }
+.ds-menu__item:focus-visible, .ds-menu__item.is-focus {
+  outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring-color); outline-offset: calc(var(--ds-focus-ring-width) * -1);
+}
+.ds-menu__item[aria-checked="true"], .ds-menu__item[aria-selected="true"], .ds-menu__item.is-selected {
+  background: var(--ds-color-secondary-container); color: var(--ds-color-on-secondary-container);
+}
+.ds-menu__item:disabled, .ds-menu__item[aria-disabled="true"], .ds-menu__item.is-disabled {
+  cursor: default; color: color-mix(in srgb, var(--ds-color-on-surface) calc(var(--ds-state-disabled-content-opacity) * 100%), transparent);
+}
+.ds-menu__item:disabled::before, .ds-menu__item[aria-disabled="true"]::before, .ds-menu__item.is-disabled::before { opacity: 0; }
+.ds-menu__icon { width: var(--ds-size-icon); height: var(--ds-size-icon); fill: currentColor; flex: none; color: var(--ds-color-on-surface-variant); }
+/* Icon theo màu chữ của item khi selected, disabled */
+.ds-menu__item:is([aria-checked="true"], [aria-selected="true"], .is-selected, :disabled, [aria-disabled="true"], .is-disabled) .ds-menu__icon { color: inherit; }
+.ds-menu__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-menu__divider { height: var(--ds-divider-thickness); margin: var(--ds-space-sm) 0; background: var(--ds-color-outline-variant); border: 0; }

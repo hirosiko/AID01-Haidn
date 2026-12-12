@@ -1,0 +1,314 @@
+/* Design system core: hợp đồng token.
+   - Khai TÊN mọi token --ds-* mà component và prototype được dùng. Giá trị do nền (base) gán.
+   - Token nền chưa gán thì giữ "initial" (không hợp lệ): lỗi hiện ra ngay trên trang xem thử.
+   - Tầng Primitive (primitive.css) chỉ để theme của sản phẩm trỏ tới; component và màn không dùng --ds-primitive-*, --ds-theme-*.
+   - Đổi nền: sửa đúng MỘT dòng @import dưới đây (README.md của design-system, mục Swapping the Base Design System).
+   - Bảng token, giá trị và cách dùng: README.md cùng thư mục. */
+@layer ds.contract, ds.primitive, ds.theme, ds.base;
+@import url("primitive.css") layer(ds.primitive);
+/* Dòng duy nhất của core trỏ sang sản phẩm. Khi core tách thành repo riêng: bỏ dòng này, sản phẩm nạp theme của mình sau tokens.css. */
+@import url("../../product/theme.css") layer(ds.theme);
+@import url("../base/material-3/theme.css") layer(ds.base);
+
+@layer ds.contract {
+  :root {
+    /* Typography viết gọn: dùng cho thuộc tính font; letter-spacing lấy từ -tracking.
+       Ghép từ token thành phần nên đúng với mọi nền. */
+    --ds-type-display-large: var(--ds-type-display-large-weight) var(--ds-type-display-large-size)/var(--ds-type-display-large-line-height) var(--ds-type-display-large-font);
+    --ds-type-display-medium: var(--ds-type-display-medium-weight) var(--ds-type-display-medium-size)/var(--ds-type-display-medium-line-height) var(--ds-type-display-medium-font);
+    --ds-type-display-small: var(--ds-type-display-small-weight) var(--ds-type-display-small-size)/var(--ds-type-display-small-line-height) var(--ds-type-display-small-font);
+    --ds-type-headline-large: var(--ds-type-headline-large-weight) var(--ds-type-headline-large-size)/var(--ds-type-headline-large-line-height) var(--ds-type-headline-large-font);
+    --ds-type-headline-medium: var(--ds-type-headline-medium-weight) var(--ds-type-headline-medium-size)/var(--ds-type-headline-medium-line-height) var(--ds-type-headline-medium-font);
+    --ds-type-headline-small: var(--ds-type-headline-small-weight) var(--ds-type-headline-small-size)/var(--ds-type-headline-small-line-height) var(--ds-type-headline-small-font);
+    --ds-type-title-large: var(--ds-type-title-large-weight) var(--ds-type-title-large-size)/var(--ds-type-title-large-line-height) var(--ds-type-title-large-font);
+    --ds-type-title-medium: var(--ds-type-title-medium-weight) var(--ds-type-title-medium-size)/var(--ds-type-title-medium-line-height) var(--ds-type-title-medium-font);
+    --ds-type-title-small: var(--ds-type-title-small-weight) var(--ds-type-title-small-size)/var(--ds-type-title-small-line-height) var(--ds-type-title-small-font);
+    --ds-type-body-large: var(--ds-type-body-large-weight) var(--ds-type-body-large-size)/var(--ds-type-body-large-line-height) var(--ds-type-body-large-font);
+    --ds-type-body-medium: var(--ds-type-body-medium-weight) var(--ds-type-body-medium-size)/var(--ds-type-body-medium-line-height) var(--ds-type-body-medium-font);
+    --ds-type-body-small: var(--ds-type-body-small-weight) var(--ds-type-body-small-size)/var(--ds-type-body-small-line-height) var(--ds-type-body-small-font);
+    --ds-type-label-large: var(--ds-type-label-large-weight) var(--ds-type-label-large-size)/var(--ds-type-label-large-line-height) var(--ds-type-label-large-font);
+    --ds-type-label-medium: var(--ds-type-label-medium-weight) var(--ds-type-label-medium-size)/var(--ds-type-label-medium-line-height) var(--ds-type-label-medium-font);
+    --ds-type-label-small: var(--ds-type-label-small-weight) var(--ds-type-label-small-size)/var(--ds-type-label-small-line-height) var(--ds-type-label-small-font);
+
+    /* Color */
+    --ds-color-primary: initial;
+    --ds-color-on-primary: initial;
+    --ds-color-primary-container: initial;
+    --ds-color-on-primary-container: initial;
+    --ds-color-secondary: initial;
+    --ds-color-on-secondary: initial;
+    --ds-color-secondary-container: initial;
+    --ds-color-on-secondary-container: initial;
+    --ds-color-tertiary: initial;
+    --ds-color-on-tertiary: initial;
+    --ds-color-tertiary-container: initial;
+    --ds-color-on-tertiary-container: initial;
+    --ds-color-error: initial;
+    --ds-color-on-error: initial;
+    --ds-color-error-container: initial;
+    --ds-color-on-error-container: initial;
+    --ds-color-success: initial;
+    --ds-color-on-success: initial;
+    --ds-color-success-container: initial;
+    --ds-color-on-success-container: initial;
+    --ds-color-rating: initial;
+    --ds-color-surface: initial;
+    --ds-color-surface-dim: initial;
+    --ds-color-surface-bright: initial;
+    --ds-color-on-surface: initial;
+    --ds-color-surface-variant: initial;
+    --ds-color-on-surface-variant: initial;
+    --ds-color-surface-container-lowest: initial;
+    --ds-color-surface-container-low: initial;
+    --ds-color-surface-container: initial;
+    --ds-color-surface-container-high: initial;
+    --ds-color-surface-container-highest: initial;
+    --ds-color-outline: initial;
+    --ds-color-outline-variant: initial;
+    --ds-color-inverse-surface: initial;
+    --ds-color-inverse-on-surface: initial;
+    --ds-color-inverse-primary: initial;
+    --ds-color-scrim: initial;
+    --ds-color-shadow: initial;
+
+    /* Typography */
+    --ds-font-brand: initial;
+    --ds-font-plain: initial;
+    --ds-type-display-large-font: initial;
+    --ds-type-display-large-weight: initial;
+    --ds-type-display-large-size: initial;
+    --ds-type-display-large-line-height: initial;
+    --ds-type-display-large-tracking: initial;
+    --ds-type-display-medium-font: initial;
+    --ds-type-display-medium-weight: initial;
+    --ds-type-display-medium-size: initial;
+    --ds-type-display-medium-line-height: initial;
+    --ds-type-display-medium-tracking: initial;
+    --ds-type-display-small-font: initial;
+    --ds-type-display-small-weight: initial;
+    --ds-type-display-small-size: initial;
+    --ds-type-display-small-line-height: initial;
+    --ds-type-display-small-tracking: initial;
+    --ds-type-headline-large-font: initial;
+    --ds-type-headline-large-weight: initial;
+    --ds-type-headline-large-size: initial;
+    --ds-type-headline-large-line-height: initial;
+    --ds-type-headline-large-tracking: initial;
+    --ds-type-headline-medium-font: initial;
+    --ds-type-headline-medium-weight: initial;
+    --ds-type-headline-medium-size: initial;
+    --ds-type-headline-medium-line-height: initial;
+    --ds-type-headline-medium-tracking: initial;
+    --ds-type-headline-small-font: initial;
+    --ds-type-headline-small-weight: initial;
+    --ds-type-headline-small-size: initial;
+    --ds-type-headline-small-line-height: initial;
+    --ds-type-headline-small-tracking: initial;
+    --ds-type-title-large-font: initial;
+    --ds-type-title-large-weight: initial;
+    --ds-type-title-large-size: initial;
+    --ds-type-title-large-line-height: initial;
+    --ds-type-title-large-tracking: initial;
+    --ds-type-title-medium-font: initial;
+    --ds-type-title-medium-weight: initial;
+    --ds-type-title-medium-size: initial;
+    --ds-type-title-medium-line-height: initial;
+    --ds-type-title-medium-tracking: initial;
+    --ds-type-title-small-font: initial;
+    --ds-type-title-small-weight: initial;
+    --ds-type-title-small-size: initial;
+    --ds-type-title-small-line-height: initial;
+    --ds-type-title-small-tracking: initial;
+    --ds-type-body-large-font: initial;
+    --ds-type-body-large-weight: initial;
+    --ds-type-body-large-size: initial;
+    --ds-type-body-large-line-height: initial;
+    --ds-type-body-large-tracking: initial;
+    --ds-type-body-medium-font: initial;
+    --ds-type-body-medium-weight: initial;
+    --ds-type-body-medium-size: initial;
+    --ds-type-body-medium-line-height: initial;
+    --ds-type-body-medium-tracking: initial;
+    --ds-type-body-small-font: initial;
+    --ds-type-body-small-weight: initial;
+    --ds-type-body-small-size: initial;
+    --ds-type-body-small-line-height: initial;
+    --ds-type-body-small-tracking: initial;
+    --ds-type-label-large-font: initial;
+    --ds-type-label-large-weight: initial;
+    --ds-type-label-large-size: initial;
+    --ds-type-label-large-line-height: initial;
+    --ds-type-label-large-tracking: initial;
+    --ds-type-label-medium-font: initial;
+    --ds-type-label-medium-weight: initial;
+    --ds-type-label-medium-size: initial;
+    --ds-type-label-medium-line-height: initial;
+    --ds-type-label-medium-tracking: initial;
+    --ds-type-label-small-font: initial;
+    --ds-type-label-small-weight: initial;
+    --ds-type-label-small-size: initial;
+    --ds-type-label-small-line-height: initial;
+    --ds-type-label-small-tracking: initial;
+
+    /* Radius */
+    --ds-radius-none: initial;
+    --ds-radius-xs: initial;
+    --ds-radius-sm: initial;
+    --ds-radius-md: initial;
+    --ds-radius-lg: initial;
+    --ds-radius-xl: initial;
+    --ds-radius-full: initial;
+
+    /* Space */
+    --ds-space-2xs: initial;
+    --ds-space-xs: initial;
+    --ds-space-sm: initial;
+    --ds-space-md: initial;
+    --ds-space-lg: initial;
+    --ds-space-xl: initial;
+    --ds-space-2xl: initial;
+    --ds-space-3xl: initial;
+    --ds-space-4xl: initial;
+
+    /* Size */
+    --ds-size-touch-target: initial;
+    --ds-size-icon: initial;
+    --ds-size-icon-sm: initial;
+    --ds-size-safe-area-top: initial;
+    --ds-size-safe-area-bottom: initial;
+
+    /* Focus ring */
+    --ds-focus-ring-width: initial;
+    --ds-focus-ring-offset: initial;
+    --ds-focus-ring-color: initial;
+
+    /* Elevation */
+    --ds-elevation-0: initial;
+    --ds-elevation-1: initial;
+    --ds-elevation-2: initial;
+    --ds-elevation-3: initial;
+    --ds-elevation-4: initial;
+    --ds-elevation-5: initial;
+
+    /* State */
+    --ds-state-hover-opacity: initial;
+    --ds-state-focus-opacity: initial;
+    --ds-state-pressed-opacity: initial;
+    --ds-state-dragged-opacity: initial;
+    --ds-state-disabled-container-opacity: initial;
+    --ds-state-disabled-content-opacity: initial;
+    --ds-scrim-opacity: initial;
+
+    /* Motion */
+    --ds-motion-duration-short-1: initial;
+    --ds-motion-duration-short-2: initial;
+    --ds-motion-duration-short-3: initial;
+    --ds-motion-duration-short-4: initial;
+    --ds-motion-duration-medium-1: initial;
+    --ds-motion-duration-medium-2: initial;
+    --ds-motion-duration-medium-3: initial;
+    --ds-motion-duration-medium-4: initial;
+    --ds-motion-duration-long-1: initial;
+    --ds-motion-duration-long-2: initial;
+    --ds-motion-easing-standard: initial;
+    --ds-motion-easing-standard-accelerate: initial;
+    --ds-motion-easing-standard-decelerate: initial;
+    --ds-motion-easing-emphasized-decelerate: initial;
+    --ds-motion-easing-emphasized-accelerate: initial;
+    --ds-motion-easing-linear: initial;
+
+    /* Component tokens: số đo riêng của từng component, nền gán giá trị */
+    --ds-button-height: initial;
+    --ds-button-padding-x: initial;
+    --ds-button-padding-x-with-icon: initial;
+    --ds-button-padding-x-text: initial;
+    --ds-button-gap: initial;
+    --ds-button-icon-size: initial;
+    --ds-button-radius: initial;
+    --ds-button-outline-width: initial;
+    --ds-icon-button-size: initial;
+    --ds-icon-button-icon-size: initial;
+    --ds-icon-button-radius: initial;
+    --ds-icon-button-outline-width: initial;
+    --ds-card-radius: initial;
+    --ds-card-padding: initial;
+    --ds-card-outline-width: initial;
+    --ds-list-item-height-one-line: initial;
+    --ds-list-item-height-two-line: initial;
+    --ds-list-item-height-three-line: initial;
+    --ds-list-item-padding-x: initial;
+    --ds-list-item-padding-y: initial;
+    --ds-list-item-gap: initial;
+    --ds-list-item-avatar-size: initial;
+    --ds-list-item-image-size: initial;
+    --ds-text-field-radius: initial;
+    --ds-text-field-padding-x: initial;
+    --ds-text-field-padding-y: initial;
+    --ds-text-field-outline-width: initial;
+    --ds-text-field-outline-width-focus: initial;
+    --ds-text-field-container-color: initial;
+    --ds-rating-star-size: initial;
+    --ds-rating-star-size-sm: initial;
+    --ds-skeleton-block-height: initial;
+    --ds-skeleton-shimmer-duration: initial;
+    --ds-card-media-aspect-ratio: initial;
+    --ds-dialog-result-icon-size: initial;
+    --ds-progress-circular-stroke-small: initial;
+    --ds-carousel-item-width-card: initial;
+    --ds-carousel-item-width-category: initial;
+    --ds-carousel-category-icon-size: initial;
+    --ds-empty-state-media-size: initial;
+    --ds-empty-state-icon-size: initial;
+    --ds-empty-state-illustration-width: initial;
+    --ds-empty-state-illustration-height: initial;
+    --ds-empty-state-text-max-width: initial;
+    --ds-search-bar-height: initial;
+    --ds-search-bar-radius: initial;
+    --ds-search-view-header-height: initial;
+    --ds-chip-height: initial;
+    --ds-chip-radius: initial;
+    --ds-chip-padding-x: initial;
+    --ds-chip-padding-x-with-icon: initial;
+    --ds-chip-icon-size: initial;
+    --ds-chip-outline-width: initial;
+    --ds-checkbox-size: initial;
+    --ds-checkbox-radius: initial;
+    --ds-checkbox-outline-width: initial;
+    --ds-selection-state-layer-size: initial;
+    --ds-radio-size: initial;
+    --ds-radio-dot-size: initial;
+    --ds-radio-outline-width: initial;
+    --ds-switch-track-width: initial;
+    --ds-switch-track-height: initial;
+    --ds-switch-track-outline-width: initial;
+    --ds-switch-handle-size: initial;
+    --ds-switch-handle-size-selected: initial;
+    --ds-switch-handle-size-pressed: initial;
+    --ds-menu-radius: initial;
+    --ds-menu-item-height: initial;
+    --ds-menu-min-width: initial;
+    --ds-menu-max-width: initial;
+    --ds-dialog-radius: initial;
+    --ds-dialog-padding: initial;
+    --ds-dialog-min-width: initial;
+    --ds-dialog-max-width: initial;
+    --ds-bottom-sheet-radius: initial;
+    --ds-bottom-sheet-handle-width: initial;
+    --ds-bottom-sheet-handle-height: initial;
+    --ds-bottom-sheet-max-width: initial;
+    --ds-snackbar-radius: initial;
+    --ds-snackbar-min-height: initial;
+    --ds-top-app-bar-height: initial;
+    --ds-top-app-bar-height-large: initial;
+    --ds-tabs-height: initial;
+    --ds-tabs-indicator-height: initial;
+    --ds-progress-linear-height: initial;
+    --ds-progress-circular-size: initial;
+    --ds-progress-circular-stroke: initial;
+    --ds-divider-thickness: initial;
+    --ds-badge-size-small: initial;
+    --ds-badge-size-large: initial;
+    --ds-carousel-item-radius: initial;
+    --ds-carousel-gap: initial;
+  }
+}

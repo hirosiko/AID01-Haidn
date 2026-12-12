@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCR-08 Đánh giá & tip · 2food prototype</title>
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/button/button.css">
+<link rel="stylesheet" href="../../../../design-system/text-field/text-field.css">
+<link rel="stylesheet" href="../../../../design-system/snackbar/snackbar.css">
+<link rel="stylesheet" href="../../../../design-system/dialog/dialog.css">
+<link rel="stylesheet" href="../../../../design-system/bottom-sheet/bottom-sheet.css">
+<link rel="stylesheet" href="../../../../design-system/chip/chip.css">
+<link rel="stylesheet" href="../../../../design-system/switch/switch.css">
+<link rel="stylesheet" href="../../../../design-system/checkbox/checkbox.css">
+<link rel="stylesheet" href="../../../../design-system/radio-button/radio-button.css">
+<link rel="stylesheet" href="../../../../design-system/quantity-stepper/quantity-stepper.css">
+<link rel="stylesheet" href="../../../../design-system/icon-button/icon-button.css">
+<link rel="stylesheet" href="../../../../design-system/skeleton/skeleton.css">
+<link rel="stylesheet" href="../../../../design-system/tag/tag.css">
+<link rel="stylesheet" href="../../../../design-system/top-app-bar/top-app-bar.css">
+<link rel="stylesheet" href="../../../../design-system/list-item/list-item.css">
+<link rel="stylesheet" href="../../../../design-system/banner/banner.css">
+<link rel="stylesheet" href="../../../../design-system/bottom-action-bar/bottom-action-bar.css">
+<link rel="stylesheet" href="../../../../design-system/rating/rating.css">
+<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="../assets/cancel-rate-report.css">
+</head>
+<body data-step="cancel-rate-report" data-screen="SCR-08"
+  data-states="scr-08/empty scr-08/rated-high scr-08/rated-low scr-08/tags-required scr-08/issue-suggestion scr-08/photo-source-sheet scr-08/photo-too-large scr-08/driver-rated scr-08/tip-selected scr-08/tip-other scr-08/tip-invalid scr-08/tip-hidden scr-08/tip-only scr-08/submitting scr-08/submitted scr-08/tip-sent scr-08/tip-failed scr-08/expired scr-08/offline">
+<div class="screen" id="app"></div>
+<script src="../../../../../planning/_generated/code-index/F001-food-ordering.js"></script>
+<script src="../../../../_shared/sample-data/sample-data.js"></script>
+<script src="../data/cancel-rate-report.js"></script>
+<script src="../assets/logic/common.js"></script>
+<script src="../assets/logic/cancel-rate-report.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/bridge.js"></script>
+<script>
+(function () {
+  var D = P.data, L = P.L, esc = P.esc, money = L.money, num = L.number;
+  var m = null;
+  var timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function stopTimers() { timers.forEach(clearTimeout); timers = []; }
+  var BACK_DEFAULT = "scr-10-order-history.html";
+  var TMP = "Câu tạm: SRS, PRD không có câu này. Giả định, xem Open Questions của spec";
+
+  /* State ID → cách mở thẳng: scenario + thao tác dựng sẵn (spec mục Sample Data) */
+  var STATES = {
+    "scr-08/empty": { scenario: "happy" },
+    "scr-08/rated-high": { scenario: "rate-happy", then: function () { setStars(5); } },
+    "scr-08/rated-low": { scenario: "rate-low", then: function () { setStars(2); } },
+    "scr-08/tags-required": { scenario: "rate-low", then: function () { setStars(2); submit(true); } },
+    "scr-08/issue-suggestion": { scenario: "rate-suggest", then: function () { setStars(2); toggleTag("Thiếu món"); } },
+    "scr-08/photo-source-sheet": { scenario: "happy", then: function () { openPhoto(); } },
+    "scr-08/photo-too-large": { scenario: "rate-photo", then: function () { m.photoIdx = 1; openPhoto(); pickPhoto(); } },
+    "scr-08/driver-rated": { scenario: "rate-driver", then: function () { setDriverStars(2); } },
+    "scr-08/tip-selected": { scenario: "rate-happy", then: function () { setStars(5); chooseTip(10000); } },
+    "scr-08/tip-other": { scenario: "tip-other", then: function () { tapOther(); } },
+    "scr-08/tip-invalid": { scenario: "tip-other", then: function () { tapOther(); m.tipInput = "500"; commitOther(); } },
+    "scr-08/tip-hidden": { scenario: "tip-hidden" },
+    "scr-08/tip-only": { scenario: "tip-only" },
+    "scr-08/submitting": { scenario: "rate-happy", then: function () { prefill(); submit(false, 4000); } },
+    "scr-08/submitted": { scenario: "rate-happy", direct: true, then: function () { prefill(); submit(true); } },
+    "scr-08/tip-sent": { scenario: "tip-only", direct: true, then: function () { chooseTip(10000); submit(true); } },
+    "scr-08/tip-failed": { scenario: "tip-fail", direct: true, then: function () { prefill(); submit(true); } },
+    "scr-08/expired": { scenario: "rate-expired", direct: true, then: function () { setStars(4); submit(true); } },
+    "scr-08/offline": { scenario: "rate-offline", direct: true, then: function () { setStars(4); submit(true); } }
+  };
+  var SCENARIOS = ["happy", "rate-happy", "rate-low", "rate-three", "rate-suggest", "rate-no-suggest", "rate-photo", "rate-driver",
+    "tip-other", "tip-fail", "tip-hidden", "tip-unlinked", "tip-only", "tip-only-fail", "rate-expired", "rate-offline"];
+
+  /* ---------- Model ---------- */
+  function orderOf(key) {
+    var o = P.clone(D.orders[key]);
+    var over = (P.session()["crr:orders"] || {})[key];
+    if (over) Object.keys(over).forEach(function (k) { o[k] = over[k]; });
+    o.key = key;
+    o.lineList = P.sd.lines(D.lineSets[o.lines]);
+    o.total = L.lineTotal(o.lineList, D.fees);
+    o.storeInfo = P.sd.storeRef(D[o.store || "store"]);
+    return o;
+  }
+  function freshModel(name, orderKey, mode) {
+    var s = P.scenario(name);
+    var o = orderOf(orderKey || s.order);
+    var w = P.clone(D.wallets[s.wallet]);
+    var md = mode || s.mode || "full";
+    m = {
+      scenario: s.name, s: s, order: o, wallet: w, account: P.clone(D.accounts[s.account]), mode: md,
+      stars: 0, tags: [], comment: "", photos: [], photoIdx: 0, photoError: false, driverStars: 0, driverTags: [],
+      tip: null, tipOther: false, tipInput: "", tipInvalid: false, tagsError: false,
+      tipVisible: md === "tip" || L.tipAvailable(o, w, D.now), reviewUsed: false,
+      view: null, overlay: null, toast: null, busy: false, direct: false
+    };
+    m.view = baseView();
+    return m;
+  }
+  function suggestion() { return m.mode === "full" && L.showIssueSuggestion(m.tags, m.order, D.now); }
+  function baseView() {
+    if (m.mode === "tip") return "scr-08/tip-only";
+    if (m.stars) return suggestion() ? "scr-08/issue-suggestion" : (m.stars >= 4 ? "scr-08/rated-high" : "scr-08/rated-low");
+    return m.tipVisible ? "scr-08/empty" : "scr-08/tip-hidden";
+  }
+  function tipValid() { return m.tip != null && L.validTip(m.tip); }
+  function canSend() { return m.mode === "tip" ? tipValid() : m.stars > 0; }
+
+  /* ---------- Vẽ ---------- */
+  var STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>';
+  function starsHtml(n, act, src, sm) {
+    var h = '<div class="ds-rating rating-inset' + (sm ? " ds-rating--sm" : "") + '" role="radiogroup" data-ds="rating">';
+    for (var i = 1; i <= 5; i++) {
+      h += '<button class="ds-rating__star' + (i <= n ? " is-selected" : "") + '" data-act="' + act + '" data-n="' + i + '" ' + src + ' aria-label="' + i + ' trên 5 sao" aria-checked="' + (i === n) + '">' + STAR_SVG + "</button>";
+    }
+    return h + "</div>";
+  }
+  function header() {
+    var o = m.order, sum = L.cardSummary(o.lineList);
+    return '<div class="ds-list-item" data-src="SCR-08#1 UC-08#B1 PRD:US12.1/AC01 S4.4:DA_GIAO" data-ds="list-item">' +
+      '<div class="ds-list-item__image sd-frame" style="background:' + o.storeInfo.color + '">' + esc(o.storeInfo.name.charAt(0)) + P.imgTag(o.storeInfo.image, o.storeInfo.name) + "</div>" +
+      '<span class="ds-list-item__content"><div class="ds-list-item__headline" style="font-weight:500">' + esc(o.storeInfo.name) + "</div>" +
+      '<div class="ds-list-item__supporting">' + esc(sum.first) + (sum.more ? " +" + sum.more + " món" : "") + "</div></span></div>";
+  }
+  function storeBlock() {
+    var h = '<div class="group-title" data-src="none" data-note="' + TMP + ' (OQ-I: tiêu đề nhóm quán)">Quán</div>';
+    h += '<div data-src="SCR-08#2 UC-08#B2" data-note="Nhóm 5 sao của quán">' + starsHtml(m.stars, "star", 'data-src="SCR-08#2 BR-38 UC-08#B2 PRD:US12.1/AC02"') + "</div>";
+    if (m.stars) {
+      var set = L.storeTagSet(m.stars);
+      var req = L.tagsRequired(m.stars);
+      h += '<div class="chip-set ds-chip-set" data-ds="chip">';
+      set.forEach(function (t) {
+        var on = m.tags.indexOf(t) >= 0;
+        h += req
+          ? '<button class="ds-chip ds-chip--filter' + (on ? " is-selected" : "") + '" data-act="tag" data-t="' + esc(t) + '" data-src="SCR-08#3 BR-38 PRD:US12.1/AC03" aria-pressed="' + on + '">' + (on ? "✓ " : "") + esc(t) + "</button>"
+          : '<button class="ds-chip ds-chip--filter' + (on ? " is-selected" : "") + '" data-act="tag" data-t="' + esc(t) + '" data-src="SCR-08#3 BR-38" data-note="' + (m.stars === 3 ? "Giả định: 3 sao dùng bộ nhãn 1–3 sao, không bắt buộc (Open Questions: Nhãn bắt buộc ở SCR-08)" : "") + '" aria-pressed="' + on + '">' + (on ? "✓ " : "") + esc(t) + "</button>";
+      });
+      h += "</div>";
+      if (m.tagsError) h += '<div class="inline-error" data-src="UC-08#E3 PRD:US12.1/AC03">⚠ <span>Chọn ít nhất 1 lý do</span></div>';
+    }
+    if (suggestion()) {
+      h += '<div class="ds-banner ds-banner--info" data-ds="banner"><div class="ds-banner__body"><span class="ds-banner__text" data-src="SCR-08#6 BR-45 UC-08#A3">' + esc(P.quoted("BR-45", 0)) + "</span></div>" +
+        '<button class="ds-button ds-button--text ds-banner__action" data-act="suggest" data-src="SCR-08#6 BR-45 UC-09#A3" data-ds="button">Báo sự cố</button></div>';
+    }
+    h += '<div class="ds-text-field" data-ds="text-field"><textarea id="comment" rows="3" maxlength="' + L.COMMENT_MAX + '" data-src="SCR-08#4 BR-38">' + esc(m.comment) + '</textarea><label>Bình luận</label>' +
+      '<div class="ds-text-field__supporting"><span></span><span id="comment-count">' + m.comment.length + "/" + L.COMMENT_MAX + "</span></div></div>";
+    h += '<div class="photo-grid" data-ds="photo-upload">';
+    m.photos.forEach(function (p, i) {
+      h += '<div class="photo-cell"><img src="../assets/photo-sample.svg" alt="Ảnh ' + (i + 1) + '"><button class="del" data-act="photo-del" data-i="' + i + '" data-src="SCR-08#5" aria-label="Xoá ảnh">×</button></div>';
+    });
+    if (m.photos.length < L.PHOTO_MAX) h += '<button class="photo-add" data-act="photo-add" data-src="SCR-08#5 BR-38" aria-label="Thêm ảnh">+</button>';
+    h += "</div>";
+    if (m.photoError) h += '<div class="inline-error" data-src="BR-38">⚠ <span data-src="none" data-note="' + TMP + ' (OQ-G: ảnh quá 10 MB)">Ảnh vượt quá 10 MB, vui lòng chọn ảnh khác</span></div>';
+    return h;
+  }
+  function driverBlock() {
+    var h = '<div class="divider" style="margin-top:8px"></div>';
+    h += '<div class="group-title" data-src="none" data-note="' + TMP + ' (OQ-I: tiêu đề nhóm tài xế)">Tài xế</div>';
+    h += '<div class="group-sub" data-src="SCR-08#7">' + esc(D.driver.name) + " · " + esc(D.driver.plate) + "</div>";
+    h += starsHtml(m.driverStars, "dstar", 'data-src="SCR-08#7 BR-38 PRD:US12.1/AC02"', true);
+    if (m.driverStars) {
+      h += '<div class="chip-set ds-chip-set" data-ds="chip">';
+      L.driverTagSet(m.driverStars).forEach(function (t) {
+        var on = m.driverTags.indexOf(t) >= 0;
+        h += '<button class="ds-chip ds-chip--filter' + (on ? " is-selected" : "") + '" data-act="dtag" data-t="' + esc(t) + '" data-src="SCR-08#7 BR-38" data-note="Giả định: 4–5 sao bộ khen, 1–3 sao bộ chê (OQ-E)" aria-pressed="' + on + '">' + (on ? "✓ " : "") + esc(t) + "</button>";
+      });
+      h += "</div>";
+    }
+    return h;
+  }
+  function tipBlock() {
+    if (!m.tipVisible) return "";
+    var h = '<div class="divider" style="margin-top:8px"></div>';
+    h += '<div class="group-title" data-src="none" data-note="' + TMP + ' (OQ-I: tiêu đề nhóm tip)">Tip cho tài xế</div>';
+    h += '<div class="chip-set ds-chip-set" data-ds="chip">';
+    L.TIP_PRESETS.forEach(function (a) {
+      var on = !m.tipOther && m.tip === a;
+      h += '<button class="ds-chip ds-chip--filter tip' + (on ? " is-selected" : "") + '" data-act="tip" data-a="' + a + '" data-src="SCR-08#8 BR-39 UC-08#B3 PRD:US12.2/AC01" aria-pressed="' + on + '">' + money(a) + "</button>";
+    });
+    h += '<button class="ds-chip ds-chip--filter tip' + (m.tipOther ? " is-selected" : "") + '" data-act="tip-other" data-src="none" data-note="' + TMP + ' (OQ-F: nhãn chip số khác)" aria-pressed="' + m.tipOther + '">Số khác</button></div>';
+    if (m.tipOther) {
+      h += '<div class="ds-text-field' + (m.tipInvalid ? " is-error" : "") + '" data-ds="text-field"><input id="tip-input" inputmode="numeric" data-src="SCR-08#8 BR-39" value="' + esc(m.tipInput) + '"><label data-src="none" data-note="' + TMP + ' (OQ-F)">Số tiền tip (₫)</label>' +
+        (m.tipInvalid ? '<div class="ds-text-field__supporting"><span data-src="none" data-note="' + TMP + ' (OQ-F: lỗi số tip ngoài 1.000–200.000 ₫)">Tip từ 1.000 ₫ đến 200.000 ₫</span></div>' : "") + "</div>";
+    }
+    h += '<div class="group-sub" style="padding-top:4px" data-src="SCR-08#8 BR-39">Ví liên kết · ' + money(m.wallet.balance) + "</div>";
+    return h;
+  }
+  function bottomBar() {
+    var h = '<div class="ds-bottom-action-bar ds-bottom-action-bar--actions" data-ds="bottom-action-bar">';
+    if (m.busy) {
+      h += '<button class="ds-button ds-button--filled ds-button--block" disabled data-src="SCR-08#9 UC-08#B4 UC-08#B5" data-note="Giả định: nút loading, form khoá khi đang gửi" aria-label="Đang gửi" data-ds="button"><span class="spinner"></span></button>';
+    } else if (m.mode === "tip") {
+      h += '<button class="ds-button ds-button--filled ds-button--block" data-act="send" data-src="SCR-08#9 UC-08#A2" data-note="Giả định: chỉ tip, nút bật khi đã chọn mức tip hợp lệ (OQ-F)"' + (canSend() ? "" : " disabled") + ' data-ds="button">Gửi</button>';
+    } else {
+      h += '<button class="ds-button ds-button--filled ds-button--block" data-act="send" data-src="SCR-08#9 UC-08#B4"' + (canSend() ? "" : " disabled") + ' data-ds="button">Gửi</button>';
+    }
+    return h + "</div>";
+  }
+  function photoSheet() {
+    return '<div class="ds-bottom-sheet__scrim" data-act="close-overlay" data-src="SCR-08#5" role="button" aria-label="Đóng"></div>' +
+      '<div class="ds-bottom-sheet" data-ds="bottom-sheet"><button class="ds-bottom-sheet__handle" data-act="close-overlay" data-src="SCR-08#5" aria-label="Đóng"></button>' +
+      '<div class="ds-bottom-sheet__headline" data-src="none" data-note="' + TMP + ' (OQ-I: chọn nguồn ảnh)">Thêm ảnh</div>' +
+      '<button class="ds-list-item" data-act="pick-photo" data-src="none" data-note="' + TMP + ' (OQ-I). Giả lập: thêm ảnh mẫu" data-ds="list-item">Chụp ảnh</button>' +
+      '<button class="ds-list-item" data-act="pick-photo" data-src="none" data-note="' + TMP + ' (OQ-I). Giả lập: thêm ảnh mẫu" data-ds="list-item">Chọn từ thư viện</button></div>';
+  }
+  function expiredDialog() {
+    var key = "đánh giá: 7 ngày / báo sự cố: 2 giờ";
+    var v = {}; v[key] = "đánh giá: 7 ngày";
+    return '<div class="ds-dialog__scrim"></div><div class="ds-dialog" role="dialog" data-ds="dialog">' +
+      '<div class="ds-dialog__content" data-src="MSG-32 UC-08#E2 BR-38" data-msg="MSG-32">' + esc(P.msg("MSG-32", v).text) + "</div>" +
+      '<div class="ds-dialog__actions"><button class="ds-button ds-button--text" data-act="close-expired" data-src="none" data-note="' + TMP + ' (OQ-K: nút đóng của MSG-32)" data-ds="button">Đóng</button></div></div>';
+  }
+  function toastHtml() {
+    var t = m.toast;
+    if (!t) return "";
+    if (t === "MSG-30") return '<div class="ds-snackbar" data-ds="snackbar"><span class="ds-snackbar__text" data-src="MSG-30 UC-08#B6 UC-08#B7" data-msg="MSG-30">' + esc(P.msg("MSG-30").text) + "</span></div>";
+    if (t === "MSG-31") return '<div class="ds-snackbar" data-ds="snackbar"><span class="ds-snackbar__text" data-src="MSG-31 UC-08#E1 PRD:US12.2/AC02" data-msg="MSG-31">' + esc(P.msg("MSG-31").text) + "</span></div>";
+    if (t === "MSG-36") return '<div class="ds-snackbar" data-ds="snackbar"><span class="ds-snackbar__text" data-src="MSG-36" data-msg="MSG-36">' + esc(P.msg("MSG-36").text) + "</span></div>";
+    if (t === "tip-sent") return '<div class="ds-snackbar" data-ds="snackbar"><span class="ds-snackbar__text" data-src="none" data-note="' + TMP + ' (OQ-F: câu khi chỉ tip thành công)">Đã gửi tip ' + money(m.tip) + " cho tài xế</span></div>";
+    return "";
+  }
+  function render() {
+    var h = P.statusBar();
+    h += '<div class="ds-top-app-bar" data-ds="top-app-bar"><button class="ds-icon-button" data-act="close" data-src="SCR-08 UC-08#A1" aria-label="Đóng">' + P.icon("close") + "</button>" +
+      '<div class="ds-top-app-bar__title" data-src="SCR-08 UC-08">Đánh giá &amp; tip</div></div>';
+    h += '<div class="screen-body" id="body"' + (m.busy ? ' style="pointer-events:none;opacity:.7"' : "") + ">";
+    h += header();
+    if (m.mode === "full") { h += storeBlock(); h += driverBlock(); }
+    h += tipBlock();
+    h += '<div style="height:24px"></div></div>';
+    h += bottomBar();
+    h += '<div class="layer" id="overlay">';
+    if (m.overlay === "scr-08/photo-source-sheet") h += photoSheet();
+    if (m.overlay === "scr-08/expired") h += expiredDialog();
+    h += toastHtml();
+    h += "</div>";
+    var body = document.getElementById("body");
+    var scroll = body ? body.scrollTop : 0;
+    document.getElementById("app").innerHTML = h;
+    document.getElementById("body").scrollTop = scroll;
+    P.setState(m.overlay || m.view);
+    P.rendered();
+  }
+
+  /* ---------- Hành vi ---------- */
+  function setStars(n) {
+    if (L.starGroup(n) !== L.starGroup(m.stars)) { m.tags = []; m.tagsError = false; } // đổi nhóm sao thì bỏ nhãn (giả định)
+    m.stars = n;
+    if (!L.tagsRequired(n)) m.tagsError = false;
+    m.view = baseView();
+    render();
+  }
+  function toggleTag(t) {
+    var i = m.tags.indexOf(t);
+    if (i >= 0) m.tags.splice(i, 1); else m.tags.push(t);
+    if (m.tagsError && m.tags.length) m.tagsError = false;
+    m.view = baseView();
+    render();
+  }
+  function setDriverStars(n) {
+    if (L.starGroup(n) !== L.starGroup(m.driverStars)) m.driverTags = [];
+    m.driverStars = n;
+    m.view = "scr-08/driver-rated";
+    render();
+  }
+  function toggleDriverTag(t) {
+    var i = m.driverTags.indexOf(t);
+    if (i >= 0) m.driverTags.splice(i, 1); else m.driverTags.push(t);
+    m.view = "scr-08/driver-rated";
+    render();
+  }
+  function chooseTip(a) {
+    if (!m.tipOther && m.tip === a) { m.tip = null; m.view = baseView(); render(); return; } // chạm lại chip đang chọn → bỏ tip (giả định)
+    m.tip = a; m.tipOther = false; m.tipInvalid = false; m.tipInput = "";
+    m.view = "scr-08/tip-selected";
+    render();
+  }
+  function tapOther() {
+    m.tipOther = true; m.tip = null; m.tipInvalid = false;
+    m.view = "scr-08/tip-other";
+    render();
+    var inp = document.getElementById("tip-input"); if (inp) inp.focus();
+  }
+  function commitOther() {
+    var raw = String(m.tipInput || "").replace(/[^\d]/g, "");
+    if (!raw) { m.tip = null; m.tipInvalid = false; m.view = "scr-08/tip-other"; render(); return true; }
+    var n = +raw;
+    if (L.validTip(n)) { m.tip = n; m.tipInvalid = false; m.view = "scr-08/tip-selected"; render(); return true; }
+    m.tip = null; m.tipInvalid = true; m.view = "scr-08/tip-invalid"; render();
+    P.log("Tip " + num(n) + " ₫ ngoài khoảng 1.000–200.000 ₫");
+    return false;
+  }
+  function openPhoto() { if (m.photos.length >= L.PHOTO_MAX) return; m.overlay = "scr-08/photo-source-sheet"; render(); }
+  function pickPhoto() {
+    var list = m.s.photoMB || [2];
+    var mb = list[m.photoIdx % list.length];
+    m.photoIdx++;
+    m.overlay = null;
+    if (L.photoTooLarge(mb)) { m.photoError = true; m.view = "scr-08/photo-too-large"; P.log("Ảnh " + mb + " MB > 10 MB: không thêm"); }
+    else { m.photoError = false; m.photos.push({ mb: mb }); if (m.view === "scr-08/photo-too-large") m.view = baseView(); P.log("Thêm ảnh " + mb + " MB"); }
+    render();
+  }
+  /* Điền sẵn theo scenario để mở thẳng state kết quả */
+  function prefill() {
+    if (m.s.stars) setStars(m.s.stars);
+    (m.s.tags || []).forEach(function (t) { if (m.tags.indexOf(t) < 0) m.tags.push(t); });
+    if (m.s.driverStars) m.driverStars = m.s.driverStars;
+    if (m.s.tipAmount && m.tipVisible) { m.tip = m.s.tipAmount; m.tipOther = false; }
+    m.view = m.tip ? "scr-08/tip-selected" : baseView();
+    render();
+  }
+  function submit(fast, hold) {
+    if (m.busy || !canSend()) return;
+    if (m.mode === "full" && L.tagsRequired(m.stars) && !m.tags.length) {
+      m.tagsError = true; m.view = "scr-08/tags-required"; render(); return;
+    }
+    if (m.tipOther && m.tipInput && !commitOther()) return;
+    stopTimers();
+    m.busy = true; m.toast = null; m.view = "scr-08/submitting";
+    render();
+    P.log(m.mode === "tip" ? "TipSend " + money(m.tip) : "ReviewSubmit" + (m.tip ? " → TipSend " + money(m.tip) : ""));
+    later(respond, hold || (fast ? 0 : 1200));
+  }
+  function remember(patch) {
+    var all = P.session()["crr:orders"] || {};
+    var cur = all[m.order.key] || {};
+    Object.keys(patch).forEach(function (k) { cur[k] = patch[k]; });
+    all[m.order.key] = cur;
+    P.session({ "crr:orders": all, "crr:openDetail": m.order.key });
+  }
+  function finish(view, toast, ms) {
+    m.busy = false; m.view = view; m.toast = toast;
+    render();
+    later(function () { m.toast = null; render(); if (!m.direct) leave(); }, ms || 3000);
+  }
+  function respond() {
+    if (m.mode === "tip") {
+      var okTip = L.tipSucceeds(m.tip, m.wallet, m.s.tip === "fail");
+      if (okTip) { remember({ tipped: m.tip }); P.log("TipSend thành công"); finish("scr-08/tip-sent", "tip-sent"); }
+      else { P.log("TipSend lỗi: ví " + money(m.wallet.balance)); finish("scr-08/tip-failed", "MSG-31"); }
+      return;
+    }
+    if (m.s.review === "offline" && !m.reviewUsed) {
+      m.reviewUsed = true; m.busy = false; m.view = "scr-08/offline"; m.toast = "MSG-36";
+      P.log("ReviewSubmit lỗi mạng sau 1 lần retry: giữ dữ liệu");
+      render();
+      later(function () { m.toast = null; render(); }, 4000);
+      return;
+    }
+    if (L.reviewExpired(m.order, D.now)) {
+      m.busy = false; m.overlay = "scr-08/expired"; m.view = baseView();
+      P.log("ReviewSubmit từ chối: quá 7 ngày hoặc đã có đánh giá");
+      render(); return;
+    }
+    var review = { stars: m.stars, tags: m.tags.slice(), comment: m.comment, photos: m.photos.length, driverStars: m.driverStars, driverTags: m.driverTags.slice() };
+    remember({ reviewed: review });
+    P.log("ReviewSubmit thành công");
+    if (m.tip) {
+      if (L.tipSucceeds(m.tip, m.wallet, m.s.tip === "fail")) { remember({ tipped: m.tip }); P.log("TipSend " + money(m.tip) + " thành công"); }
+      else { P.log("TipSend lỗi: ví " + money(m.wallet.balance) + " < " + money(m.tip) + "; đánh giá vẫn lưu"); finish("scr-08/tip-failed", "MSG-31"); return; }
+    }
+    finish("scr-08/submitted", "MSG-30");
+  }
+  function leave() { stopTimers(); P.go(P.backTarget(BACK_DEFAULT)); }
+
+  document.getElementById("app").addEventListener("click", function (ev) {
+    var el = ev.target.closest("[data-act]");
+    if (!el || el.disabled || m.busy) return;
+    var act = el.getAttribute("data-act");
+    switch (act) {
+      case "close": leave(); break;
+      case "star": setStars(+el.getAttribute("data-n")); break;
+      case "tag": toggleTag(el.getAttribute("data-t")); break;
+      case "dstar": setDriverStars(+el.getAttribute("data-n")); break;
+      case "dtag": toggleDriverTag(el.getAttribute("data-t")); break;
+      case "tip": chooseTip(+el.getAttribute("data-a")); break;
+      case "tip-other": tapOther(); break;
+      case "photo-add": openPhoto(); break;
+      case "photo-del": m.photos.splice(+el.getAttribute("data-i"), 1); render(); break;
+      case "pick-photo": pickPhoto(); break;
+      case "close-overlay": m.overlay = null; render(); break;
+      case "close-expired": m.overlay = null; render(); if (!m.direct) leave(); break;
+      case "send": submit(false); break;
+      case "suggest":
+        var type = L.suggestedIssueType(m.tags);
+        P.goForward("scr-09-report-issue.html#type=" + encodeURIComponent(type) + "&order=" + encodeURIComponent(m.order.key));
+        break;
+    }
+  });
+  document.getElementById("app").addEventListener("input", function (ev) {
+    var t = ev.target;
+    if (t.id === "comment") { m.comment = t.value.slice(0, L.COMMENT_MAX); document.getElementById("comment-count").textContent = m.comment.length + "/" + L.COMMENT_MAX; }
+    if (t.id === "tip-input") { m.tipInput = t.value.replace(/[^\d]/g, ""); if (t.value !== m.tipInput) t.value = m.tipInput; }
+  });
+  document.getElementById("app").addEventListener("change", function (ev) { if (ev.target.id === "tip-input") commitOther(); });
+
+  /* ---------- Công cụ ngoài khung ---------- */
+  function enterState(id) {
+    var def = STATES[id];
+    if (!def) return;
+    stopTimers();
+    freshModel(def.scenario);
+    m.direct = !!def.direct;
+    P.setScenario(m.scenario);
+    render();
+    if (def.then) def.then();
+  }
+  function startScenario(name, orderKey, mode) {
+    stopTimers();
+    freshModel(name, orderKey, mode);
+    P.setScenario(m.scenario);
+    render();
+  }
+  function onHash(p) {
+    if (p.state && STATES[p.state]) enterState(p.state);
+    else if (p.scenario) startScenario(p.scenario, p.order, p.mode);
+  }
+  var params = P.params();
+  P.currentScenario = params.scenario || "happy";
+  P.init({
+    title: "SCR-08 Đánh giá & tip",
+    scenarios: SCENARIOS,
+    onHash: onHash
+  });
+  P.tools("sim", { title: "Giả lập", items: [{ note: "Đồng hồ cố định " + D.now.replace("T", " ") + ". Ảnh mẫu theo scenario (rate-photo: 2 MB rồi 12 MB)." }] });
+  if (params.state && STATES[params.state]) enterState(params.state);
+  else startScenario(P.currentScenario, params.order && D.orders[params.order] ? params.order : null, params.mode);
+})();
+</script>
+<script src="../../../../../../flowstage-glue.js"></script>
+<script src="../../../../../../bridge.js"></script>
+</body>
+</html>

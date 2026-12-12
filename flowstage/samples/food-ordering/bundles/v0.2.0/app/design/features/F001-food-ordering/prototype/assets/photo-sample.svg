@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Ảnh mẫu giả lập ảnh khách chụp túi đồ ăn (không phải ảnh thật) -->
+  <rect width="120" height="120" fill="#EFE7DA"/>
+  <rect x="0" y="86" width="120" height="34" fill="#D9CBB4"/>
+  <path d="M30 40h60l6 62H24z" fill="#C8A27A"/>
+  <path d="M30 40h60l-4 10H34z" fill="#B48A60"/>
+  <path d="M46 40c0-10 6-16 14-16s14 6 14 16" fill="none" stroke="#8C6A48" stroke-width="4"/>
+  <rect x="44" y="62" width="32" height="16" rx="3" fill="#FFF8EE"/>
+  <circle cx="54" cy="70" r="3" fill="#E8590C"/>
+  <rect x="60" y="67" width="12" height="2.5" rx="1" fill="#8C6A48"/>
+  <rect x="60" y="72" width="8" height="2.5" rx="1" fill="#8C6A48"/>
+</svg>

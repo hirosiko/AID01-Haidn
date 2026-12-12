@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireflow · Prototype OS</title>
+<link rel="stylesheet" href="../os-ui/os-ui.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="stylesheet" href="wireflow.css">
+</head>
+<body class="os-canvas">
+<div class="wf">
+  <header class="pv-top os-panel">
+    <p class="pv-brand">Prototype OS <span class="pv-version">v0.6.0</span></p>
+    <p class="pv-feature" id="wf-feature"></p>
+    <p class="wf-title"><i data-icon="path"></i>Wireflow</p>
+    <p class="wf-legend">
+      <span><i class="pv-dot main"></i>Main flow</span>
+      <span><i class="pv-dot alternative"></i>Alternative flow</span>
+      <span><i class="pv-dot exception"></i>Exception flow</span>
+    </p>
+    <p class="pv-top-links">
+      <a class="os-btn os-btn--ghost os-btn--sm" id="wf-map" href="#"><i data-icon="tree-structure"></i>Screen flow</a>
+      <a class="os-btn os-btn--ghost os-btn--sm" id="wf-index" href="#"><i data-icon="list-bullets"></i>Flow index</a>
+    </p>
+  </header>
+  <aside class="pv-col wf-list os-panel" aria-label="Use cases">
+    <h2 class="pv-col-title"><i data-icon="list-bullets"></i>Use cases <span class="pv-count" id="wf-count"></span></h2>
+    <nav id="wf-ucs"></nav>
+  </aside>
+  <main class="wf-board" id="wf-board">
+    <p class="pv-empty" id="wf-empty" hidden></p>
+    <div class="wf-canvas" id="wf-canvas"></div>
+    <p class="wf-zoom os-panel" id="wf-zoom" hidden>
+      <button class="os-btn os-btn--ghost os-btn--xs" type="button" data-zoom="out" title="Zoom out (−)">−</button>
+      <button class="os-btn os-btn--ghost os-btn--xs wf-zoom-pct" type="button" data-zoom="100" id="wf-zoom-pct" title="Zoom to 100% (0)">100%</button>
+      <button class="os-btn os-btn--ghost os-btn--xs" type="button" data-zoom="in" title="Zoom in (+)">+</button>
+      <button class="os-btn os-btn--ghost os-btn--xs" type="button" data-zoom="fit" title="Zoom to fit (1)">Fit</button>
+    </p>
+  </main>
+</div>
+<script src="../os-ui/os-icons.js"></script>
+<script src="wireflow.js"></script>
+</body>
+</html>

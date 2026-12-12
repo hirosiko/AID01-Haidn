@@ -1,0 +1,46 @@
+<!-- @dsCard group="Component base · P–S" viewport="1280x799" name="Skeleton" subtitle="beta · 13 ví dụ" -->
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><link rel="stylesheet" href="../css/design-system/tokens/tokens.css"><link rel="stylesheet" href="../css/design-system/skeleton/skeleton.css"><style>
+html,body{margin:0}*{box-sizing:border-box}
+body{padding:28px;display:flow-root;background:var(--ds-color-surface);color:var(--ds-color-on-surface);font:var(--ds-type-body-medium)}
+.lbl,section[data-row]::before,[data-example]::after{font:500 11px/14px ui-monospace,Menlo,monospace;color:var(--ds-color-on-surface-variant);letter-spacing:0}
+section[data-row]{display:flex;flex-wrap:wrap;gap:20px 24px;align-items:flex-start;padding:14px 0 14px 132px;position:relative;border-top:1px solid var(--ds-color-outline-variant)}
+section[data-row]:first-of-type{border-top:0}
+section[data-row]::before{content:attr(data-row);position:absolute;left:0;top:18px;width:120px;font-weight:700;color:var(--ds-color-on-surface)}
+[data-example]{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+[data-example]::after{content:attr(data-label)}
+[data-example][style*="width"]{align-items:stretch}[data-example]>*{max-width:100%}
+[data-stage]{position:relative;overflow:hidden;background:var(--ds-color-surface-container);border-radius:12px;align-self:stretch}
+.sw-grid{display:grid;gap:10px}.sw{border-radius:8px;border:1px solid var(--ds-color-outline-variant);overflow:hidden}
+.sw i{display:block;height:44px}.sw b{display:block;padding:6px 8px;font:500 11px/14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.sw span{display:block;padding:0 8px 6px;font:400 10px/13px ui-monospace,Menlo,monospace;color:var(--ds-color-on-surface-variant)}
+.scale{display:grid;grid-template-columns:120px 1fr;gap:8px 12px;align-items:center;margin-bottom:8px}
+.scale>div{display:flex;border-radius:6px;overflow:hidden;border:1px solid var(--ds-color-outline-variant)}
+.scale>div>i{flex:1;height:40px;display:flex;align-items:flex-end;justify-content:center;font:400 9px/12px ui-monospace,Menlo,monospace;padding-bottom:2px;font-style:normal}
+.rowt{display:grid;grid-template-columns:200px 1fr;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--ds-color-outline-variant)}
+.rowt:first-child{border-top:0}
+</style></head><body><section data-row="default">
+  <div data-example data-ds="skeleton/default/default" data-label="default" data-props="shape=default" style="width:360px"><span class="ds-skeleton" aria-hidden="true"></span></div>
+  <div data-example data-ds="skeleton/default/sized" data-label="sized" data-props="shape=default width=88px height=88px"><span class="ds-skeleton" style="--ds-skeleton-width:88px;--ds-skeleton-height:88px" aria-hidden="true"></span></div>
+  <div data-example data-ds="skeleton/default/cover" data-label="cover" data-props="shape=default height=112px" style="width:360px"><span class="ds-skeleton" style="--ds-skeleton-height:112px" aria-hidden="true"></span></div>
+</section>
+<section data-row="line">
+  <div data-example data-ds="skeleton/line/full" data-label="full" data-props="shape=line length=full" style="width:360px"><span class="ds-skeleton ds-skeleton--line" aria-hidden="true"></span></div>
+  <div data-example data-ds="skeleton/line/medium" data-label="medium" data-props="shape=line length=medium" style="width:360px"><span class="ds-skeleton ds-skeleton--line ds-skeleton--line-medium" aria-hidden="true"></span></div>
+  <div data-example data-ds="skeleton/line/short" data-label="short" data-props="shape=line length=short" style="width:360px"><span class="ds-skeleton ds-skeleton--line ds-skeleton--line-short" aria-hidden="true"></span></div>
+</section>
+<section data-row="block">
+  <div data-example data-ds="skeleton/block/default" data-label="default" data-props="shape=block" style="width:360px"><span class="ds-skeleton ds-skeleton--block" aria-hidden="true"></span></div>
+</section>
+<section data-row="circle">
+  <div data-example data-ds="skeleton/circle/default" data-label="default" data-props="shape=circle"><span class="ds-skeleton ds-skeleton--circle" aria-hidden="true"></span></div>
+</section>
+<section data-row="image">
+  <div data-example data-ds="skeleton/image/default" data-label="default" data-props="shape=image"><span class="ds-skeleton ds-skeleton--image" aria-hidden="true"></span></div>
+</section>
+<section data-row="reduced-motion">
+  <div data-example data-ds="skeleton/reduced-motion/line" data-label="line" data-props="shape=line length=full state=reduced-motion" style="width:360px"><span class="ds-skeleton ds-skeleton--line is-reduced-motion" aria-hidden="true"></span></div>
+  <div data-example data-ds="skeleton/reduced-motion/block" data-label="block" data-props="shape=block state=reduced-motion" style="width:360px"><span class="ds-skeleton ds-skeleton--block is-reduced-motion" aria-hidden="true"></span></div>
+  <div data-example data-ds="skeleton/reduced-motion/circle" data-label="circle" data-props="shape=circle state=reduced-motion"><span class="ds-skeleton ds-skeleton--circle is-reduced-motion" aria-hidden="true"></span></div>
+  <div data-example data-ds="skeleton/reduced-motion/image" data-label="image" data-props="shape=image state=reduced-motion"><span class="ds-skeleton ds-skeleton--image is-reduced-motion" aria-hidden="true"></span></div>
+</section>
+</body></html>

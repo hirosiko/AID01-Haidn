@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCR-04 Tuỳ chọn món · 2food prototype</title>
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/button/button.css">
+<link rel="stylesheet" href="../../../../design-system/text-field/text-field.css">
+<link rel="stylesheet" href="../../../../design-system/snackbar/snackbar.css">
+<link rel="stylesheet" href="../../../../design-system/dialog/dialog.css">
+<link rel="stylesheet" href="../../../../design-system/bottom-sheet/bottom-sheet.css">
+<link rel="stylesheet" href="../../../../design-system/chip/chip.css">
+<link rel="stylesheet" href="../../../../design-system/switch/switch.css">
+<link rel="stylesheet" href="../../../../design-system/checkbox/checkbox.css">
+<link rel="stylesheet" href="../../../../design-system/radio-button/radio-button.css">
+<link rel="stylesheet" href="../../../../design-system/quantity-stepper/quantity-stepper.css">
+<link rel="stylesheet" href="../../../../design-system/icon-button/icon-button.css">
+<link rel="stylesheet" href="../../../../design-system/skeleton/skeleton.css">
+<link rel="stylesheet" href="../../../../design-system/tag/tag.css">
+<link rel="stylesheet" href="../../../../design-system/list-item/list-item.css">
+<link rel="stylesheet" href="../../../../design-system/banner/banner.css">
+<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="../assets/discovery.css">
+</head>
+<body data-step="discovery" data-screen="SCR-04"
+  data-states="scr-04/missing-choice scr-04/ready scr-04/max-reached scr-04/option-sold-out scr-04/adding scr-04/blocked-store-closed scr-04/store-just-closed scr-04/blocked-sold-out scr-04/switch-cart-dialog scr-04/add-error scr-04/edit-from-cart">
+<div class="screen" id="app"></div>
+<script src="../../../../../planning/_generated/code-index/F001-food-ordering.js"></script>
+<script src="../../../../_shared/sample-data/sample-data.js"></script>
+<script src="../data/cart-checkout.js"></script>
+<script src="../data/discovery.js"></script>
+<script src="../assets/logic/common.js"></script>
+<script src="../assets/logic/discovery.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/bridge.js"></script>
+<script src="../assets/discovery-shared.js"></script>
+<script>
+(function () {
+  var X = window.DISC, D = X.D, L = P.L, esc = P.esc;
+  var m = null;
+  var timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function stopTimers() { timers.forEach(clearTimeout); timers = []; }
+
+  var STATES = {
+    "scr-04/missing-choice": { scenario: "item-required" },
+    "scr-04/ready": { scenario: "item-simple" },
+    "scr-04/max-reached": { scenario: "item-max", sel: { size: [1], duong: [0], topping: [0, 1] } },
+    "scr-04/option-sold-out": { scenario: "item-option-out", sel: { size: [1], duong: [0] } },
+    "scr-04/adding": { scenario: "item-required", sel: { size: [1], duong: [0], topping: [0] }, then: function () { m.hold = true; add(); } },
+    "scr-04/blocked-store-closed": { scenario: "item-closed" },
+    "scr-04/store-just-closed": { scenario: "item-just-closed", sel: { size: [1], duong: [0] }, then: function () { result("store-closed"); } },
+    "scr-04/blocked-sold-out": { scenario: "item-sold-out", sel: { size: [1], duong: [0] }, then: function () { result("sold-out"); } },
+    "scr-04/switch-cart-dialog": { scenario: "item-switch", sel: { size: [1], duong: [0] }, then: function () { add(); } },
+    "scr-04/add-error": { scenario: "item-add-fail", sel: { size: [1], duong: [0] }, then: function () { result("fail"); } },
+    "scr-04/edit-from-cart": { scenario: "item-edit", edit: 0 }
+  };
+  var SCENARIOS = ["item-required", "item-simple", "item-max", "item-option-out", "item-closed", "item-just-closed", "item-sold-out", "item-switch", "item-add-fail", "item-edit"];
+
+  /* ---------- Model ---------- */
+  function freshModel(name, storeKey, itemId) {
+    var s = name ? X.applyScenario(name) : X.scen();
+    return { scenario: s.name, store: storeKey || s.store, item: itemId || s.item, cartAdd: s.cartAdd, optionOut: s.optionOut,
+      sel: {}, qty: 1, note: "", edit: null, editSrc: null, view: null, overlay: null, toast: null, blocked: null, hold: false, shake: null };
+  }
+  function store() { return X.store(m.store, X.address()); }
+  function item() { return X.item(m.store, m.item); }
+  function groups() { return item().groups; }
+  function isOptOut(o) { return !!o.out || (!!m.optionOut && o.name === m.optionOut); }
+  function chosen() {
+    var out = [];
+    groups().forEach(function (g) { (m.sel[g.id] || []).slice().sort().forEach(function (i) { out.push({ name: g.options[i].name, price: g.options[i].price }); }); });
+    return out;
+  }
+  function price() { return L.itemPrice(item().price, chosen().map(function (o) { return o.price; }), m.qty); }
+  function hasOutOption() { return groups().some(function (g) { return g.options.some(isOptOut); }); }
+  /* State nội dung: chặn → thiếu lựa chọn → đủ max → có lựa chọn hết → sẵn sàng */
+  function contentState() {
+    if (m.blocked === "closed") return "scr-04/store-just-closed";
+    if (m.blocked === "sold") return "scr-04/blocked-sold-out";
+    if (L.isClosed(store().status)) return "scr-04/blocked-store-closed";
+    if (m.edit != null) return "scr-04/edit-from-cart";
+    if (L.missingGroup(groups(), m.sel)) return "scr-04/missing-choice";
+    if (groups().some(function (g) { return L.maxReached(g, m.sel); })) return "scr-04/max-reached";
+    if (hasOutOption()) return "scr-04/option-sold-out";
+    return "scr-04/ready";
+  }
+  function shown() { return m.overlay || m.view; }
+
+  /* ---------- Vẽ ---------- */
+  function groupHtml(g) {
+    var sel = m.sel[g.id] || [];
+    var multi = g.max > 1;
+    var full = L.maxReached(g, m.sel);
+    var need = m.view === "scr-04/missing-choice" && L.missingGroup(groups(), m.sel) === g;
+    var cls = '<div class="d-group' + (need ? " need" : "") + (m.shake === g.id ? " d-shake" : "") + '" id="g-' + g.id + '" ';
+    var h = cls + (multi
+      ? (need ? 'data-src="SCR-04#3 BR-10 PRD:US3.2/AC01 S4.1:THIEU_LUA_CHON"' : 'data-src="SCR-04#3 BR-10 PRD:US3.2/AC01"') + ' data-ds="list-item checkbox">'
+      : (need ? 'data-src="SCR-04#2 BR-10 PRD:US3.2/AC01 PRD:US3.2/AC02 S4.1:THIEU_LUA_CHON"' : 'data-src="SCR-04#2 BR-10 PRD:US3.2/AC01 PRD:US3.2/AC02"') + ' data-ds="list-item radio-button">') +
+      '<div class="g-head"><div class="g-name">' + esc(g.name) + '</div><div class="g-rule" ' + (multi ? 'data-src="SCR-04#3"' : 'data-src="SCR-04#2"') + ">" + esc(L.groupLabel(g)) + "</div></div>";
+    g.options.forEach(function (o, i) {
+      var on = sel.indexOf(i) >= 0;
+      var out = isOptOut(o);
+      var dis = out || (multi && full && !on);
+      var mark = multi
+        ? '<span class="ds-list-item__control"><span class="ds-checkbox" aria-checked="' + on + '"></span></span>'
+        : '<span class="ds-list-item__control"><span class="ds-radio-button' + (on ? " is-selected" : "") + '"></span></span>';
+      var attrs = ' data-act="opt" data-g="' + g.id + '" data-i="' + i + '"';
+      h += (out ? '<button class="ds-list-item d-opt" data-src="UC-02#A3 BR-10"' : multi ? '<button class="ds-list-item d-opt" data-src="SCR-04#3 BR-10"' : '<button class="ds-list-item d-opt" data-src="SCR-04#2 BR-10"') + attrs + (dis ? " disabled" : "") + ' role="' + (multi ? "checkbox" : "radio") + '" aria-checked="' + on + '">' + mark +
+        '<span class="ds-list-item__content"><span class="ds-list-item__headline">' + esc(o.name) + "</span></span>" +
+        (out ? '<span class="ds-list-item__trailing o-out" data-src="UC-02#A3">Hết</span>' : o.price ? '<span class="ds-list-item__trailing o-price">+' + esc(L.money(o.price)) + "</span>" : "") + "</button>";
+    });
+    return h + "</div>";
+  }
+  function bannerHtml() {
+    if (m.view !== "scr-04/store-just-closed") return "";
+    return '<div class="ds-banner ds-banner--warning" data-src="MSG-03 UC-02#E1" data-msg="MSG-03" data-note="Giả định vị trí banner: đầu SCR-04 (OQ-1); {giờ} là giờ mở lại" data-ds="banner">' + P.icon("store", "ds-banner__icon") + '<span class="ds-banner__body"><span class="ds-banner__text">' + esc(P.msg("MSG-03", { "giờ": X.reopenLabel(store()) }).text) + "</span></span></div>";
+  }
+  function buttonHtml() {
+    var v = m.view;
+    var p = esc(L.money(price()));
+    if (v === "scr-04/adding" || m.overlay === "adding") {
+      return '<button class="ds-button ds-button--filled" disabled data-src="UC-02#B6 UC-02#B7" data-note="Giả định: nút loading, không bấm lại được (OQ-2)" data-ds="button"><span class="spinner"></span></button>';
+    }
+    if (v === "scr-04/blocked-store-closed" || v === "scr-04/store-just-closed") {
+      return '<button class="ds-button ds-button--filled" disabled data-src="SCR-04#6 S4.1:KHONG_DAT_DUOC BR-04 PRD:US3.1/AC03" data-ds="button">Quán đang đóng cửa</button>';
+    }
+    if (v === "scr-04/blocked-sold-out") {
+      return '<button class="ds-button ds-button--filled" disabled data-src="SCR-04#6 S4.1:KHONG_DAT_DUOC BR-08" data-ds="button">Hết món</button>';
+    }
+    var miss = L.missingGroup(groups(), m.sel);
+    if (miss) {
+      return '<button class="ds-button ds-button--filled" data-act="add" data-src="SCR-04#6 S4.1:THIEU_LUA_CHON PRD:US3.2/AC03" data-note="Giả định: tên nhóm bắt buộc đầu tiên còn thiếu" data-ds="button">Chọn ' + esc(miss.name) + "</button>";
+    }
+    if (m.edit != null) {
+      return '<button class="ds-button ds-button--filled" data-act="update" data-src="UC-03#A5 BR-10" data-ds="button"><span data-src="none" data-note="Câu tạm: SRS không có nhãn nút khi sửa dòng món từ giỏ. Giả định, xem Open Questions của spec (OQ-11)">Cập nhật</span> · ' + p + "</button>";
+    }
+    return '<button class="ds-button ds-button--filled" data-act="add" data-src="SCR-04#6 S4.1:SAN_SANG UC-02#B4 UC-02#B5 BR-10 PRD:US3.2/AC02" data-ds="button">Thêm vào giỏ · ' + p + "</button>";
+  }
+  function dialogHtml() {
+    if (m.overlay !== "scr-04/switch-cart-dialog") return "";
+    var c = X.cart();
+    var dm = P.msg("MSG-04", { "quán cũ": c ? c.storeName : "", "quán mới": store().name });
+    return '<div class="ds-dialog__scrim"></div><div class="ds-dialog" role="dialog" data-ds="dialog">' +
+      '<div class="ds-dialog__content" data-src="MSG-04 BR-09 UC-02#A4" data-msg="MSG-04">' + esc(dm.text) + "</div>" +
+      '<div class="ds-dialog__actions"><button class="ds-button ds-button--text" data-act="keep-cart" data-src="MSG-04 BR-09" data-msg="MSG-04" data-ds="button">' + esc(dm.buttons[1] || "") + "</button>" +
+      '<button class="ds-button ds-button--text" data-act="new-cart" data-src="MSG-04 BR-09 PRD:US3.2/AC04" data-msg="MSG-04" data-ds="button">' + esc(dm.buttons[0] || "") + "</button></div></div>";
+  }
+  function toastHtml() {
+    if (m.toast === "MSG-05") return '<div class="ds-snackbar" data-ds="snackbar"><span class="ds-snackbar__text" data-src="MSG-05 UC-02#E2" data-msg="MSG-05">' + esc(P.msg("MSG-05", { "Tên món": item().name }).text) + "</span></div>";
+    if (m.toast === "MSG-06") return '<div class="ds-snackbar" data-ds="snackbar"><span class="ds-snackbar__text" data-src="MSG-06 UC-02#E3" data-msg="MSG-06">' + esc(P.msg("MSG-06").text) + "</span></div>";
+    return "";
+  }
+  function render() {
+    var it = item();
+    var busy = m.view === "scr-04/adding";
+    var h = P.statusBar() + '<div class="d-sheet-page"></div><div class="d-sheet" data-src="SCR-04 SCR-04#1 SCR-04#2 SCR-04#3 UC-02 UC-02#B3 PRD:US3.2/AC01" data-ds="bottom-sheet">';
+    h += '<button class="drag-handle" data-act="close" data-src="SCR-04#1" data-note="Giả định: kéo xuống đóng như nút X" aria-label="Kéo xuống để đóng"></button>';
+    h += '<button class="ds-icon-button x" data-act="close" data-src="SCR-04#1" data-note="Giả định: đóng về màn đã mở SCR-04, giỏ không đổi" aria-label="Đóng">' + P.icon("close") + "</button>";
+    h += '<div class="sheet-scroll" id="body">';
+    h += bannerHtml();
+    h += '<div class="d-hero" style="background:' + it.color + '" data-src="SCR-04#1">' + X.pic(it.name, it.image) + "</div>";
+    h += '<div class="d-item-head" data-src="SCR-04#1"><div class="name">' + esc(it.name) + '</div><div class="desc" data-src="SCR-04#1 BR-08">' + esc(it.desc.slice(0, L.ITEM_DESC_MAX)) + "</div>" +
+      '<div class="price" data-src="SCR-04#1 BR-08">' + esc(L.money(it.price)) + (it.was ? "<s>" + esc(L.money(it.was)) + "</s>" : "") + "</div></div>";
+    groups().forEach(function (g) { h += groupHtml(g); });
+    h += '<div class="ds-text-field" data-src="SCR-04#4 BR-10" data-ds="text-field"><textarea id="note" rows="2" maxlength="' + L.ITEM_NOTE_MAX + '" placeholder="Ví dụ: không hành" data-src="SCR-04#4 BR-10" data-note="Giả định: chặn ký tự thứ 101">' + esc(m.note) + "</textarea>" +
+      '<label for="note">Ghi chú cho quán</label><div class="ds-text-field__supporting"><span></span><span id="note-count" data-src="SCR-04#4 BR-10">' + m.note.length + "/" + L.ITEM_NOTE_MAX + "</span></div></div>";
+    h += '<div style="height:16px"></div></div>';
+    h += '<div class="d-sheet-bar"><div class="ds-quantity-stepper ds-quantity-stepper--large" data-src="SCR-04#5 BR-10" data-ds="quantity-stepper">' +
+      '<button class="ds-quantity-stepper__button" data-act="dec" data-src="SCR-04#5 BR-10" aria-label="Giảm"' + (m.qty <= L.ITEM_QTY_MIN || busy ? " disabled" : "") + ">" + P.icon("remove", "sm") + "</button>" +
+      '<span class="ds-quantity-stepper__value" data-src="SCR-04#5">' + m.qty + "</span>" +
+      '<button class="ds-quantity-stepper__button" data-act="inc" data-src="SCR-04#5 BR-10" aria-label="Tăng"' + (m.qty >= L.ITEM_QTY_MAX || busy ? " disabled" : "") + ">" + P.icon("add", "sm") + "</button></div>" + buttonHtml() + "</div>";
+    h += toastHtml() + "</div>";
+    h += '<div class="layer" id="overlay">' + dialogHtml() + "</div>";
+    var body = document.getElementById("body");
+    var scroll = body ? body.scrollTop : 0;
+    var focusNote = document.activeElement && document.activeElement.id === "note";
+    document.getElementById("app").innerHTML = h;
+    document.getElementById("body").scrollTop = scroll;
+    if (focusNote) { var n = document.getElementById("note"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }
+    P.setState(shown());
+    P.rendered();
+  }
+  function refresh() { m.view = contentState(); render(); }
+
+  /* ---------- Hành vi ---------- */
+  function toggle(gid, i) {
+    var g = groups().filter(function (x) { return x.id === gid; })[0];
+    var sel = (m.sel[gid] || []).slice();
+    var k = sel.indexOf(i);
+    if (g.max === 1) sel = k >= 0 && !L.isRequired(g) ? [] : [i];
+    else if (k >= 0) sel.splice(k, 1);
+    else if (sel.length < g.max) sel.push(i);
+    m.sel[gid] = sel;
+    if (m.blocked === null && m.view === "scr-04/add-error") m.view = null;
+    refresh();
+  }
+  /* Nút ở THIEU_LUA_CHON: cuộn tới nhóm thiếu, nhóm rung nhẹ */
+  function shakeMissing() {
+    var g = L.missingGroup(groups(), m.sel);
+    var el = document.getElementById("g-" + g.id), b = document.getElementById("body");
+    if (el && b) b.scrollTop = el.offsetTop - 16;
+    m.shake = g.id; render(); m.shake = null;
+  }
+  function add() {
+    if (L.missingGroup(groups(), m.sel)) { shakeMissing(); return; }
+    if (L.otherStore(X.cart(), m.store)) { m.overlay = "scr-04/switch-cart-dialog"; render(); return; }
+    send(false);
+  }
+  function send(replace) {
+    stopTimers();
+    m.overlay = null; m.toast = null; m.replace = replace;
+    m.view = "scr-04/adding"; render();
+    P.log("CartAdd " + item().name + " × " + m.qty + (replace ? " (replace_cart)" : "") + "…");
+    if (m.hold) return;
+    later(function () { result(m.cartAdd); }, 1000);
+  }
+  function result(r) {
+    stopTimers();
+    if (r === "store-closed") {
+      m.cartAdd = "ok"; m.blocked = "closed"; X.setFlag(m.store, { mode: "closed" });
+      P.log("CartAdd: quán vừa đóng"); refresh(); return;
+    }
+    if (r === "sold-out") {
+      m.cartAdd = "ok"; m.blocked = "sold"; X.setFlag(m.store, { out: (X.flags(m.store).out || []).concat([m.item]), last: "sold" });
+      P.log("CartAdd: món vừa hết"); refresh(); toast("MSG-05"); return;
+    }
+    if (r === "fail") {
+      m.cartAdd = "ok"; P.log("CartAdd lỗi, retry 1 lần… lỗi sau retry");
+      m.view = "scr-04/add-error"; render(); toast("MSG-06"); return;
+    }
+    var c = X.cart();
+    var base = m.replace || !c ? [] : c.lines;
+    var added = L.addLine(base, X.lineOf(m.store, item(), chosen(), m.qty, m.note));
+    X.setCart(X.makeCart(m.store, added));
+    /* Gộp vượt 20 thì giỏ giữ ở 20; trang quán báo snackbar khi quay về */
+    if (added.clamped) X.setFlag(m.store, { last: "cap" });
+    P.log("CartAdd thành công");
+    close();
+  }
+  function toast(code) {
+    m.toast = code; render();
+    later(function () { m.toast = null; render(); }, 4000);
+  }
+  function close() {
+    stopTimers();
+    if (m.edit != null) { P.go("scr-05-cart-checkout.html#resume=1"); return; }
+    P.go(P.backTarget("scr-03-store.html") + "#resume=1");
+  }
+  /* Sửa dòng món từ giỏ: thay dòng trong giỏ của màn giỏ hàng, quay lại màn đó */
+  function update() {
+    if (L.missingGroup(groups(), m.sel)) { shakeMissing(); return; }
+    var line = X.lineOf(m.store, item(), chosen(), m.qty, m.note);
+    var sess = P.session();
+    if (m.editSrc === "model" && sess.model) {
+      var mod = sess.model;
+      var old = mod.lines[m.edit];
+      if (old && old.newPrice != null) line.newPrice = old.newPrice;
+      mod.lines = L.replaceLine(mod.lines, m.edit, line);
+      if (mod.lines.clamped) mod.qtyCap = true;
+      P.session({ model: mod });
+      if (sess.cart) { sess.cart.lines = mod.lines; X.setCart(sess.cart); }
+      P.go("scr-05-cart-checkout.html#resume=1");
+    } else {
+      var c = X.cart();
+      var replaced = L.replaceLine(c ? c.lines : [], m.edit, line);
+      X.setCart(X.makeCart(m.store, replaced));
+      if (replaced.clamped) P.session({ qtyCap: true });
+      P.go("scr-05-cart-checkout.html#cart=1");
+    }
+  }
+  /* Điền sẵn lựa chọn, số lượng, ghi chú theo dòng món */
+  function prefill(line) {
+    m.qty = line.qty; m.note = line.note || ""; m.sel = {};
+    groups().forEach(function (g) {
+      m.sel[g.id] = [];
+      g.options.forEach(function (o, i) { if ((line.options || []).some(function (x) { return x.name === o.name; })) m.sel[g.id].push(i); });
+    });
+  }
+  function startEdit(i) {
+    var sess = P.session();
+    var lines = sess.model && sess.model.lines ? sess.model.lines : (X.cart() ? X.cart().lines : []);
+    m.editSrc = sess.model && sess.model.lines ? "model" : "cart";
+    var line = lines[i];
+    if (!line) return;
+    var f = X.findItem(line.item, m.store);
+    if (f) { m.store = f.store; m.item = f.item.id; }
+    m.edit = i;
+    prefill(line);
+  }
+
+  document.getElementById("app").addEventListener("click", function (ev) {
+    var el = ev.target.closest("[data-act]");
+    if (!el || el.disabled) return;
+    switch (el.getAttribute("data-act")) {
+      case "opt": toggle(el.getAttribute("data-g"), +el.getAttribute("data-i")); break;
+      case "inc": m.qty = L.clampItemQty(m.qty + 1); render(); break;
+      case "dec": m.qty = L.clampItemQty(m.qty - 1); render(); break;
+      case "add": add(); break;
+      case "update": update(); break;
+      case "close": close(); break;
+      case "keep-cart": m.overlay = null; close(); break;
+      case "new-cart": send(true); break;
+    }
+  });
+  document.getElementById("app").addEventListener("input", function (ev) {
+    if (ev.target.id !== "note") return;
+    m.note = L.clipNote(ev.target.value);
+    if (ev.target.value !== m.note) ev.target.value = m.note;
+    document.getElementById("note-count").textContent = m.note.length + "/" + L.ITEM_NOTE_MAX;
+  });
+
+  function enterState(id) {
+    var def = STATES[id];
+    if (!def) return;
+    stopTimers();
+    m = freshModel(def.scenario);
+    P.setScenario(m.scenario);
+    if (def.sel) m.sel = P.clone(def.sel);
+    if (def.edit != null) startEdit(def.edit);
+    refresh();
+    if (def.then) def.then();
+  }
+  function startScenario(name) {
+    stopTimers();
+    m = freshModel(name);
+    P.setScenario(m.scenario);
+    if (name === "item-edit") startEdit(0);
+    refresh();
+  }
+  function onHash(p) {
+    if (p.state && STATES[p.state]) enterState(p.state);
+    else if (p.scenario) startScenario(p.scenario);
+  }
+
+  var params = P.params();
+  var sess = P.session();
+  P.currentScenario = params.scenario || sess.dscen || "item-required";
+  P.init({ title: "SCR-04 Tuỳ chọn món", scenarios: SCENARIOS, onHash: onHash });
+  if (params.state && STATES[params.state]) {
+    enterState(params.state);
+  } else if (params.scenario) {
+    startScenario(params.scenario);
+  } else if (params.edit != null) {
+    /* Mở từ dòng món SCR-05#5 */
+    m = freshModel(null, X.cart() ? X.cart().store : null);
+    P.setScenario(m.scenario);
+    startEdit(+params.edit);
+    refresh();
+  } else {
+    /* Mở từ SCR-03: quán, món theo tham số; giỏ của phiên */
+    m = freshModel(null, params.store, params.item);
+    P.setScenario(m.scenario);
+    if (!item()) { m.store = X.scen().store; m.item = X.scen().item; }
+    refresh();
+  }
+})();
+</script>
+</body>
+</html>

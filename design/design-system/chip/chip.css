@@ -1,0 +1,76 @@
+/* Chip · design system 2food · spec: spec.md
+   Chỉ dùng token --ds-* khai trong ../tokens/tokens.css.
+   Class: .ds-chip-set (hàng chip) · .ds-chip + .ds-chip--<assist|filter|input|suggestion|elevated>
+   Phần con: .ds-chip__icon (đầu), .ds-chip__check (dấu chọn của filter), .ds-chip__trailing-icon (cuối, filter mở menu), .ds-chip__remove (nút xoá của input).
+   Selected chỉ có ở filter và suggestion.
+   State ép tĩnh: .is-hover .is-focus .is-pressed .is-disabled .is-selected */
+.ds-chip-set { display: flex; flex-wrap: wrap; gap: var(--ds-space-sm); }
+.ds-chip-set--scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+
+.ds-chip {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; gap: var(--ds-space-sm); flex: none;
+  box-sizing: border-box; height: var(--ds-chip-height);
+  padding: 0 var(--ds-chip-padding-x); margin: 0;
+  border: 0; border-radius: var(--ds-chip-radius);
+  box-shadow: inset 0 0 0 var(--ds-chip-outline-width) var(--ds-color-outline);
+  background: transparent; color: var(--ds-color-on-surface-variant);
+  font: var(--ds-type-label-large); letter-spacing: var(--ds-type-label-large-tracking);
+  white-space: nowrap; cursor: pointer; text-decoration: none;
+}
+.ds-chip::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: currentColor; opacity: 0; pointer-events: none;
+  transition: opacity var(--ds-motion-duration-short-2) var(--ds-motion-easing-standard);
+}
+.ds-chip:hover::before, .ds-chip.is-hover::before { opacity: var(--ds-state-hover-opacity); }
+.ds-chip:focus-visible::before, .ds-chip.is-focus::before { opacity: var(--ds-state-focus-opacity); }
+.ds-chip:active::before, .ds-chip.is-pressed::before { opacity: var(--ds-state-pressed-opacity); }
+.ds-chip:focus-visible, .ds-chip.is-focus { outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring-color); outline-offset: var(--ds-focus-ring-offset); }
+
+.ds-chip__icon, .ds-chip__check, .ds-chip__trailing-icon { width: var(--ds-chip-icon-size); height: var(--ds-chip-icon-size); fill: currentColor; flex: none; }
+.ds-chip:has(> .ds-chip__icon:first-child), .ds-chip:has(> .ds-chip__check:first-child) { padding-left: var(--ds-chip-padding-x-with-icon); }
+.ds-chip:has(> .ds-chip__trailing-icon:last-child) { padding-right: var(--ds-chip-padding-x-with-icon); }
+.ds-chip__check { display: none; }
+
+/* Assist, suggestion: chữ màu on-surface, icon đầu màu primary */
+.ds-chip--assist, .ds-chip--suggestion { color: var(--ds-color-on-surface); }
+.ds-chip--assist .ds-chip__icon { color: var(--ds-color-primary); }
+.ds-chip--elevated { box-shadow: var(--ds-elevation-1); background: var(--ds-color-surface-container-low); }
+
+/* Filter: chọn được, đã chọn thì nền secondary-container và hiện dấu chọn */
+.ds-chip--filter[aria-pressed="true"], .ds-chip--filter[aria-checked="true"], .ds-chip--filter.is-selected,
+.ds-chip--suggestion[aria-pressed="true"], .ds-chip--suggestion.is-selected {
+  box-shadow: none; background: var(--ds-color-secondary-container); color: var(--ds-color-on-secondary-container);
+}
+.ds-chip--filter[aria-pressed="true"] > .ds-chip__check, .ds-chip--filter[aria-checked="true"] > .ds-chip__check, .ds-chip--filter.is-selected > .ds-chip__check { display: block; }
+.ds-chip--filter[aria-pressed="true"]:has(> .ds-chip__check:first-child),
+.ds-chip--filter[aria-checked="true"]:has(> .ds-chip__check:first-child),
+.ds-chip--filter.is-selected:has(> .ds-chip__check:first-child) { padding-left: var(--ds-chip-padding-x-with-icon); }
+.ds-chip--filter:not([aria-pressed="true"]):not([aria-checked="true"]):not(.is-selected):has(> .ds-chip__check:first-child):not(:has(> .ds-chip__icon)) { padding-left: var(--ds-chip-padding-x); }
+
+/* Input: có nút xoá ở cuối */
+.ds-chip--input { padding-right: var(--ds-chip-padding-x-with-icon); }
+.ds-chip__remove {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--ds-chip-icon-size); height: var(--ds-chip-icon-size); padding: 0; margin: 0;
+  border: 0; border-radius: var(--ds-radius-full); background: transparent; color: inherit; cursor: pointer;
+}
+.ds-chip__remove svg { width: var(--ds-chip-icon-size); height: var(--ds-chip-icon-size); fill: currentColor; }
+
+/* Disabled */
+.ds-chip:disabled, .ds-chip[aria-disabled="true"], .ds-chip.is-disabled {
+  cursor: default; background: transparent;
+  box-shadow: inset 0 0 0 var(--ds-chip-outline-width) color-mix(in srgb, var(--ds-color-on-surface) calc(var(--ds-state-disabled-container-opacity) * 100%), transparent);
+  color: color-mix(in srgb, var(--ds-color-on-surface) calc(var(--ds-state-disabled-content-opacity) * 100%), transparent);
+}
+/* Elevated disabled: mất bóng, nền on-surface × disabled-container-opacity, không viền */
+.ds-chip--elevated:disabled, .ds-chip--elevated[aria-disabled="true"], .ds-chip--elevated.is-disabled,
+.ds-chip.is-selected:disabled, .ds-chip.is-selected[aria-disabled="true"], .ds-chip.is-selected.is-disabled,
+.ds-chip[aria-pressed="true"]:disabled, .ds-chip[aria-pressed="true"][aria-disabled="true"], .ds-chip[aria-pressed="true"].is-disabled,
+.ds-chip[aria-checked="true"]:disabled, .ds-chip[aria-checked="true"][aria-disabled="true"], .ds-chip[aria-checked="true"].is-disabled {
+  box-shadow: none;
+  background: color-mix(in srgb, var(--ds-color-on-surface) calc(var(--ds-state-disabled-container-opacity) * 100%), transparent);
+}
+.ds-chip:disabled .ds-chip__icon, .ds-chip.is-disabled .ds-chip__icon { color: inherit; }
+.ds-chip:disabled::before, .ds-chip[aria-disabled="true"]::before, .ds-chip.is-disabled::before { opacity: 0; }

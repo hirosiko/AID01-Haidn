@@ -1,0 +1,29 @@
+/* Banner (custom) · design system 2food · spec: spec.md
+   Thông báo trạng thái nằm trong nội dung (inline) hoặc dính đầu vùng nội dung (--sticky).
+   Ghép từ Card filled + icon + Button text. Chỉ dùng token --ds-* khai trong ../tokens/tokens.css. */
+.ds-banner {
+  display: flex; align-items: flex-start; gap: var(--ds-space-md);
+  box-sizing: border-box; margin: var(--ds-space-sm) var(--ds-space-lg);
+  padding: var(--ds-space-md) var(--ds-space-lg);
+  border-radius: var(--ds-card-radius);
+  background: var(--ds-color-surface-container-high); color: var(--ds-color-on-surface);
+  font: var(--ds-type-body-medium); letter-spacing: var(--ds-type-body-medium-tracking);
+}
+.ds-banner__icon { width: var(--ds-size-icon); height: var(--ds-size-icon); fill: currentColor; flex: none; }
+.ds-banner__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ds-space-2xs); }
+.ds-banner__title { font: var(--ds-type-title-small); letter-spacing: var(--ds-type-title-small-tracking); }
+.ds-banner__text { margin: 0; }
+.ds-banner__action { align-self: center; flex: none; }
+.ds-banner__action.ds-button { color: inherit; }
+
+/* Variants theo mức độ */
+.ds-banner--info { background: var(--ds-color-secondary-container); color: var(--ds-color-on-secondary-container); }
+.ds-banner--warning { background: var(--ds-color-tertiary-container); color: var(--ds-color-on-tertiary-container); }
+.ds-banner--error { background: var(--ds-color-error-container); color: var(--ds-color-on-error-container); }
+.ds-banner--success { background: var(--ds-color-success-container); color: var(--ds-color-on-success-container); }
+
+/* Sticky: thanh dính đầu vùng nội dung, full-width, không bo (mất mạng) */
+.ds-banner--sticky {
+  position: sticky; top: 0; z-index: 2; margin: 0; border-radius: var(--ds-radius-none);
+  align-items: center; padding: var(--ds-space-sm) var(--ds-space-lg);
+}

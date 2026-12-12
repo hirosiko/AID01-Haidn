@@ -1,0 +1,59 @@
+/* Dialog · design system 2food · spec: spec.md
+   Chỉ dùng token --ds-* khai trong ../tokens/tokens.css.
+   Định vị absolute trong vùng chứa có position: relative (khung điện thoại của prototype), không fixed.
+   Class: .ds-dialog__scrim · .ds-dialog (basic) · .ds-dialog--fullscreen; phần con __icon, __headline, __content, __actions, __header (__close, __confirm), __result (__result-icon, __result-text).
+   Status của __icon: .is-error .is-success .is-warning · của __result-icon: .is-success */
+.ds-dialog__scrim {
+  position: absolute; inset: 0; z-index: 20;
+  background: color-mix(in srgb, var(--ds-color-scrim) calc(var(--ds-scrim-opacity) * 100%), transparent);
+  animation: ds-dialog-fade var(--ds-motion-duration-short-4) var(--ds-motion-easing-standard);
+}
+.ds-dialog {
+  position: absolute; z-index: 21; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  box-sizing: border-box; width: calc(100% - 2 * var(--ds-space-2xl));
+  min-width: min(var(--ds-dialog-min-width), calc(100% - 2 * var(--ds-space-2xl))); max-width: var(--ds-dialog-max-width);
+  padding: var(--ds-dialog-padding); border-radius: var(--ds-dialog-radius);
+  background: var(--ds-color-surface-container-high); color: var(--ds-color-on-surface);
+  box-shadow: var(--ds-elevation-3);
+  animation: ds-dialog-in var(--ds-motion-duration-medium-2) var(--ds-motion-easing-emphasized-decelerate);
+}
+.ds-dialog__icon { display: block; width: var(--ds-size-icon); height: var(--ds-size-icon); margin: 0 auto var(--ds-space-lg); fill: currentColor; color: var(--ds-color-secondary); }
+/* status của icon: cùng token chữ với Banner cùng loại */
+.ds-dialog__icon.is-error { color: var(--ds-color-on-error-container); }
+.ds-dialog__icon.is-success { color: var(--ds-color-on-success-container); }
+.ds-dialog__icon.is-warning { color: var(--ds-color-on-tertiary-container); }
+.ds-dialog__headline { margin: 0 0 var(--ds-space-lg); font: var(--ds-type-headline-small); letter-spacing: var(--ds-type-headline-small-tracking); color: var(--ds-color-on-surface); }
+.ds-dialog__icon + .ds-dialog__headline { text-align: center; }
+.ds-dialog__content { margin: 0 0 var(--ds-space-2xl); font: var(--ds-type-body-medium); letter-spacing: var(--ds-type-body-medium-tracking); color: var(--ds-color-on-surface-variant); }
+.ds-dialog__actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: var(--ds-space-sm); }
+
+/* Full-screen: phủ hết vùng chứa, có header với nút đóng và hành động xác nhận */
+.ds-dialog--fullscreen {
+  top: 0; left: 0; transform: none; width: 100%; height: 100%; min-width: 0; max-width: none;
+  display: flex; flex-direction: column; padding: 0; border-radius: var(--ds-radius-none);
+  background: var(--ds-color-surface); box-shadow: var(--ds-elevation-0);
+  animation: ds-dialog-up var(--ds-motion-duration-medium-2) var(--ds-motion-easing-emphasized-decelerate);
+}
+.ds-dialog__header { display: flex; align-items: center; gap: var(--ds-space-xs); height: var(--ds-top-app-bar-height); padding: 0 var(--ds-space-xs); flex: none; }
+.ds-dialog__header .ds-dialog__headline { flex: 1; margin: 0; font: var(--ds-type-title-large); letter-spacing: var(--ds-type-title-large-tracking); }
+.ds-dialog__close, .ds-dialog__confirm { flex: none; }
+/* Khối kết quả của full-screen: icon tròn + câu kết quả, căn giữa phần thân */
+.ds-dialog__result {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--ds-space-lg);
+  padding: var(--ds-space-3xl); text-align: center;
+}
+.ds-dialog__result-icon {
+  display: flex; align-items: center; justify-content: center; flex: none;
+  width: var(--ds-dialog-result-icon-size); height: var(--ds-dialog-result-icon-size); border-radius: var(--ds-radius-full);
+  background: var(--ds-color-primary-container); color: var(--ds-color-primary);
+}
+.ds-dialog__result-icon svg { width: 50%; height: 50%; fill: currentColor; }
+.ds-dialog__result-icon.is-success { background: var(--ds-color-success-container); color: var(--ds-color-success); }
+.ds-dialog__result-text { margin: 0; font: var(--ds-type-title-large); letter-spacing: var(--ds-type-title-large-tracking); color: var(--ds-color-on-surface); }
+.ds-dialog--fullscreen .ds-dialog__content { flex: 1; overflow-y: auto; margin: 0; padding: var(--ds-space-2xl); }
+.ds-dialog--fullscreen .ds-dialog__actions { padding: var(--ds-space-lg) var(--ds-space-lg) calc(var(--ds-space-lg) + var(--ds-size-safe-area-bottom, 0px)); }
+
+@keyframes ds-dialog-fade { from { opacity: 0; } }
+@keyframes ds-dialog-in { from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); } }
+@keyframes ds-dialog-up { from { opacity: 0; transform: translateY(var(--ds-space-4xl)); } }
+@media (prefers-reduced-motion: reduce) { .ds-dialog, .ds-dialog__scrim { animation: none; } }

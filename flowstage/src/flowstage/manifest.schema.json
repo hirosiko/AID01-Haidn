@@ -1,0 +1,389 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "flowstage/manifest.schema.json",
+  "title": "Flowstage bundle manifest, contract 3",
+  "description": "manifest.json của một bundle. Trường không có trong schema thì bên đọc bỏ qua. Nghĩa của từng trường: docs/bundle-format.md.",
+  "type": "object",
+  "required": [
+    "contract",
+    "feature",
+    "version",
+    "screens",
+    "states"
+  ],
+  "properties": {
+    "contract": {
+      "const": 3
+    },
+    "shotDevice": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Id device (contract 3, AD-23): device mặc định cho state không ghi `device`; mọi `shot` của state đó chụp ở kích thước mặc định của device này."
+    },
+    "feature": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "version": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "screens": {
+      "type": "object",
+      "description": "id → screen",
+      "additionalProperties": {
+        "$ref": "#/$defs/screen"
+      }
+    },
+    "states": {
+      "type": "object",
+      "description": "id → state",
+      "additionalProperties": {
+        "$ref": "#/$defs/state"
+      }
+    },
+    "flows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/flow"
+      }
+    },
+    "criteria": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/criterion"
+      }
+    },
+    "sources": {
+      "type": "object",
+      "description": "key → đoạn trong doc file",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "doc",
+          "anchor"
+        ],
+        "properties": {
+          "doc": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Id trong `docs`."
+          },
+          "anchor": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Giá trị `data-anchor` trong doc file."
+          }
+        }
+      }
+    },
+    "docs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "path",
+          "file"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Đường dẫn tài liệu gốc trong project, chỉ để hiển thị."
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1,
+            "description": "File HTML trong bundle."
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "screen": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "state": {
+      "type": "object",
+      "required": [
+        "screen",
+        "name"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "url"
+          ]
+        },
+        {
+          "required": [
+            "shot"
+          ]
+        }
+      ],
+      "properties": {
+        "screen": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Id trong `screens`."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "ideal",
+            "loading",
+            "empty",
+            "error"
+          ]
+        },
+        "reason": {
+          "enum": [
+            "system",
+            "input",
+            "no-access",
+            "not-found",
+            "unavailable"
+          ],
+          "description": "Chỉ dùng khi `type` là error."
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Bản chạy được, tính từ thư mục bundle."
+        },
+        "shot": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Ảnh PNG, tính từ thư mục bundle."
+        },
+        "device": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Id device trong config hoặc domain config. Không ghi thì dùng `shotDevice`, không có nữa thì device đầu của config project."
+        },
+        "audio": {
+          "type": "string",
+          "description": "Audio note: lời nói, cử chỉ của state."
+        },
+        "expect": {
+          "type": "string"
+        },
+        "overlay": {
+          "type": "boolean"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "flow": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "steps"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string"
+        },
+        "group": {
+          "type": "string"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/step"
+          }
+        },
+        "branches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/branch"
+          }
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "tag": {
+          "type": "string"
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "context": {
+          "type": "array",
+          "description": "Danh sách lựa chọn có tên, mục đầu là mặc định. Shell chuyển `value` cho device page, không đọc.",
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {}
+            }
+          }
+        }
+      },
+      "required": [
+        "title"
+      ]
+    },
+    "branch": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "alternative",
+            "exception"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "from": {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "number"
+            ]
+          }
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ends": {
+          "enum": [
+            "rejoin",
+            "goal",
+            "stop",
+            "flow"
+          ]
+        },
+        "to": {
+          "type": [
+            "string",
+            "number"
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "states"
+      ]
+    },
+    "criterion": {
+      "type": "object",
+      "required": [
+        "id",
+        "text",
+        "screen"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "screen": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Id trong `screens`."
+        },
+        "state": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Id trong `states`."
+        }
+      }
+    }
+  }
+}

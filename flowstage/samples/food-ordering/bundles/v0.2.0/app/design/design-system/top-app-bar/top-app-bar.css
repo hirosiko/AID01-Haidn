@@ -1,0 +1,48 @@
+/* Top app bar · design system 2food · spec: spec.md
+   Chỉ dùng token --ds-* khai trong ../tokens/tokens.css.
+   Class: .ds-top-app-bar (small) · .ds-top-app-bar--large · .is-scrolled (nội dung đã cuộn dưới thanh);
+   phần con __title, __subtitle, __title-button (title chạm được + icon dropdown), __actions, __icon.
+   Nút back/đóng/hành động là .ds-icon-button. State ép tĩnh của __title-button: .is-hover .is-focus .is-pressed */
+.ds-top-app-bar {
+  position: relative; display: flex; align-items: center; gap: var(--ds-space-xs);
+  box-sizing: border-box; height: var(--ds-top-app-bar-height); padding: 0 var(--ds-space-xs); flex: none;
+  background: var(--ds-color-surface); color: var(--ds-color-on-surface);
+  transition: background-color var(--ds-motion-duration-short-4) var(--ds-motion-easing-standard);
+}
+.ds-top-app-bar.is-scrolled { background: var(--ds-color-surface-container); }
+.ds-top-app-bar__title {
+  flex: 1; min-width: 0; margin: 0; padding: 0 var(--ds-space-xs);
+  font: var(--ds-type-title-large); letter-spacing: var(--ds-type-title-large-tracking);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ds-top-app-bar__title:first-child { padding-left: var(--ds-space-md); }
+.ds-top-app-bar__subtitle { display: block; font: var(--ds-type-body-medium); letter-spacing: var(--ds-type-body-medium-tracking); color: var(--ds-color-on-surface-variant); }
+.ds-top-app-bar__actions { display: flex; align-items: center; flex: none; }
+.ds-top-app-bar__icon { width: var(--ds-size-icon); height: var(--ds-size-icon); fill: currentColor; flex: none; }
+
+/* Title chạm được (ví dụ chọn địa chỉ giao) */
+.ds-top-app-bar__title-button {
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: var(--ds-space-xs);
+  max-width: 100%; min-height: var(--ds-size-touch-target); padding: 0 var(--ds-space-sm); margin-left: calc(-1 * var(--ds-space-sm));
+  border: 0; border-radius: var(--ds-radius-full); background: transparent; color: inherit; cursor: pointer;
+  font: inherit; letter-spacing: inherit; text-align: left;
+}
+.ds-top-app-bar__title-button > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Title chứa title button không cắt: nút tự cắt chữ, state layer và focus ring không bị mép title xén */
+.ds-top-app-bar__title:has(> .ds-top-app-bar__title-button) { overflow: visible; }
+.ds-top-app-bar__title-button::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: currentColor; opacity: 0; transition: opacity var(--ds-motion-duration-short-2) var(--ds-motion-easing-standard); }
+.ds-top-app-bar__title-button:hover::before, .ds-top-app-bar__title-button.is-hover::before { opacity: var(--ds-state-hover-opacity); }
+.ds-top-app-bar__title-button:focus-visible::before, .ds-top-app-bar__title-button.is-focus::before { opacity: var(--ds-state-focus-opacity); }
+.ds-top-app-bar__title-button:active::before, .ds-top-app-bar__title-button.is-pressed::before { opacity: var(--ds-state-pressed-opacity); }
+.ds-top-app-bar__title-button:focus-visible, .ds-top-app-bar__title-button.is-focus { outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring-color); outline-offset: calc(-1 * var(--ds-space-xs)); }
+
+/* Large: tiêu đề lớn ở dưới, thu về small khi cuộn (màn đổi class) */
+.ds-top-app-bar--large {
+  height: var(--ds-top-app-bar-height-large); flex-wrap: wrap; align-items: flex-start; align-content: space-between;
+  padding-top: var(--ds-space-sm); padding-bottom: var(--ds-space-3xl);
+}
+.ds-top-app-bar--large .ds-top-app-bar__title {
+  order: 3; flex-basis: 100%; padding: 0 var(--ds-space-md);
+  font: var(--ds-type-headline-medium); letter-spacing: var(--ds-type-headline-medium-tracking);
+}
+.ds-top-app-bar--large .ds-top-app-bar__actions { margin-left: auto; }

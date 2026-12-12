@@ -1,0 +1,50 @@
+[
+  {
+    "id": "drv-01",
+    "name": "Lê Văn Bình",
+    "plate": "29B1-234.56",
+    "vehicle": "Honda Wave Alpha",
+    "rating": 4.9,
+    "trips": 1250
+  },
+  {
+    "id": "drv-02",
+    "name": "Phạm Quốc Huy",
+    "plate": "29H1-678.90",
+    "vehicle": "Yamaha Sirius",
+    "rating": 4.8,
+    "trips": 830
+  },
+  {
+    "id": "drv-03",
+    "name": "Lê Văn Tài",
+    "plate": "29B1-123.45",
+    "vehicle": "Honda Vision",
+    "rating": 4.7,
+    "trips": 2140
+  },
+  {
+    "id": "drv-04",
+    "name": "Ngô Thị Hạnh",
+    "plate": "30M2-415.27",
+    "vehicle": "Honda Lead",
+    "rating": 4.9,
+    "trips": 610
+  },
+  {
+    "id": "drv-05",
+    "name": "Bùi Đức Mạnh",
+    "plate": "29X3-508.61",
+    "vehicle": "VinFast Feliz (xe máy điện)",
+    "rating": 4.6,
+    "trips": 395
+  },
+  {
+    "id": "drv-06",
+    "name": "Trịnh Văn Khoa",
+    "plate": "29D1-772.09",
+    "vehicle": "Honda Air Blade",
+    "rating": 4.8,
+    "trips": 1780
+  }
+]

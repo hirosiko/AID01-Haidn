@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kênh hỗ trợ (stub) · 2food prototype</title>
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/button/button.css">
+<link rel="stylesheet" href="../../../../design-system/text-field/text-field.css">
+<link rel="stylesheet" href="../../../../design-system/snackbar/snackbar.css">
+<link rel="stylesheet" href="../../../../design-system/dialog/dialog.css">
+<link rel="stylesheet" href="../../../../design-system/bottom-sheet/bottom-sheet.css">
+<link rel="stylesheet" href="../../../../design-system/chip/chip.css">
+<link rel="stylesheet" href="../../../../design-system/switch/switch.css">
+<link rel="stylesheet" href="../../../../design-system/checkbox/checkbox.css">
+<link rel="stylesheet" href="../../../../design-system/radio-button/radio-button.css">
+<link rel="stylesheet" href="../../../../design-system/quantity-stepper/quantity-stepper.css">
+<link rel="stylesheet" href="../../../../design-system/icon-button/icon-button.css">
+<link rel="stylesheet" href="../../../../design-system/skeleton/skeleton.css">
+<link rel="stylesheet" href="../../../../design-system/tag/tag.css">
+<link rel="stylesheet" href="../../../../design-system/top-app-bar/top-app-bar.css">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body data-step="cancel-rate-report" data-screen="stub" data-states="stub/support">
+<div class="screen" id="app"></div>
+<script src="../../../../../planning/_generated/code-index/F001-food-ordering.js"></script>
+<script src="../../../../_shared/sample-data/sample-data.js"></script>
+<script src="../data/cancel-rate-report.js"></script>
+<script src="../assets/logic/common.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/bridge.js"></script>
+<script>
+(function () {
+  /* Đích chung của MSG-28 [Cần hỗ trợ] (Bước 4) và SCR-07 #11 "Cần hỗ trợ" (Bước 3). SRS không mô tả kênh hỗ trợ (OQ-D). */
+  var STATES = { "stub/support": {} };
+  function render() {
+    document.getElementById("app").innerHTML = P.statusBar() +
+      '<div class="ds-top-app-bar" data-ds="top-app-bar"><button class="ds-icon-button" data-act="back" data-src="none" data-note="Giả định: quay lại màn vừa mở stub" aria-label="Quay lại">' + P.icon("back") + "</button>" +
+      '<div class="ds-top-app-bar__title" data-src="none" data-note="Stub: kênh hỗ trợ không mô tả trong SRS (OQ-D)">Kênh hỗ trợ</div></div>' +
+      '<div class="screen-body"><div class="stub"><div class="stub-tag" data-src="none" data-note="Stub, ngoài phạm vi SRS">Chưa làm</div>' +
+      '<div class="stub-name" data-src="BR-33 BR-35" data-note="Đích của nút Cần hỗ trợ (SCR-07 #11, dialog không huỷ được)">Kênh hỗ trợ</div></div></div>';
+    P.setState("stub/support");
+    P.rendered();
+  }
+  document.getElementById("app").addEventListener("click", function (ev) {
+    var el = ev.target.closest("[data-act]");
+    if (el && el.getAttribute("data-act") === "back") P.go(P.backTarget("scr-07-order-tracking.html"));
+  });
+  P.init({ title: "Stub · Kênh hỗ trợ", onHash: render });
+  render();
+})();
+</script>
+<script src="../../../../../../flowstage-glue.js"></script>
+<script src="../../../../../../bridge.js"></script>
+</body>
+</html>

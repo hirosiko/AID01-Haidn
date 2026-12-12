@@ -1,0 +1,66 @@
+/* Checkbox · design system 2food · spec: spec.md
+   Chỉ dùng token --ds-* khai trong ../tokens/tokens.css.
+   Hai cách dựng: <input type="checkbox" class="ds-checkbox"> (native) hoặc <button role="checkbox" aria-checked class="ds-checkbox">.
+   State ép tĩnh: .is-hover .is-focus .is-pressed .is-disabled .is-selected (đã chọn) .is-indeterminate .is-error */
+.ds-checkbox {
+  appearance: none; -webkit-appearance: none;
+  position: relative; isolation: isolate; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  box-sizing: border-box; width: var(--ds-checkbox-size); height: var(--ds-checkbox-size);
+  margin: calc((var(--ds-selection-state-layer-size) - var(--ds-checkbox-size)) / 2); padding: 0;
+  border: var(--ds-checkbox-outline-width) solid var(--ds-color-on-surface-variant); border-radius: var(--ds-checkbox-radius);
+  background: transparent; color: var(--ds-color-on-primary); cursor: pointer;
+}
+/* State layer tròn 40px quanh ô */
+.ds-checkbox::before {
+  content: ""; position: absolute; top: 50%; left: 50%; z-index: -1;
+  width: var(--ds-selection-state-layer-size); height: var(--ds-selection-state-layer-size);
+  transform: translate(-50%, -50%); border-radius: var(--ds-radius-full);
+  background: var(--ds-color-on-surface); opacity: 0; pointer-events: none;
+  transition: opacity var(--ds-motion-duration-short-2) var(--ds-motion-easing-standard);
+}
+.ds-checkbox:hover::before, .ds-checkbox.is-hover::before { opacity: var(--ds-state-hover-opacity); }
+.ds-checkbox:focus-visible::before, .ds-checkbox.is-focus::before { opacity: var(--ds-state-focus-opacity); }
+.ds-checkbox:active::before, .ds-checkbox.is-pressed::before { opacity: var(--ds-state-pressed-opacity); }
+.ds-checkbox:focus-visible, .ds-checkbox.is-focus { outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring-color); outline-offset: calc(var(--ds-focus-ring-offset) + var(--ds-space-xs)); }
+
+/* Dấu chọn vẽ bằng viền (không cần ảnh) */
+.ds-checkbox::after {
+  content: ""; display: none; box-sizing: border-box;
+  width: calc(var(--ds-checkbox-size) / 3); height: calc(var(--ds-checkbox-size) * 0.6);
+  margin-top: calc(var(--ds-checkbox-size) * -0.1);
+  border: solid currentColor; border-width: 0 var(--ds-space-2xs) var(--ds-space-2xs) 0;
+  transform: rotate(45deg);
+}
+.ds-checkbox:checked, .ds-checkbox[aria-checked="true"], .ds-checkbox.is-selected,
+.ds-checkbox:indeterminate, .ds-checkbox[aria-checked="mixed"], .ds-checkbox.is-indeterminate {
+  border-color: var(--ds-color-primary); background: var(--ds-color-primary);
+}
+.ds-checkbox:checked::before, .ds-checkbox[aria-checked="true"]::before, .ds-checkbox.is-selected::before { background: var(--ds-color-primary); }
+.ds-checkbox:checked::after, .ds-checkbox[aria-checked="true"]::after, .ds-checkbox.is-selected::after { display: block; }
+.ds-checkbox:indeterminate::after, .ds-checkbox[aria-checked="mixed"]::after, .ds-checkbox.is-indeterminate::after {
+  display: block; width: calc(var(--ds-checkbox-size) / 2); height: 0; margin: 0;
+  border-width: 0 0 var(--ds-space-2xs) 0; transform: none;
+}
+
+/* Error */
+.ds-checkbox.is-error, .ds-checkbox[aria-invalid="true"] { border-color: var(--ds-color-error); }
+.ds-checkbox.is-error::before, .ds-checkbox[aria-invalid="true"]::before { background: var(--ds-color-error); }
+.ds-checkbox.is-error:checked, .ds-checkbox.is-error[aria-checked="true"], .ds-checkbox.is-error.is-selected,
+.ds-checkbox.is-error:indeterminate, .ds-checkbox.is-error[aria-checked="mixed"], .ds-checkbox.is-error.is-indeterminate,
+.ds-checkbox[aria-invalid="true"]:checked, .ds-checkbox[aria-invalid="true"][aria-checked="true"],
+.ds-checkbox[aria-invalid="true"]:indeterminate, .ds-checkbox[aria-invalid="true"][aria-checked="mixed"] { background: var(--ds-color-error); border-color: var(--ds-color-error); color: var(--ds-color-on-error); }
+
+/* Disabled */
+.ds-checkbox:disabled, .ds-checkbox[aria-disabled="true"], .ds-checkbox.is-disabled {
+  cursor: default;
+  border-color: color-mix(in srgb, var(--ds-color-on-surface) calc(var(--ds-state-disabled-content-opacity) * 100%), transparent);
+}
+.ds-checkbox:disabled:checked, .ds-checkbox[aria-disabled="true"][aria-checked="true"], .ds-checkbox.is-disabled.is-selected,
+.ds-checkbox:disabled[aria-checked="true"],
+.ds-checkbox:disabled:indeterminate, .ds-checkbox:disabled[aria-checked="mixed"], .ds-checkbox:disabled.is-indeterminate,
+.ds-checkbox[aria-disabled="true"][aria-checked="mixed"], .ds-checkbox.is-disabled.is-indeterminate {
+  border-color: transparent; color: var(--ds-color-surface);
+  background: color-mix(in srgb, var(--ds-color-on-surface) calc(var(--ds-state-disabled-content-opacity) * 100%), transparent);
+}
+.ds-checkbox:disabled::before, .ds-checkbox[aria-disabled="true"]::before, .ds-checkbox.is-disabled::before { opacity: 0; }

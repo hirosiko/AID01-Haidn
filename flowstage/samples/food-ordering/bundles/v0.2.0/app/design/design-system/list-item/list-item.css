@@ -1,0 +1,100 @@
+/* List item · design system 2food · spec: spec.md
+   Chỉ dùng token --ds-* khai trong ../tokens/tokens.css.
+   Class: .ds-list (vùng chứa) · .ds-list__subheader · .ds-list-item + .ds-list-item--<lines|expandable|interactive>
+   Phần con: __icon __avatar __image __control (radio, checkbox) · __content __overline __headline __supporting · __trailing __trailing-text · __error · __panel
+   State ép tĩnh: .is-hover .is-focus .is-pressed .is-disabled .is-selected .is-error */
+.ds-list { display: block; margin: 0; padding: var(--ds-space-sm) 0; list-style: none; }
+.ds-list__subheader {
+  margin: 0; padding: var(--ds-space-lg) var(--ds-list-item-padding-x) var(--ds-space-xs);
+  font: var(--ds-type-title-small); letter-spacing: var(--ds-type-title-small-tracking);
+  color: var(--ds-color-on-surface-variant);
+}
+
+.ds-list-item {
+  position: relative; isolation: isolate;
+  display: flex; align-items: center; gap: var(--ds-list-item-gap);
+  box-sizing: border-box; width: 100%; min-height: var(--ds-list-item-height-one-line);
+  margin: 0; padding: var(--ds-list-item-padding-y) var(--ds-list-item-padding-x);
+  border: 0; background: transparent; color: var(--ds-color-on-surface);
+  text-align: left; text-decoration: none;
+  font: var(--ds-type-body-large); letter-spacing: var(--ds-type-body-large-tracking);
+}
+.ds-list-item--two-line { min-height: var(--ds-list-item-height-two-line); }
+.ds-list-item--three-line { min-height: var(--ds-list-item-height-three-line); align-items: flex-start; padding-top: var(--ds-space-md); padding-bottom: var(--ds-space-md); }
+
+/* Leading */
+.ds-list-item__icon { width: var(--ds-size-icon); height: var(--ds-size-icon); fill: currentColor; color: var(--ds-color-on-surface-variant); flex: none; }
+.ds-list-item__avatar {
+  width: var(--ds-list-item-avatar-size); height: var(--ds-list-item-avatar-size); flex: none;
+  display: inline-flex; align-items: center; justify-content: center; overflow: hidden;
+  border-radius: var(--ds-radius-full); object-fit: cover;
+  background: var(--ds-color-primary-container); color: var(--ds-color-on-primary-container);
+  font: var(--ds-type-title-medium); letter-spacing: var(--ds-type-title-medium-tracking);
+}
+.ds-list-item__image {
+  width: var(--ds-list-item-image-size); height: var(--ds-list-item-image-size); flex: none;
+  display: inline-flex; align-items: center; justify-content: center; overflow: hidden;
+  border-radius: var(--ds-radius-sm); object-fit: cover;
+  background: var(--ds-color-surface-container-high); color: var(--ds-color-on-surface-variant);
+}
+.ds-list-item__control { flex: none; display: inline-flex; }
+
+/* Content */
+.ds-list-item__content { flex: 1; min-width: 0; }
+.ds-list-item__overline { display: block; font: var(--ds-type-label-small); letter-spacing: var(--ds-type-label-small-tracking); color: var(--ds-color-on-surface-variant); }
+.ds-list-item__headline { display: block; font: var(--ds-type-body-large); letter-spacing: var(--ds-type-body-large-tracking); color: var(--ds-color-on-surface); }
+.ds-list-item__supporting { display: block; font: var(--ds-type-body-medium); letter-spacing: var(--ds-type-body-medium-tracking); color: var(--ds-color-on-surface-variant); }
+.ds-list-item--two-line .ds-list-item__headline, .ds-list-item--two-line .ds-list-item__supporting { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-list-item--three-line .ds-list-item__supporting { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Trailing */
+.ds-list-item__trailing { flex: none; display: inline-flex; align-items: center; gap: var(--ds-space-xs); color: var(--ds-color-on-surface-variant); }
+.ds-list-item__trailing-text { font: var(--ds-type-label-small); letter-spacing: var(--ds-type-label-small-tracking); color: var(--ds-color-on-surface-variant); }
+.ds-list-item__trailing .ds-list-item__icon { color: inherit; }
+
+/* Lỗi inline: supporting text màu lỗi, hoặc dòng lỗi riêng dưới item */
+.ds-list-item.is-error .ds-list-item__supporting,
+.ds-list-item[aria-invalid="true"] .ds-list-item__supporting { color: var(--ds-color-error); }
+.ds-list-item.is-error .ds-list-item__headline:only-child { color: var(--ds-color-error); }
+.ds-list-item.is-error > .ds-list-item__icon,
+.ds-list-item[aria-invalid="true"] > .ds-list-item__icon { color: var(--ds-color-error); }
+.ds-list-item__error {
+  display: flex; align-items: flex-start; gap: var(--ds-space-xs);
+  margin: 0; padding: 0 var(--ds-list-item-padding-x) var(--ds-space-sm);
+  font: var(--ds-type-body-small); letter-spacing: var(--ds-type-body-small-tracking); color: var(--ds-color-error);
+}
+.ds-list-item__error svg { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); fill: currentColor; flex: none; }
+
+/* Item bấm được */
+button.ds-list-item, a.ds-list-item, label.ds-list-item, .ds-list-item--interactive { cursor: pointer; }
+button.ds-list-item::before, a.ds-list-item::before, label.ds-list-item::before, .ds-list-item--interactive::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--ds-color-on-surface); opacity: 0; pointer-events: none;
+  transition: opacity var(--ds-motion-duration-short-2) var(--ds-motion-easing-standard);
+}
+button.ds-list-item:hover::before, a.ds-list-item:hover::before, label.ds-list-item:hover::before, .ds-list-item--interactive:hover::before, .ds-list-item.is-hover::before { opacity: var(--ds-state-hover-opacity); }
+button.ds-list-item:focus-visible::before, a.ds-list-item:focus-visible::before, label.ds-list-item:has(:focus-visible)::before, .ds-list-item.is-focus::before { opacity: var(--ds-state-focus-opacity); }
+button.ds-list-item:active::before, a.ds-list-item:active::before, label.ds-list-item:active::before, .ds-list-item.is-pressed::before { opacity: var(--ds-state-pressed-opacity); }
+/* label bọc radio/checkbox: focus của control bên trong hiện ở cấp hàng */
+button.ds-list-item:focus-visible, a.ds-list-item:focus-visible, label.ds-list-item:has(:focus-visible), .ds-list-item.is-focus {
+  outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring-color); outline-offset: calc(var(--ds-focus-ring-width) * -1);
+}
+
+/* Selected */
+.ds-list-item[aria-selected="true"], .ds-list-item.is-selected { background: var(--ds-color-secondary-container); color: var(--ds-color-on-secondary-container); }
+.ds-list-item:is([aria-selected="true"], .is-selected) :is(.ds-list-item__icon, .ds-list-item__overline, .ds-list-item__headline, .ds-list-item__supporting, .ds-list-item__trailing, .ds-list-item__trailing-text) { color: inherit; }
+/* Selected + error: nền theo selected, màu nội dung lỗi theo error */
+.ds-list-item:is([aria-selected="true"], .is-selected):is(.is-error, [aria-invalid="true"]) > .ds-list-item__icon,
+.ds-list-item:is([aria-selected="true"], .is-selected):is(.is-error, [aria-invalid="true"]) .ds-list-item__supporting,
+.ds-list-item:is([aria-selected="true"], .is-selected).is-error .ds-list-item__headline:only-child { color: var(--ds-color-error); }
+
+/* Expandable: chevron xoay khi mở, panel hiện ngay dưới */
+.ds-list-item--expandable .ds-list-item__trailing svg { transition: transform var(--ds-motion-duration-short-4) var(--ds-motion-easing-standard); }
+.ds-list-item--expandable[aria-expanded="true"] .ds-list-item__trailing svg { transform: rotate(180deg); }
+.ds-list-item__panel { padding: 0 var(--ds-list-item-padding-x) var(--ds-space-sm); }
+.ds-list-item--expandable[aria-expanded="false"] + .ds-list-item__panel { display: none; }
+
+/* Disabled */
+.ds-list-item:disabled, .ds-list-item[aria-disabled="true"], .ds-list-item.is-disabled { cursor: default; }
+.ds-list-item:disabled > *, .ds-list-item[aria-disabled="true"] > *, .ds-list-item.is-disabled > * { opacity: var(--ds-state-disabled-content-opacity); }
+.ds-list-item:disabled::before, .ds-list-item[aria-disabled="true"]::before, .ds-list-item.is-disabled::before { opacity: 0; }

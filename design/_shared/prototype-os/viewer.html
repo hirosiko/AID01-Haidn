@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype OS</title>
+<link rel="stylesheet" href="../os-ui/os-ui.css">
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body class="os-canvas">
+<div class="pv">
+  <header class="pv-top os-panel">
+    <p class="pv-brand">Prototype OS <span class="pv-version">v0.6.0</span></p>
+    <p class="pv-feature" id="pv-feature"></p>
+    <nav class="pv-nav" aria-label="Screen">
+      <button class="os-btn os-btn--sm os-btn--icon" id="pv-prev" type="button" title="Previous screen" aria-label="Previous screen"><i data-icon="arrow-left"></i></button>
+      <select class="os-select" id="pv-screen" aria-label="Screen"></select>
+      <button class="os-btn os-btn--sm os-btn--icon" id="pv-next" type="button" title="Next screen" aria-label="Next screen"><i data-icon="arrow-right"></i></button>
+    </nav>
+    <p class="pv-top-links">
+      <a class="os-btn os-btn--ghost os-btn--sm" id="pv-map" href="#"><i data-icon="path"></i>Wireflow</a>
+      <a class="os-btn os-btn--ghost os-btn--sm" id="pv-index" href="#"><i data-icon="list-bullets"></i>Flow index</a>
+      <a class="os-btn os-btn--ghost os-btn--sm" id="pv-open" href="#" target="_blank" rel="noopener"><i data-icon="arrow-square-out"></i>Open standalone</a>
+    </p>
+  </header>
+
+  <aside class="pv-col pv-col-flow os-panel" aria-label="User flow">
+    <h2 class="pv-col-title"><i data-icon="path"></i>User flow <span class="pv-count" id="pv-flow-count"></span></h2>
+    <div id="pv-flow"></div>
+  </aside>
+
+  <main class="pv-stage" id="pv-stage">
+    <div class="pv-device-box" id="pv-device-box">
+      <div class="pv-device" id="pv-device">
+        <iframe class="pv-frame" id="pv-frame" title="Screen" name='{"protoViewer":1,"safeTop":62,"safeBottom":34}'></iframe>
+        <div class="pv-status"><span id="pv-clock">12:00</span><span class="pv-status-icons">
+          <svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+          <svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.6 10.6 0 0 0 8.5.4 10.6 10.6 0 0 0 1 3.4l1.2 1.3a9 9 0 0 1 6.3-2.5zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3a7.1 7.1 0 0 0-9.8 0l1.2 1.3c1-.9 2.3-1.4 3.7-1.4zm0 3.6c-.5 0-1 .2-1.3.5L8.5 11.3l1.3-1.4c-.3-.3-.8-.5-1.3-.5z"/></svg>
+          <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" opacity=".4"/></svg>
+        </span></div>
+        <div class="pv-island"></div>
+        <div class="pv-home"></div>
+        <div class="pv-src-layer" id="pv-src-layer"></div>
+      </div>
+    </div>
+    <p class="pv-empty" id="pv-empty" hidden></p>
+  </main>
+
+  <aside class="pv-col pv-col-details os-panel" aria-label="Details">
+    <h2 class="pv-col-title"><i data-icon="info"></i>Details</h2>
+    <section class="pv-sec">
+      <h3><i data-icon="stack"></i>State</h3>
+      <div id="pv-cur"></div>
+    </section>
+    <section class="pv-sec">
+      <h3><i data-icon="flow-arrow"></i>Transitions <span class="pv-count" id="pv-trans-count"></span></h3>
+      <ul class="pv-trans" id="pv-trans"></ul>
+    </section>
+    <section class="pv-sec" id="pv-refs-box" hidden>
+      <h3><i data-icon="list-bullets"></i>Requirements</h3>
+      <div id="pv-refs"></div>
+    </section>
+    <section class="pv-sec">
+      <h3><i data-icon="crosshair-simple"></i>Annotations <button class="os-btn os-btn--xs" id="pv-src" type="button" aria-pressed="false">Show annotations</button></h3>
+      <div id="pv-src-list"></div>
+    </section>
+    <details class="pv-sec pv-fold" id="pv-test">
+      <summary><i data-icon="bug"></i>Test tools<i data-icon="caret-right" class="pv-caret"></i></summary>
+      <div id="pv-tools-box" hidden>
+        <div id="pv-tools"></div>
+      </div>
+      <div id="pv-scen-box" hidden>
+        <h4>Scenario</h4>
+        <select class="os-select" id="pv-scen" aria-label="Scenario"></select>
+      </div>
+      <h4>Event log</h4>
+      <div class="pv-log" id="pv-log"></div>
+    </details>
+  </aside>
+</div>
+<script src="../os-ui/os-icons.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

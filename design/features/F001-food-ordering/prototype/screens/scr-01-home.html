@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCR-01 Trang chủ · 2food prototype</title>
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/button/button.css">
+<link rel="stylesheet" href="../../../../design-system/text-field/text-field.css">
+<link rel="stylesheet" href="../../../../design-system/snackbar/snackbar.css">
+<link rel="stylesheet" href="../../../../design-system/dialog/dialog.css">
+<link rel="stylesheet" href="../../../../design-system/bottom-sheet/bottom-sheet.css">
+<link rel="stylesheet" href="../../../../design-system/chip/chip.css">
+<link rel="stylesheet" href="../../../../design-system/switch/switch.css">
+<link rel="stylesheet" href="../../../../design-system/checkbox/checkbox.css">
+<link rel="stylesheet" href="../../../../design-system/radio-button/radio-button.css">
+<link rel="stylesheet" href="../../../../design-system/quantity-stepper/quantity-stepper.css">
+<link rel="stylesheet" href="../../../../design-system/icon-button/icon-button.css">
+<link rel="stylesheet" href="../../../../design-system/skeleton/skeleton.css">
+<link rel="stylesheet" href="../../../../design-system/tag/tag.css">
+<link rel="stylesheet" href="../../../../design-system/card/card.css">
+<link rel="stylesheet" href="../../../../design-system/search/search.css">
+<link rel="stylesheet" href="../../../../design-system/bottom-action-bar/bottom-action-bar.css">
+<link rel="stylesheet" href="../../../../snowflake/order-summary/order-summary.css">
+<link rel="stylesheet" href="../../../../design-system/empty-state/empty-state.css">
+<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="../assets/discovery.css">
+</head>
+<body data-step="discovery" data-screen="SCR-01"
+  data-states="scr-01/loading scr-01/ready scr-01/no-reorder scr-01/with-cart scr-01/active-order scr-01/active-orders-multi scr-01/loading-more scr-01/out-of-area scr-01/no-stores scr-01/location-denied scr-01/load-error scr-01/switch-cart-dialog">
+<div class="screen" id="app"></div>
+<script src="../../../../../planning/_generated/code-index/F001-food-ordering.js"></script>
+<script src="../../../../_shared/sample-data/sample-data.js"></script>
+<script src="../data/cart-checkout.js"></script>
+<script src="../data/discovery.js"></script>
+<script src="../assets/logic/common.js"></script>
+<script src="../assets/logic/discovery.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/bridge.js"></script>
+<script src="../assets/discovery-shared.js"></script>
+<script>
+(function () {
+  var X = window.DISC, D = X.D, L = P.L, esc = P.esc;
+  var m = null;
+  var timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function stopTimers() { timers.forEach(clearTimeout); timers = []; }
+
+  /* State ID → cách mở thẳng: scenario + thao tác dựng sẵn (spec mục Sample Data) */
+  var STATES = {
+    "scr-01/loading": { scenario: "home-slow" },
+    "scr-01/ready": { scenario: "home", skip: true },
+    "scr-01/no-reorder": { scenario: "home-new", skip: true },
+    "scr-01/with-cart": { scenario: "home-cart", skip: true },
+    "scr-01/active-order": { scenario: "home-order", skip: true },
+    "scr-01/active-orders-multi": { scenario: "home-orders", skip: true },
+    "scr-01/loading-more": { scenario: "home-more", skip: true, then: function () { loadMore(3000); } },
+    "scr-01/out-of-area": { scenario: "out-of-area", skip: true },
+    "scr-01/no-stores": { scenario: "no-stores", skip: true },
+    "scr-01/location-denied": { scenario: "location-denied", skip: true },
+    "scr-01/load-error": { scenario: "feed-fail", skip: true, then: function () { showError(); } },
+    "scr-01/switch-cart-dialog": { scenario: "reorder-switch", skip: true, then: function () { tapReorder(0); } }
+  };
+  var SCENARIOS = ["home", "home-slow", "home-gps", "home-new", "home-cart", "home-order", "home-orders", "home-more", "out-of-area",
+    "no-stores", "location-denied", "feed-fail", "reorder", "reorder-switch", "address-change"];
+
+  function freshModel(name) {
+    var s = X.applyScenario(name);
+    return { scenario: s.name, denied: !!s.denied, history: s.history, orders: s.orders, feed: s.feed, page: 1,
+      view: "scr-01/loading", prev: null, overlay: null, toast: null, pending: null };
+  }
+  function addr() { return X.address(); }
+  function storeCards() {
+    var keys = Object.keys(D.stores).filter(function (k) { return D.stores[k].feed && D.stores[k].feed <= m.page; });
+    return L.sortCards(X.cards(addr(), keys), "near");
+  }
+  /* State nội dung sau khi ReverseGeocode, StoreFeed trả về (thứ tự spec: lỗi, ngoài vùng, rỗng, đơn, giỏ, đặt lại) */
+  function resolve() {
+    if (m.denied) return "scr-01/location-denied";
+    if (addr().outOfArea) return "scr-01/out-of-area";
+    if (!storeCards().length) return "scr-01/no-stores";
+    if (m.orders === 1) return "scr-01/active-order";
+    if (m.orders >= 2) return "scr-01/active-orders-multi";
+    if (X.cart()) return "scr-01/with-cart";
+    if (!m.history) return "scr-01/no-reorder";
+    return "scr-01/ready";
+  }
+  var LOADING = { "scr-01/loading": 1, "scr-01/load-error": 1 };
+
+  /* ---------- Vẽ ---------- */
+  function skel(w, h, extra) { return '<div class="ds-skeleton ds-skeleton--line" style="width:' + w + ";height:" + (h || 14) + "px;" + (extra || "") + '"></div>'; }
+  function header() {
+    if (LOADING[m.view]) {
+      return '<div class="d-header" data-src="UC-01#B2" data-ds="top-app-bar">' + skel("55%", 20) + "</div>";
+    }
+    var name = m.view === "scr-01/location-denied" ? "" : addr().name;
+    return '<div class="d-header" data-ds="top-app-bar"><button class="d-address" data-act="address" data-src="SCR-01 SCR-01#1 BR-01 UC-01 UC-01#B1 UC-01#B3 UC-01#A1 PRD:US1.1/AC01 PRD:US1.1/AC02 PRD:US1.1/AC03">' +
+      P.icon("place") + "<span>Giao đến: " + esc(name) + "</span>" + P.icon("chevron", "sm chev") + "</button></div>";
+  }
+  function searchBtn() {
+    return '<button class="ds-search ds-search--bar d-search-btn" data-act="search" data-src="SCR-01#2 UC-01#B4" data-ds="search" aria-label="Tìm kiếm">' + P.icon("search", "ds-search__icon") + "</button>";
+  }
+  function orderBanner() {
+    if (!m.orders) return "";
+    if (m.orders === 1) {
+      var o = D.activeOrders[0];
+      return '<button class="ds-card ds-card--filled d-order-banner" data-act="order" data-src="SCR-01#6 BR-34" data-ds="card">' + P.icon("schedule") +
+        "<span><b>" + esc(o.status) + "</b>Giao lúc " + esc(L.etaRange(D.clock, o.eta)) + "</span>" + P.icon("chevron") + "</button>";
+    }
+    var t = P.quoted("BR-34", 0).replace("{n}", String(m.orders));
+    return '<button class="ds-card ds-card--filled d-order-banner" data-act="orders" data-src="SCR-01#6 BR-34" data-note="Giả định: chạm banner nhiều đơn mở SCR-10 tab Đang giao (OQ-3)" data-ds="card">' + P.icon("schedule") +
+      "<span><b>" + esc(t) + "</b></span>" + P.icon("chevron") + "</button>";
+  }
+  function categories() {
+    var h = '<div class="d-title" data-src="SCR-01#3 PRD:US1.2/AC01">Danh mục</div><div class="d-hscroll" data-ds="carousel">';
+    D.categories.forEach(function (c) {
+      h += '<button class="d-cat" data-act="cat" data-name="' + esc(c.name) + '" data-src="SCR-01#3 UC-01#A2"><span class="bubble" style="background:' + c.color + '">' + X.initial(c.name) + "</span>" + esc(c.name) + "</button>";
+    });
+    return h + "</div>";
+  }
+  function reorderStrip() {
+    if (!m.history) return "";
+    var h = '<div class="d-title" data-src="SCR-01#4 PRD:US1.2/AC01">Đặt lại</div><div class="d-hscroll" data-ds="carousel">';
+    D.history.slice(0, L.REORDER_MAX).forEach(function (o, i) {
+      var s = X.storeBase(o.store), main = P.sd.dish(o.lines[0].item) || {};
+      h += '<div class="ds-card ds-card--elevated d-reorder" data-ds="card"><div class="cover" style="background:' + s.color + '">' + X.pic(s.name, s.cover) + '</div><div class="body">' +
+        '<div class="name" data-src="SCR-01#4">' + esc(s.name) + '</div><div class="main" data-src="SCR-01#4">' + esc(main.name || "") + "</div>" +
+        '<button class="ds-button ds-button--tonal" data-act="reorder" data-i="' + i + '" data-src="SCR-01#4 UC-01#A3 BR-44" data-ds="button">Đặt lại</button></div></div>';
+    });
+    return h + "</div>";
+  }
+  function statusTag(s) {
+    if (s.status === "SAP_DONG") return '<span class="d-status" data-src="BR-04">' + esc(P.quoted("BR-04", 0).replace("{giờ}", s.close)) + "</span>";
+    if (s.status === "DONG_CUA") return '<span class="d-status closed" data-src="BR-04 PRD:US1.2/AC03">' + esc(P.quoted("BR-04", 1).replace("{giờ, ngày}", X.reopenLabel(s))) + "</span>";
+    if (s.status === "TAM_NGUNG") return '<span class="d-status closed" data-src="BR-04 PRD:US1.2/AC03"><span data-src="none" data-note="Câu tạm: BR-04 không có nhãn cho quán TAM_NGUNG. Giả định, xem Open Questions của spec (OQ-1)">Tạm ngưng nhận đơn</span></span>';
+    return "";
+  }
+  function storeCard(s) {
+    var dim = L.isClosed(s.status) ? " dim" : "";
+    var rating = L.isNewStore(s.reviews)
+      ? '<span data-src="BR-06">' + esc(L.ratingLabel(s.rating, s.reviews)) + "</span>"
+      : '<span data-src="BR-06" data-note="Giả định định dạng: {điểm} ({số lượt})">★ ' + esc(L.ratingLabel(s.rating, s.reviews)) + "</span>";
+    var fee = s.free ? '<span class="dot d-free" data-src="BR-05">' + esc(L.feeLabel(s, s.km)) + "</span>" : '<span class="dot" data-src="BR-05">' + esc(L.feeLabel(s, s.km)) + "</span>";
+    return '<button class="ds-card ds-card--outlined d-store' + dim + '" data-act="store" data-k="' + s.key + '" data-src="SCR-01#5 BR-06 PRD:US1.2/AC02" data-ds="card">' +
+      '<div class="cover" style="background:' + s.color + '">' + X.pic(s.name, s.cover) + "</div>" +
+      '<div class="body"><div class="name">' + esc(s.name) + '</div><div class="meta">' + rating +
+      '<span class="dot" data-src="BR-02 BR-06" data-note="Giả định định dạng: 1 số lẻ, dấu phẩy">' + esc(L.kmLabel(s.km)) + "</span>" +
+      '<span class="dot" data-src="BR-03" data-note="Giả định cách dựng khoảng: tâm làm tròn tới bội số 5, ± 5 phút (OQ-13)">' + esc(L.etaLabel(s.etaMin)) + "</span>" + fee + "</div>" +
+      statusTag(s) + "</div></button>";
+  }
+  function skCard() {
+    return '<div class="d-sk-card"><div class="ds-skeleton cover"></div><div style="padding:10px 14px">' + skel("60%", 16) + skel("80%") + "</div></div>";
+  }
+  function storeList() {
+    var cards = storeCards();
+    var h = '<div class="d-title" data-src="SCR-01#5 BR-02 BR-04 PRD:US1.2/AC01" data-note="Giả định thứ tự: theo khoảng cách tăng dần, quán DONG_CUA, TAM_NGUNG xếp cuối (OQ-12)">Quán gần bạn</div>';
+    cards.forEach(function (s) { h += storeCard(s); });
+    if (m.view === "scr-01/loading-more") h += '<div data-src="SCR-01#5" data-note="Giả định: skeleton 2 thẻ cuối danh sách khi tải thêm 3 thẻ">' + skCard() + skCard() + "</div>";
+    return h;
+  }
+  function loadingBody() {
+    var h = categories();
+    h += '<div style="padding:16px" data-src="UC-01#B2" data-note="Giả định: skeleton dải Đặt lại, 3 thẻ quán; danh mục vẫn hiện (OQ-2)">' + skel("30%", 18) +
+      '<div style="display:flex;gap:12px;margin-top:8px">' + skel("200px", 150, "flex:none;border-radius:var(--ds-radius-md)") + skel("200px", 150, "flex:none;border-radius:var(--ds-radius-md)") + "</div></div>";
+    h += '<div data-src="UC-01#B2">' + skCard() + skCard() + skCard() + "</div>";
+    return h;
+  }
+  function emptyState() {
+    var v = m.view;
+    if (v === "scr-01/out-of-area") {
+      var e = P.msg("MSG-01");
+      return '<div class="ds-empty-state" data-ds="empty-state"><div class="ds-empty-state__media">' + P.icon("place") + "</div>" +
+        '<div class="ds-empty-state__text" data-src="MSG-01 BR-01 UC-01#E1 PRD:US1.1/AC04" data-msg="MSG-01">' + esc(e.text) + "</div>" +
+        '<button class="ds-button ds-button--filled ds-empty-state__action" data-act="address" data-src="MSG-01 UC-01#E1" data-msg="MSG-01" data-ds="button">' + esc(e.buttons[0] || "") + "</button></div>";
+    }
+    if (v === "scr-01/no-stores") {
+      var cells = (P.lookup("UC-01#E2") || {}).cells || {};
+      var t = ((cells["Xử lý"] || "").match(/"([^"]+)"/) || [])[1] || "";
+      return '<div class="ds-empty-state" data-ds="empty-state"><div class="ds-empty-state__media">' + P.icon("store") + "</div>" +
+        '<div class="ds-empty-state__text" data-src="UC-01#E2 BR-02" data-note="Giả định: không thêm nút; đổi địa chỉ bằng header (OQ-2)">' + esc(t) + "</div></div>";
+    }
+    if (v === "scr-01/location-denied") {
+      return '<div class="ds-empty-state" data-ds="empty-state"><div class="ds-empty-state__media">' + P.icon("place") + "</div>" +
+        '<div class="ds-empty-state__text" data-src="none" data-note="Câu tạm cho trường hợp từ chối quyền vị trí (UC-01 A4). Giả định, xem Open Questions của spec (OQ-5)">Chưa có vị trí của bạn. Chọn địa chỉ giao để xem quán gần bạn.</div>' +
+        '<button class="ds-button ds-button--filled ds-empty-state__action" data-act="address" data-src="UC-01#A4" data-ds="button"><span data-src="none" data-note="Câu tạm cho nút chọn địa chỉ thủ công. Giả định, xem Open Questions của spec (OQ-5)">Chọn địa chỉ giao</span></button></div>';
+    }
+    return "";
+  }
+  function cartBar() {
+    var c = X.cart();
+    if (!c) return "";
+    var b = L.cartBar(c.lines);
+    return '<div class="ds-bottom-action-bar ds-bottom-action-bar--floating ds-bottom-action-bar--fixed" data-ds="bottom-action-bar order-summary"><button class="ds-order-summary__cart" data-act="cart" data-src="SCR-01#7 UC-03#B1" data-note="Giả định câu chữ: {quán} · {n} món · {tạm tính} ₫; số món là tổng số lượng (OQ-7)">' +
+      '<span class="ds-order-summary__cart-label"><span class="cb-text">' + esc(c.storeName) + " · " + b.n + " món · " + esc(L.money(b.subtotal)) + "</span></span>" + P.icon("chevron") + "</button></div>";
+  }
+  function dialogHtml() {
+    if (m.overlay !== "scr-01/switch-cart-dialog") return "";
+    var o = D.history[m.pending], c = X.cart();
+    var dm = P.msg("MSG-04", { "quán cũ": c ? c.storeName : "", "quán mới": X.storeBase(o.store).name });
+    return '<div class="ds-dialog__scrim"></div><div class="ds-dialog" role="dialog" data-ds="dialog">' +
+      '<div class="ds-dialog__content" data-src="MSG-04 BR-09 BR-44" data-msg="MSG-04" data-note="Giả định: hỏi MSG-04 trên SCR-01 trước khi sang SCR-05 (OQ-6)">' + esc(dm.text) + "</div>" +
+      '<div class="ds-dialog__actions"><button class="ds-button ds-button--text" data-act="keep-cart" data-src="MSG-04 BR-09" data-msg="MSG-04" data-ds="button">' + esc(dm.buttons[1] || "") + "</button>" +
+      '<button class="ds-button ds-button--text" data-act="new-cart" data-src="MSG-04 BR-09 BR-44" data-msg="MSG-04" data-ds="button">' + esc(dm.buttons[0] || "") + "</button></div></div>";
+  }
+  function toastHtml() {
+    if (m.toast !== "MSG-06") return "";
+    return '<div class="ds-snackbar" style="bottom:120px" data-ds="snackbar"><span class="ds-snackbar__text" data-src="MSG-06 UC-01#E4" data-msg="MSG-06">' + esc(P.msg("MSG-06").text) + "</span></div>";
+  }
+  function render() {
+    var v = m.view;
+    var h = P.statusBar() + header() + '<div class="screen-body" id="body">';
+    if (v !== "scr-01/location-denied") h += searchBtn();
+    if (LOADING[v]) {
+      h += loadingBody();
+      if (v === "scr-01/load-error") h += '<div style="padding:0 16px 16px"><button class="ds-button ds-button--tonal" data-act="retry" data-src="none" data-note="Câu tạm cho nút thử lại khi ReverseGeocode, StoreFeed lỗi sau 1 lần retry. Giả định, xem Open Questions của spec (OQ-2)" data-ds="button">Thử lại</button></div>';
+    } else if (v === "scr-01/out-of-area" || v === "scr-01/location-denied") {
+      h += emptyState();
+    } else if (v === "scr-01/no-stores") {
+      h += categories() + emptyState();
+    } else {
+      h += orderBanner() + categories() + reorderStrip() + storeList();
+    }
+    if (X.cart() && !LOADING[v]) h += '<div class="d-cart-bar-spacer"></div>';
+    h += "</div>";
+    if (!LOADING[v] && v !== "scr-01/out-of-area" && v !== "scr-01/location-denied") h += cartBar();
+    h += '<div class="layer" id="overlay">' + dialogHtml() + toastHtml() + "</div>";
+    var body = document.getElementById("body");
+    var scroll = body ? body.scrollTop : 0;
+    document.getElementById("app").innerHTML = h;
+    document.getElementById("body").scrollTop = scroll;
+    document.getElementById("body").addEventListener("scroll", onScroll);
+    P.setState(m.overlay || m.view);
+    P.session({ "d:home": m });
+    P.rendered();
+  }
+
+  /* ---------- Hành vi ---------- */
+  function load() {
+    stopTimers();
+    m.view = "scr-01/loading"; m.overlay = null; m.toast = null; m.page = 1;
+    render();
+    P.log("ReverseGeocode, StoreFeed…");
+    later(function () {
+      if (m.feed === "fail") {
+        P.log("StoreFeed lỗi, retry 1 lần…");
+        later(function () { P.log("StoreFeed lỗi sau retry"); showError(); }, 700);
+        return;
+      }
+      m.view = resolve(); render();
+    }, m.feed === "slow" ? 3000 : 1000);
+  }
+  function showError() {
+    stopTimers();
+    m.view = "scr-01/load-error"; m.toast = "MSG-06"; render();
+    later(function () { m.toast = null; render(); }, 4000);
+  }
+  function onScroll(ev) {
+    var b = ev.target;
+    if (m.page > 1 || m.view === "scr-01/loading-more" || LOADING[m.view]) return;
+    if (!/ready|no-reorder|with-cart|active-order/.test(m.view)) return;
+    if (b.scrollTop + b.clientHeight >= b.scrollHeight - 40) loadMore(1000);
+  }
+  function loadMore(ms) {
+    stopTimers();
+    m.prev = m.view; m.view = "scr-01/loading-more"; render();
+    var body = document.getElementById("body"); body.scrollTop = body.scrollHeight;
+    P.log("StoreFeed trang 2…");
+    later(function () { m.page = 2; m.view = m.prev || resolve(); render(); P.log("Thêm " + L.PAGE_SIZE + " quán"); }, ms);
+  }
+  function tapReorder(i) {
+    var o = D.history[i];
+    var c = X.cart();
+    if (c && c.store !== o.store) { m.pending = i; m.overlay = "scr-01/switch-cart-dialog"; render(); return; }
+    doReorder(i);
+  }
+  /* Đặt lại: món của đơn cũ (món hết đã bỏ) thay giỏ, sang giỏ hàng (bước sau hiện MSG-05 nhánh Đặt lại) */
+  function doReorder(i) {
+    var o = D.history[i];
+    X.setCart(X.makeCart(o.store, X.linesFrom(o.store, o.lines), { dropped: o.dropped ? (P.sd.dish(o.dropped) || {}).name || null : null }));
+    P.session({ "d:home": m });
+    P.goForward("scr-05-cart-checkout.html#cart=1&scenario=reorder");
+  }
+  function goAddress() {
+    stopTimers();
+    P.session({ "d:home": m });
+    P.go("scr-06-delivery-address.html#from=home");
+  }
+
+  document.getElementById("app").addEventListener("click", function (ev) {
+    var el = ev.target.closest("[data-act]");
+    if (!el || el.disabled) return;
+    var act = el.getAttribute("data-act");
+    switch (act) {
+      case "address": goAddress(); break;
+      case "search": stopTimers(); P.goForward("scr-02-search.html"); break;
+      case "cat": stopTimers(); P.goForward("scr-02-search.html#cat=" + encodeURIComponent(el.getAttribute("data-name"))); break;
+      case "store": stopTimers(); P.goForward("scr-03-store.html#store=" + el.getAttribute("data-k")); break;
+      case "reorder": tapReorder(+el.getAttribute("data-i")); break;
+      case "keep-cart": m.overlay = null; m.pending = null; render(); break;
+      case "new-cart": var i = m.pending; m.overlay = null; doReorder(i); break;
+      case "order": stopTimers(); P.goForward("scr-07-order-tracking.html"); break;
+      case "orders": stopTimers(); P.goForward("scr-10-order-history.html"); break;
+      case "cart": stopTimers(); P.goForward("scr-05-cart-checkout.html#cart=1"); break;
+      case "retry": P.log("Thử lại (giả lập: lần này thành công)"); m.feed = "ok"; load(); break;
+    }
+  });
+
+  /* ---------- Công cụ ngoài khung ---------- */
+  function enterState(id) {
+    var def = STATES[id];
+    if (!def) return;
+    stopTimers();
+    m = freshModel(def.scenario);
+    P.setScenario(m.scenario);
+    if (!def.skip) { load(); return; }
+    m.view = resolve();
+    render();
+    if (def.then) def.then();
+  }
+  function startScenario(name) {
+    stopTimers();
+    m = freshModel(name);
+    P.setScenario(m.scenario);
+    load();
+  }
+  function onHash(p) {
+    if (p.state && STATES[p.state]) enterState(p.state);
+    else if (p.scenario) startScenario(p.scenario);
+  }
+
+  var params = P.params();
+  var sess = P.session();
+  P.currentScenario = params.scenario || sess.dscen || "home";
+  P.init({ title: "SCR-01 Trang chủ", scenarios: SCENARIOS, onHash: onHash });
+
+  if (params.addr === "1" && sess.pickedHome && sess["d:home"]) {
+    /* Về từ SCR-06 sau khi xác nhận địa chỉ: tải lại danh sách, thời gian, phí theo địa chỉ mới */
+    var a = sess.pickedHome;
+    X.setAddress({ id: a.id, name: a.name, distKey: D.addresses[a.id] ? D.addresses[a.id].distKey : "gps" });
+    P.session({ pickedHome: null });
+    m = sess["d:home"]; m.denied = false; m.overlay = null; m.toast = null;
+    P.setScenario(m.scenario);
+    load();
+  } else if (params.resume === "1" && sess["d:home"]) {
+    m = sess["d:home"]; m.overlay = null; m.toast = null;
+    P.setScenario(m.scenario);
+    if (LOADING[m.view] || m.view === "scr-01/loading-more") load();
+    else { m.view = resolve(); render(); }
+  } else if (params.state && STATES[params.state]) {
+    enterState(params.state);
+  } else if (params.scenario) {
+    startScenario(params.scenario);
+  } else if (sess["d:home"]) {
+    /* Mở lại app trong cùng phiên: giữ giỏ, địa chỉ của phiên */
+    m = sess["d:home"]; m.overlay = null; m.toast = null; m.page = 1;
+    P.setScenario(m.scenario);
+    load();
+  } else {
+    startScenario("home");
+  }
+})();
+</script>
+</body>
+</html>

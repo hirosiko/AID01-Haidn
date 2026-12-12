@@ -1,0 +1,47 @@
+/* Snackbar · design system 2food · spec: spec.md
+   Chỉ dùng token --ds-* khai trong ../tokens/tokens.css.
+   Định vị absolute trong vùng chứa có position: relative; nằm trên thanh đáy bằng biến --ds-snackbar-offset-bottom (màn đặt).
+   Class: .ds-snackbar · .ds-snackbar--two-line; phần con __text, __action, __close. Nút action là .ds-button.ds-button--text. */
+.ds-snackbar {
+  position: absolute; z-index: 30; left: var(--ds-space-lg); right: var(--ds-space-lg);
+  bottom: calc(var(--ds-snackbar-offset-bottom, var(--ds-space-lg)) + var(--ds-size-safe-area-bottom, 0px));
+  box-sizing: border-box; min-height: var(--ds-snackbar-min-height);
+  display: flex; align-items: center; gap: var(--ds-space-sm);
+  padding: var(--ds-space-xs) var(--ds-space-sm) var(--ds-space-xs) var(--ds-space-lg);
+  border-radius: var(--ds-snackbar-radius);
+  background: var(--ds-color-inverse-surface); color: var(--ds-color-inverse-on-surface);
+  box-shadow: var(--ds-elevation-3);
+  animation: ds-snackbar-in var(--ds-motion-duration-short-4) var(--ds-motion-easing-emphasized-decelerate);
+}
+.ds-snackbar--static { position: relative; left: auto; right: auto; bottom: auto; }
+.ds-snackbar__text {
+  flex: 1; min-width: 0; padding: var(--ds-space-sm) 0;
+  font: var(--ds-type-body-medium); letter-spacing: var(--ds-type-body-medium-tracking);
+}
+.ds-snackbar__action.ds-button { color: var(--ds-color-inverse-primary); flex: none; }
+.ds-snackbar__close {
+  position: relative; isolation: isolate; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: var(--ds-icon-button-size); height: var(--ds-icon-button-size); padding: 0; border: 0;
+  border-radius: var(--ds-icon-button-radius); background: transparent; color: inherit; cursor: pointer;
+}
+.ds-snackbar__close::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: currentColor; opacity: 0; }
+.ds-snackbar__close:hover::before, .ds-snackbar__close.is-hover::before { opacity: var(--ds-state-hover-opacity); }
+.ds-snackbar__close:focus-visible::before, .ds-snackbar__close.is-focus::before { opacity: var(--ds-state-focus-opacity); }
+.ds-snackbar__close:active::before, .ds-snackbar__close.is-pressed::before { opacity: var(--ds-state-pressed-opacity); }
+.ds-snackbar__close svg { width: var(--ds-size-icon); height: var(--ds-size-icon); fill: currentColor; }
+/* Focus ring trên nền inverse: dùng inverse-primary để đủ tương phản (action và close) */
+.ds-snackbar__close:focus-visible, .ds-snackbar__close.is-focus,
+.ds-snackbar__action.ds-button:focus-visible, .ds-snackbar__action.ds-button.is-focus {
+  outline: var(--ds-focus-ring-width) solid var(--ds-color-inverse-primary); outline-offset: calc(var(--ds-focus-ring-width) * -1);
+}
+
+/* Hai dòng: chữ dài, action xuống dòng dưới căn phải; close đi cùng hàng action.
+   Không có action thì close nằm cạnh chữ, căn trên. */
+.ds-snackbar--two-line { flex-wrap: wrap; padding-top: var(--ds-space-xs); }
+.ds-snackbar--two-line .ds-snackbar__text { flex-basis: 100%; padding-bottom: 0; }
+.ds-snackbar--two-line .ds-snackbar__action { margin-left: auto; }
+.ds-snackbar--two-line .ds-snackbar__text:has(+ .ds-snackbar__close) { flex-basis: 0; padding-bottom: var(--ds-space-sm); }
+.ds-snackbar--two-line .ds-snackbar__text + .ds-snackbar__close { align-self: flex-start; }
+
+@keyframes ds-snackbar-in { from { opacity: 0; transform: translateY(var(--ds-space-lg)); } }
+@media (prefers-reduced-motion: reduce) { .ds-snackbar { animation: none; } }

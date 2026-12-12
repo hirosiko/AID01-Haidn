@@ -1,0 +1,235 @@
+<p>&gt; <b>Đọc file này khi</b> cần mục tiêu, phạm vi, nguyên tắc sản phẩm, user story hoặc acceptance criteria. Nguồn: <code>sources/F001-food-ordering/PRD.md</code></p>
+<p>&gt; <b>Mã:</b> DE06-PRD · <b>Trạng thái:</b> đã chốt · <b>Người viết:</b> Design · <b>SRS:</b> SRS.md</p>
+<h1>PRD Đặt ship đồ ăn</h1>
+<p>&gt; Đề gồm <b>1 tính năng</b>, là <b>1 luồng</b> gồm 4 bước và các màn hình: Khám phá quán &amp; món → Giỏ hàng &amp; đặt đơn → Theo dõi đơn → Huỷ, đánh giá &amp; sự cố. Sơ đồ chung xem README.</p>
+<h2>1. Bối cảnh và vấn đề</h2>
+<h3>1.1 Bối cảnh</h3>
+<p>Ứng dụng đặt đồ ăn giao tận nơi, nhìn từ phía khách: chọn quán và món, đặt đơn, theo dõi quán chuẩn bị và tài xế giao tới trên bản đồ, nhận đồ rồi đánh giá, báo sự cố nếu có. Quán và tài xế dùng ứng dụng riêng, <b>ngoài phạm vi đề</b>; đề chỉ thiết kế những gì khách thấy và làm khi đơn đi qua quán và tài xế.</p>
+<p>Giờ trưa và tối là cao điểm: khách đói, muốn đồ ăn tới nhanh và nóng, biết rõ tổng tiền và giờ tới. Sau khi đặt, đơn đi qua quán và tài xế trong khoảng 30–45 phút; khách không thấy họ làm gì, chỉ thấy app báo. Bài toán thiết kế chính là <b>chọn và đặt nhanh</b>, <b>cho khách biết đơn đang ở đâu một cách trung thực</b>, và <b>xử lý công bằng khi có sự cố</b>.</p>
+<h3>1.2 Vấn đề</h3>
+<table><tr><th><b>Vấn đề</b></th><th><b>Hệ quả</b></th></tr><tr><td>Danh sách quán dài, không biết quán nào giao nhanh</td><td>Chọn quán xa, chờ 1 tiếng</td></tr><tr><td>Chọn món xong mới biết quán đã đóng hoặc tạm ngưng</td><td>Mất công chọn lại</td></tr><tr><td>Phí giao chỉ biết ở bước cuối</td><td>Thấy đắt, bỏ đơn</td></tr><tr><td>Món nhiều tuỳ chọn (size, topping, cay) nhưng giao diện rối</td><td>Chọn sai, nhận món không như ý</td></tr><tr><td>Món đã hết vẫn hiện trên menu</td><td>Quán phải gọi khách đổi món, đơn chậm</td></tr><tr><td>Tổng tiền có nhiều loại phí khó hiểu</td><td>Khách thấy "phí chồng phí", bỏ đơn</td></tr><tr><td>Địa chỉ trong toà nhà, hẻm không rõ</td><td>Tài xế gọi hỏi nhiều lần, đồ ăn nguội</td></tr><tr><td>Đặt hộ người khác nhưng số điện thoại là của mình</td><td>Tài xế không liên lạc được người nhận</td></tr><tr><td>Món hết, giá đổi sau khi đã thêm vào giỏ</td><td>Đặt xong quán từ chối</td></tr><tr><td>Bấm đặt nhiều lần vì mạng chậm</td><td>Hai đơn trùng</td></tr><tr><td>Không biết quán đã nhận đơn chưa</td><td>Khách huỷ, đặt lại quán khác, đơn trùng</td></tr><tr><td>Giờ giao dự kiến không đổi dù quán chậm</td><td>Khách thấy bị lừa, đánh giá thấp</td></tr><tr><td>Quán hết món phải gọi điện cho khách</td><td>Khách không nghe máy, đơn treo</td></tr><tr><td>Không thấy tài xế đang ở đâu</td><td>Gọi hỏi liên tục, hoặc đi vắng khi tài xế tới</td></tr><tr><td>Lộ số điện thoại cá nhân cho tài xế</td><td>Lo ngại riêng tư</td></tr><tr><td>Tài xế tới mà khách không biết</td><td>Tài xế chờ, giao thất bại</td></tr><tr><td>Đặt nhầm nhưng không biết còn huỷ được không</td><td>Gọi hỗ trợ, hoặc để mặc rồi không nhận</td></tr><tr><td>Thiếu món phải chat với hỗ trợ, chờ lâu</td><td>Khách bực, đánh giá 1 sao cả quán lẫn app</td></tr><tr><td>Hoàn tiền lâu, không rõ hoàn bao nhiêu</td><td>Mất niềm tin</td></tr><tr><td>Đánh giá chung chung "ngon", "dở"</td><td>Quán không biết sửa gì</td></tr><tr><td>Khách đặt tiền mặt rồi không nhận</td><td>Tài xế, quán thiệt</td></tr></table>
+<h3>1.3 Mục tiêu</h3>
+<ul><li>≥ 50% phiên mở app có thêm ít nhất 1 món vào giỏ.</li><li>Thời gian từ mở app tới thêm món đầu tiên ≤ 90 giây (trung vị).</li><li>Tỉ lệ đơn bị quán từ chối vì hết món ≤ 3%.</li><li>Tỉ lệ từ mở giỏ tới đặt đơn thành công ≥ 65%.</li><li>Tỉ lệ đơn tài xế phải gọi hỏi địa chỉ ≤ 15%.</li><li>0 đơn trùng do bấm đặt nhiều lần.</li><li>Giảm 50% cuộc gọi khách hỏi "đơn tới đâu rồi".</li><li>≥ 85% đơn giao trước giờ dự kiến cuối cùng hiển thị cho khách.</li><li>Tỉ lệ giao thất bại do khách không ra nhận ≤ 1%.</li><li>≥ 70% sự cố thiếu món, sai món được hoàn tiền tự động trong 5 phút.</li><li>≥ 35% đơn đã giao có đánh giá.</li><li>Tỉ lệ khách đặt lại trong 30 ngày sau khi có sự cố được xử lý ≥ 60%.</li></ul>
+<h2>2. Người dùng</h2>
+<table><tr><th><b>Nhóm</b></th><th><b>Nhu cầu với tính năng này</b></th></tr><tr><td>Dân văn phòng đặt trưa</td><td>Quán gần, giao nhanh, giá ổn; đặt lại món quen</td></tr><tr><td>Sinh viên</td><td>Rẻ, ít phí giao, đang có ưu đãi của quán; Biết rõ từng khoản phí, trả tiền mặt</td></tr><tr><td>Gia đình đặt tối</td><td>Quán nhiều món, đặt cho nhiều người; Biết đơn lớn có đủ món, khi nào tới</td></tr><tr><td>Người chưa biết ăn gì</td><td>Gợi ý theo danh mục, món bán chạy</td></tr><tr><td>Dân văn phòng</td><td>Giao tới toà nhà, ghi rõ tầng, sảnh; trả bằng ví; Biết giờ tới để xuống sảnh đúng lúc</td></tr><tr><td>Người đặt hộ gia đình</td><td>Đổi tên, số điện thoại người nhận</td></tr><tr><td>Sinh viên ở ký túc xá</td><td>Nhắn tài xế để ở bảo vệ, không phải xuống</td></tr><tr><td>Khách lo riêng tư</td><td>Liên lạc tài xế không lộ số thật</td></tr><tr><td>Khách đặt nhầm</td><td>Huỷ nhanh, không mất tiền</td></tr><tr><td>Khách nhận thiếu, sai món</td><td>Báo bằng vài chạm, hoàn tiền ngay</td></tr><tr><td>Khách hài lòng</td><td>Khen quán, tip tài xế dễ dàng</td></tr><tr><td>Quán</td><td>Nhận đánh giá cụ thể để cải thiện</td></tr></table>
+<h2>3. Phạm vi</h2>
+<h3>3.1 Trong phạm vi (MVP)</h3>
+<p><b>Bước 1 · Khám phá quán &amp; món</b></p>
+<ul><li>Chọn địa chỉ giao; danh sách quán theo địa chỉ giao.</li><li>Trang chủ: danh mục món (Cơm, Bún phở, Trà sữa…), quán gần bạn, đặt lại.</li><li>Thẻ quán: ảnh, tên, khoảng cách, thời gian giao dự kiến, phí giao ước tính, trạng thái mở, đánh giá.</li><li>Tìm kiếm quán và món, không dấu; lọc: đang mở, miễn phí giao, khoảng cách; sắp xếp.</li><li>Trang quán: menu theo nhóm, món bán chạy, món hết hàng, giờ mở cửa.</li><li>Tuỳ chọn món: size, topping, mức cay, ghi chú; giá cập nhật theo lựa chọn.</li></ul>
+<p><b>Bước 2 · Giỏ hàng &amp; đặt đơn</b></p>
+<ul><li>Giỏ hàng: sửa số lượng, tuỳ chọn, xoá món; ghi chú cho quán; dụng cụ ăn uống.</li><li>Địa chỉ giao: chọn đã lưu, tìm mới, ghim bản đồ, chi tiết toà nhà, ghi chú cho tài xế; người nhận.</li><li>Bảng giá: tạm tính, phí giao, phí dịch vụ, phí đơn nhỏ, phụ phí cao điểm, giảm phí giao của quán; giải thích từng khoản.</li><li>Thanh toán: tiền mặt, ví liên kết.</li><li>Đặt đơn, chống đặt trùng.</li></ul>
+<p><b>Bước 3 · Theo dõi đơn</b></p>
+<ul><li>Màn theo dõi đơn: trạng thái, tiến trình, giờ giao dự kiến cập nhật liên tục.</li><li>Chờ quán xác nhận (đếm ngược); quán từ chối hoặc không phản hồi → huỷ và hoàn tiền.</li><li>Quán báo hết món sau khi nhận → khách chọn bỏ món hoặc huỷ đơn.</li><li>Quán cần thêm thời gian → khách được báo giờ mới.</li><li>Đang tìm tài xế; không tìm được → huỷ và hoàn tiền.</li><li>Thông tin tài xế, vị trí trên bản đồ, gọi và nhắn tin qua số trung gian.</li><li>Tài xế đã tới; giao thành công (kèm ảnh nếu để theo ghi chú); giao thất bại.</li><li>Banner đơn đang giao trên trang chủ.</li></ul>
+<p><b>Bước 4 · Huỷ, đánh giá &amp; sự cố</b></p>
+<ul><li>Khách huỷ đơn trước khi quán nhận; hướng dẫn khi không huỷ được nữa.</li><li>Hoàn tiền về ví cho các trường hợp huỷ không do lỗi khách.</li><li>Đánh giá quán (sao, nhãn, bình luận, ảnh) và tài xế (sao, nhãn).</li><li>Tip tài xế bằng ví.</li><li>Báo sự cố: thiếu món, sai món, đổ vỡ, chất lượng, không nhận được đơn; hoàn tiền tự động hoặc qua duyệt.</li><li>Lịch sử đơn, chi tiết đơn, đặt lại.</li><li>Khoá tiền mặt với khách nhiều lần không nhận.</li></ul>
+<h3>3.2 Ngoài phạm vi</h3>
+<ul><li>Mã giảm giá của nền tảng, chương trình khuyến mãi → phase sau (chỉ có giá giảm do quán đặt sẵn trên món).</li><li>Đặt trước theo giờ.</li><li>Đặt nhóm, nhiều người cùng chọn món.</li><li>Gợi ý cá nhân hoá bằng AI.</li><li>Mã giảm giá nền tảng, điểm thưởng.</li><li>Đặt hẹn giờ.</li><li>Thanh toán thẻ trực tiếp.</li><li>Tách hoá đơn, xuất hoá đơn VAT.</li><li>Ứng dụng của quán (nhận đơn, chuẩn bị) và của tài xế (nhận đơn, giao) – hệ thống bên ngoài, khách chỉ thấy kết quả.</li><li>Đổi địa chỉ, đổi món sau khi đặt.</li><li>Chia sẻ hành trình đơn cho người khác.</li><li>Chat với nhân viên hỗ trợ trong app (dùng kênh hỗ trợ chung).</li><li>Màn xử lý sự cố của nhân viên hỗ trợ (chỉ mô tả kết quả khách thấy).</li><li>Quán trả lời đánh giá → phase sau.</li><li>Chat trực tiếp với hỗ trợ trong app (dùng kênh hỗ trợ chung).</li><li>Bồi thường bằng mã giảm giá.</li></ul>
+<h2>4. Nguyên tắc sản phẩm</h2>
+<h3>4.1 Ba con số luôn có mặt</h3>
+<p>Mỗi thẻ quán đều có <b>thời gian giao dự kiến</b>, <b>phí giao ước tính</b> và <b>khoảng cách</b>, tính theo địa chỉ giao đang chọn.</p>
+<h3>4.2 Không cho chọn thứ không đặt được</h3>
+<p>Quán đóng cửa hoặc tạm ngưng, món hết đều hiện rõ và không thêm vào giỏ được.</p>
+<h3>4.3 Tuỳ chọn món rõ như thực đơn giấy</h3>
+<p>Nhóm tuỳ chọn bắt buộc đánh dấu rõ, có giá cộng thêm từng lựa chọn, tổng giá cập nhật ngay.</p>
+<h3>4.4 Mọi khoản phí đều có lời giải thích</h3>
+<p>Chạm vào khoản phí nào cũng có một câu giải thích vì sao có phí đó.</p>
+<h3>4.5 Địa chỉ cho tài xế, không chỉ cho bản đồ</h3>
+<p>Ngoài ghim bản đồ, luôn có chỗ cho chi tiết "Toà A, tầng 5" và ghi chú cho tài xế.</p>
+<h3>4.6 Kiểm tra trước khi gửi quán</h3>
+<p>Giá, món hết, quán mở đều được kiểm tra lại khi mở giỏ và khi bấm đặt.</p>
+<h3>4.7 Một câu nói rõ đơn đang ở đâu</h3>
+<p>Tiêu đề màn theo dõi luôn là một câu dễ hiểu ("Quán đang chuẩn bị", "Tài xế đang giao tới bạn") kèm giờ dự kiến.</p>
+<h3>4.8 Giờ dự kiến phải trung thực</h3>
+<p>Mỗi khi quán chậm hoặc tài xế đổi đường, giờ dự kiến cập nhật ngay và khách được báo nếu trễ hơn.</p>
+<h3>4.9 Khách quyết định khi có thay đổi</h3>
+<p>Món hết sau khi đã đặt: khách chọn bỏ món hay huỷ đơn, không để quán tự quyết.</p>
+<h3>4.10 Liên lạc an toàn</h3>
+<p>Gọi, nhắn với tài xế qua số trung gian; tin nhắn nhanh cho tình huống thường gặp.</p>
+<h3>4.11 Tin khách trước, kiểm tra sau</h3>
+<p>Sự cố nhỏ có ảnh được hoàn tiền tự động; kiểm tra lạm dụng dựa trên lịch sử, không bắt mọi khách chờ.</p>
+<h3>4.12 Nói rõ còn huỷ được không</h3>
+<p>Nút huỷ chỉ xuất hiện khi huỷ được; khi không, nói vì sao và có lối tới hỗ trợ.</p>
+<h3>4.13 Đánh giá để cải thiện, không để trút giận</h3>
+<p>Nhãn cụ thể giúp quán biết sửa gì; đánh giá thấp có gợi ý báo sự cố để được hoàn tiền.</p>
+<h2>5. Quy tắc nghiệp vụ</h2>
+<table><tr><th><b>Quy tắc</b></th><th><b>Giá trị</b></th></tr><tr><td>Bán kính giao</td><td>Tối đa 10 km theo đường đi từ quán tới địa chỉ giao</td></tr><tr><td>Phí giao ước tính</td><td>15.000 ₫ cho 3 km đầu + 5.000 ₫ mỗi km tiếp theo, làm tròn 1.000 ₫</td></tr><tr><td>Thời gian giao dự kiến</td><td>Thời gian chuẩn bị trung bình của quán + thời gian đi từ quán tới khách</td></tr><tr><td>Trạng thái quán</td><td>Đang mở, Sắp đóng (≤ 30 phút), Đóng cửa, Tạm ngưng</td></tr><tr><td>Giỏ hàng</td><td>Chỉ chứa món của 1 quán</td></tr><tr><td>Món hết</td><td>Quán tự bật tắt trên ứng dụng quán; hết món thì không thêm được</td></tr><tr><td>Phí giao</td><td>Theo khoảng cách (Bước 1) + phụ phí cao điểm hoặc thời tiết xấu 5.000 ₫ khi có</td></tr><tr><td>Phí dịch vụ</td><td>3.000 ₫ mỗi đơn</td></tr><tr><td>Phí đơn nhỏ</td><td>5.000 ₫ khi tạm tính &lt; 40.000 ₫</td></tr><tr><td>Giới hạn đơn</td><td>Tạm tính tối đa 3.000.000 ₫; tối đa 30 món</td></tr><tr><td>Tiền mặt</td><td>Tổng ≤ 1.000.000 ₫</td></tr><tr><td>Đơn đang chạy</td><td>Tối đa 3 đơn cùng lúc mỗi khách</td></tr><tr><td>Dụng cụ ăn uống</td><td>Mặc định không lấy</td></tr><tr><td>Chờ quán xác nhận</td><td>Tối đa 3 phút; quá thì đơn tự huỷ, hoàn ví</td></tr><tr><td>Chọn khi món hết</td><td>3 phút; không chọn thì món tự được bỏ</td></tr><tr><td>Tìm tài xế</td><td>Tối đa 25 phút; không tìm được thì huỷ, hoàn ví</td></tr><tr><td>Vị trí tài xế</td><td>Cập nhật mỗi 5 giây</td></tr><tr><td>Chờ khách khi tài xế tới</td><td>10 phút; tài xế gọi ít nhất 2 lần</td></tr><tr><td>Liên lạc tài xế</td><td>Qua số trung gian, tới 1 giờ sau khi kết thúc đơn</td></tr><tr><td>Khách tự huỷ</td><td>Chỉ khi quán chưa nhận đơn; miễn phí</td></tr><tr><td>Hoàn tiền về ví</td><td>≤ 5 phút</td></tr><tr><td>Đánh giá</td><td>Trong 7 ngày sau khi giao</td></tr><tr><td>Tip</td><td>5.000, 10.000, 20.000 ₫ hoặc số khác ≤ 200.000 ₫; trong 24 giờ sau khi giao</td></tr><tr><td>Báo sự cố</td><td>Trong 2 giờ sau khi giao; 1 yêu cầu mỗi đơn</td></tr><tr><td>Hoàn tự động</td><td>Tổng hoàn ≤ 100.000 ₫ và khách có ≤ 2 sự cố được duyệt trong 30 ngày</td></tr><tr><td>Khoá tiền mặt</td><td>2 lần không nhận đơn tiền mặt trong 90 ngày → chỉ dùng ví 30 ngày</td></tr></table>
+<ul><li>Đơn giá phí giao, bán kính là <b>cấu hình theo thành phố</b>.</li><li>Các mức phí là <b>cấu hình theo thành phố</b>.</li></ul>
+<h2>6. Luồng trải nghiệm</h2>
+<h3>6.1 Toàn bộ luồng</h3>
+<pre>flowchart LR
+  L1[&quot;Bước 1 · Khám phá quán &amp; món&quot;]
+  L2[&quot;Bước 2 · Giỏ hàng &amp; đặt đơn&quot;]
+  L3[&quot;Bước 3 · Theo dõi đơn&quot;]
+  L4[&quot;Bước 4 · Huỷ, đánh giá &amp; sự cố&quot;]
+  L1 --&gt; L2
+  L2 --&gt; L3
+  L3 --&gt; L4</pre>
+<h3>6.2 Bước 1 · Khám phá quán &amp; món</h3>
+<pre>flowchart LR
+  A[&quot;Mở app&quot;] --&gt; B[&quot;Xác nhận địa chỉ giao&quot;]
+  B --&gt; C{&quot;Biết muốn ăn gì?&quot;}
+  C --&gt;|Có| D[&quot;Tìm món, quán&quot;]
+  C --&gt;|Chưa| E[&quot;Lướt danh mục, quán gần&quot;]
+  D --&gt; F[&quot;Trang quán&quot;]
+  E --&gt; F
+  F --&gt; G[&quot;Chọn món, tuỳ chọn&quot;]
+  G --&gt; H[&quot;Thêm vào giỏ&quot;]
+  H --&gt; I[&quot;Giỏ hàng, Bước 2&quot;]</pre>
+<table><tr><th><b>Bước</b></th><th><b>Giai đoạn</b></th><th><b>Trải nghiệm</b></th><th><b>Đầu ra</b></th></tr><tr><td>1</td><td>Địa chỉ giao</td><td>Tự định vị hoặc chọn địa chỉ đã lưu</td><td>Địa chỉ giao</td></tr><tr><td>2</td><td>Khám phá</td><td>Danh mục, quán gần, đặt lại, tìm kiếm</td><td>Quán muốn xem</td></tr><tr><td>3</td><td>Xem menu</td><td>Nhóm món, món bán chạy, giá</td><td>Món muốn đặt</td></tr><tr><td>4</td><td>Tuỳ chọn</td><td>Size, topping, cay, ghi chú</td><td>Món trong giỏ</td></tr></table>
+<h3>6.3 Bước 2 · Giỏ hàng &amp; đặt đơn</h3>
+<pre>flowchart LR
+  A[&quot;Thanh giỏ&quot;] --&gt; B[&quot;Giỏ hàng &amp; xác nhận&quot;]
+  B --&gt; C[&quot;Kiểm tra món, ghi chú&quot;]
+  C --&gt; D[&quot;Địa chỉ, người nhận&quot;]
+  D --&gt; E[&quot;Xem phí, tổng&quot;]
+  E --&gt; F[&quot;Chọn thanh toán&quot;]
+  F --&gt; G[&quot;Đặt đơn&quot;]
+  G --&gt; H[&quot;Chờ quán xác nhận, Bước 3&quot;]</pre>
+<table><tr><th><b>Bước</b></th><th><b>Giai đoạn</b></th><th><b>Trải nghiệm</b></th><th><b>Đầu ra</b></th></tr><tr><td>1</td><td>Giỏ</td><td>Danh sách món, sửa nhanh, ghi chú cho quán</td><td>Món cuối</td></tr><tr><td>2</td><td>Địa chỉ</td><td>Địa chỉ đã lưu hoặc mới, chi tiết toà nhà, người nhận</td><td>Nơi giao rõ ràng</td></tr><tr><td>3</td><td>Tiền</td><td>Từng khoản phí, tổng</td><td>Khách biết trả bao nhiêu</td></tr><tr><td>4</td><td>Đặt</td><td>Thanh toán, nút "Đặt đơn · {tổng}"</td><td>Đơn gửi quán</td></tr></table>
+<h3>6.4 Bước 3 · Theo dõi đơn</h3>
+<pre>flowchart LR
+  A[&quot;Đặt đơn xong, Bước 2&quot;] --&gt; B[&quot;Chờ quán xác nhận&quot;]
+  B --&gt;|Quán từ chối, quá 3 phút| X[&quot;Huỷ, hoàn tiền&quot;]
+  B --&gt;|Quán nhận| C[&quot;Quán đang chuẩn bị&quot;]
+  C --&gt;|Hết món| D[&quot;Khách chọn bỏ món hoặc huỷ&quot;]
+  D --&gt; C
+  C --&gt; E[&quot;Đang tìm tài xế&quot;]
+  E --&gt;|Quá 25 phút| X
+  E --&gt; F[&quot;Tài xế đang tới quán&quot;]
+  F --&gt; G[&quot;Tài xế đang giao, bản đồ&quot;]
+  G --&gt; H[&quot;Tài xế đã tới&quot;]
+  H --&gt;|Nhận đồ| I[&quot;Đã giao, đánh giá, Bước 4&quot;]
+  H --&gt;|Không ra nhận 10 phút| J[&quot;Giao thất bại&quot;]</pre>
+<table><tr><th><b>Bước</b></th><th><b>Giai đoạn</b></th><th><b>Khách thấy</b></th><th><b>Khách làm</b></th></tr><tr><td>1</td><td>Chờ quán</td><td>"Chờ quán xác nhận", đếm ngược</td><td>Huỷ miễn phí nếu muốn (Bước 4)</td></tr><tr><td>2</td><td>Quán chuẩn bị</td><td>Giờ giao dự kiến</td><td>Chọn khi món hết</td></tr><tr><td>3</td><td>Tìm, chờ tài xế</td><td>"Đang tìm tài xế", rồi thông tin tài xế</td><td>–</td></tr><tr><td>4</td><td>Đang giao</td><td>Bản đồ, giờ tới</td><td>Gọi, nhắn tài xế</td></tr><tr><td>5</td><td>Tài xế tới</td><td>"Tài xế đã tới", nút gọi nổi bật</td><td>Ra nhận đồ</td></tr><tr><td>6</td><td>Kết thúc</td><td>Đã giao, ảnh giao (nếu có)</td><td>Đánh giá (Bước 4)</td></tr></table>
+<h3>6.5 Bước 4 · Huỷ, đánh giá &amp; sự cố</h3>
+<pre>flowchart LR
+  A[&quot;Đơn đã đặt&quot;] --&gt; B{&quot;Quán đã nhận?&quot;}
+  B --&gt;|Chưa| C[&quot;Huỷ miễn phí&quot;]
+  B --&gt;|Rồi| D[&quot;Chờ giao&quot;]
+  D --&gt; E[&quot;Đã giao&quot;]
+  E --&gt; F[&quot;Đánh giá, tip&quot;]
+  E --&gt; G{&quot;Có vấn đề?&quot;}
+  G --&gt;|Có| H[&quot;Báo sự cố, ảnh&quot;]
+  H --&gt; I{&quot;Đủ điều kiện tự động?&quot;}
+  I --&gt;|Có| J[&quot;Hoàn ví ngay&quot;]
+  I --&gt;|Không| K[&quot;Hỗ trợ duyệt trong 24 giờ&quot;]</pre>
+<table><tr><th><b>Bước</b></th><th><b>Giai đoạn</b></th><th><b>Trải nghiệm</b></th><th><b>Đầu ra</b></th></tr><tr><td>1</td><td>Huỷ (nếu cần)</td><td>Nút huỷ khi còn chờ quán; lý do</td><td>Đơn huỷ, hoàn ví</td></tr><tr><td>2</td><td>Đánh giá</td><td>Sao, nhãn cho quán và tài xế; tip</td><td>Đánh giá</td></tr><tr><td>3</td><td>Sự cố</td><td>Chọn vấn đề, món, ảnh; thấy số tiền hoàn</td><td>Hoàn tiền</td></tr><tr><td>4</td><td>Đặt lại</td><td>Từ lịch sử đơn</td><td>Giỏ mới</td></tr></table>
+<h2>7. Use Cases, User Stories và Acceptance Criteria</h2>
+<h3>Bước 1 · Khám phá quán &amp; món</h3>
+<h4 data-anchor="PRD:UC1">UC1. Địa chỉ giao và danh sách quán</h4>
+<h4 data-anchor="PRD:US1.1">US1.1 Chọn địa chỉ giao</h4>
+<p>User Story: Là khách, tôi muốn app biết tôi đang ở đâu để chỉ hiện quán giao được tới tôi.</p>
+<p data-anchor="PRD:US1.1/AC01"><b>AC01.</b> Mở app tự định vị; hiện địa chỉ ở đầu trang chủ, chạm để đổi.</p>
+<p data-anchor="PRD:US1.1/AC02"><b>AC02.</b> Chọn từ địa chỉ đã lưu (Nhà, Công ty) hoặc tìm địa chỉ mới.</p>
+<p data-anchor="PRD:US1.1/AC03"><b>AC03.</b> Đổi địa chỉ → danh sách quán, thời gian, phí giao cập nhật.</p>
+<p data-anchor="PRD:US1.1/AC04"><b>AC04.</b> Địa chỉ ngoài vùng phục vụ → báo rõ, không hiện quán.</p>
+<h4 data-anchor="PRD:US1.2">US1.2 Lướt quán</h4>
+<p data-anchor="PRD:US1.2/AC01"><b>AC01.</b> Trang chủ có danh mục, Quán gần bạn, Đặt lại (đơn đã giao gần đây).</p>
+<p data-anchor="PRD:US1.2/AC02"><b>AC02.</b> Mỗi thẻ quán có thời gian dự kiến, phí giao, khoảng cách, trạng thái, điểm đánh giá.</p>
+<p data-anchor="PRD:US1.2/AC03"><b>AC03.</b> Quán đóng cửa xếp cuối, ghi giờ mở cửa lại.</p>
+<h4 data-anchor="PRD:UC2">UC2. Tìm kiếm và lọc</h4>
+<h4 data-anchor="PRD:US2.1">US2.1 Tìm món, quán</h4>
+<p>User Story: Là khách, tôi muốn gõ "bun bo" và thấy các quán có bún bò gần tôi.</p>
+<p data-anchor="PRD:US2.1/AC01"><b>AC01.</b> Tìm theo tên quán và tên món, không dấu.</p>
+<p data-anchor="PRD:US2.1/AC02"><b>AC02.</b> Kết quả nhóm theo quán, hiện món khớp trong quán.</p>
+<p data-anchor="PRD:US2.1/AC03"><b>AC03.</b> Lọc: Đang mở, Miễn phí giao, ≤ 3 km; sắp xếp: Phù hợp, Gần nhất, Giao nhanh nhất, Đánh giá cao.</p>
+<h4 data-anchor="PRD:UC3">UC3. Xem menu và tuỳ chọn món</h4>
+<h4 data-anchor="PRD:US3.1">US3.1 Xem menu quán</h4>
+<p data-anchor="PRD:US3.1/AC01"><b>AC01.</b> Menu theo nhóm do quán đặt; thanh nhóm dính đầu trang, chạm để nhảy tới nhóm.</p>
+<p data-anchor="PRD:US3.1/AC02"><b>AC02.</b> Món hết hiện mờ, ghi "Hết món".</p>
+<p data-anchor="PRD:US3.1/AC03"><b>AC03.</b> Quán đóng cửa vẫn xem được menu, không thêm giỏ được.</p>
+<h4 data-anchor="PRD:US3.2">US3.2 Chọn tuỳ chọn món</h4>
+<p>User Story: Là khách, tôi muốn chọn size, topping, mức cay và thấy giá ngay.</p>
+<p data-anchor="PRD:US3.2/AC01"><b>AC01.</b> Nhóm bắt buộc ghi "Bắt buộc · chọn 1"; nhóm tuỳ chọn ghi "Chọn tối đa {n}".</p>
+<p data-anchor="PRD:US3.2/AC02"><b>AC02.</b> Mỗi lựa chọn có giá cộng thêm; tổng cập nhật theo số lượng.</p>
+<p data-anchor="PRD:US3.2/AC03"><b>AC03.</b> Thiếu nhóm bắt buộc → nút Thêm vào giỏ chỉ rõ nhóm còn thiếu.</p>
+<p data-anchor="PRD:US3.2/AC04"><b>AC04.</b> Giỏ đang có món của quán khác → hỏi thay giỏ mới hay giữ giỏ cũ.</p>
+<h3>Bước 2 · Giỏ hàng &amp; đặt đơn</h3>
+<h4 data-anchor="PRD:UC4">UC4. Xem và sửa giỏ</h4>
+<h4 data-anchor="PRD:US4.1">US4.1 Sửa món trong giỏ</h4>
+<p data-anchor="PRD:US4.1/AC01"><b>AC01.</b> Mỗi dòng: tên, tuỳ chọn, ghi chú, số lượng, giá; chạm để sửa tuỳ chọn.</p>
+<p data-anchor="PRD:US4.1/AC02"><b>AC02.</b> Giảm số lượng về 0 → xoá, có Hoàn tác.</p>
+<p data-anchor="PRD:US4.1/AC03"><b>AC03.</b> Món hết, giá đổi kể từ lúc thêm → đánh dấu rõ; món hết không được đặt.</p>
+<h4 data-anchor="PRD:US4.2">US4.2 Ghi chú, dụng cụ</h4>
+<p data-anchor="PRD:US4.2/AC01"><b>AC01.</b> Ghi chú cho quán ≤ 200 ký tự.</p>
+<p data-anchor="PRD:US4.2/AC02"><b>AC02.</b> Công tắc "Lấy dụng cụ ăn uống", mặc định tắt.</p>
+<h4 data-anchor="PRD:UC5">UC5. Địa chỉ và người nhận</h4>
+<h4 data-anchor="PRD:US5.1">US5.1 Giao đúng chỗ</h4>
+<p>User Story: Là khách ở toà nhà, tôi muốn ghi rõ toà, tầng để tài xế khỏi gọi hỏi.</p>
+<p data-anchor="PRD:US5.1/AC01"><b>AC01.</b> Chọn địa chỉ đã lưu hoặc tìm mới; kéo ghim cho chính xác.</p>
+<p data-anchor="PRD:US5.1/AC02"><b>AC02.</b> Ô chi tiết (toà, tầng, phòng) và ghi chú cho tài xế.</p>
+<p data-anchor="PRD:US5.1/AC03"><b>AC03.</b> Lưu địa chỉ mới với tên (Nhà, Công ty, khác).</p>
+<h4 data-anchor="PRD:US5.2">US5.2 Đặt hộ</h4>
+<p data-anchor="PRD:US5.2/AC01"><b>AC01.</b> Đổi tên, số điện thoại người nhận cho đơn này; không đổi hồ sơ.</p>
+<h4 data-anchor="PRD:UC6">UC6. Phí và thanh toán</h4>
+<h4 data-anchor="PRD:US6.1">US6.1 Hiểu tổng tiền</h4>
+<p>User Story: Là khách, tôi muốn biết từng khoản phí là gì để thấy giá hợp lý.</p>
+<p data-anchor="PRD:US6.1/AC01"><b>AC01.</b> Liệt kê tạm tính, phí giao, phí dịch vụ, phí đơn nhỏ (nếu có), phụ phí (nếu có), giảm phí giao (nếu có), tổng.</p>
+<p data-anchor="PRD:US6.1/AC02"><b>AC02.</b> Chạm biểu tượng ⓘ cạnh mỗi khoản → giải thích.</p>
+<p data-anchor="PRD:US6.1/AC03"><b>AC03.</b> Phí đơn nhỏ → gợi ý "Thêm {x} ₫ để bỏ phí đơn nhỏ".</p>
+<h4 data-anchor="PRD:US6.2">US6.2 Chọn thanh toán</h4>
+<p data-anchor="PRD:US6.2/AC01"><b>AC01.</b> Tiền mặt (ẩn khi tổng &gt; 1.000.000 ₫, ghi lý do) hoặc ví liên kết (hiện số dư).</p>
+<p data-anchor="PRD:US6.2/AC02"><b>AC02.</b> Ví không đủ số dư → báo, gợi ý tiền mặt.</p>
+<h4 data-anchor="PRD:UC7">UC7. Đặt đơn</h4>
+<p data-anchor="PRD:UC7/AC01"><b>AC01.</b> Bấm "Đặt đơn" chỉ tạo 1 đơn dù bấm nhiều lần.</p>
+<p data-anchor="PRD:UC7/AC02"><b>AC02.</b> Quán vừa đóng, món vừa hết, giá đổi → báo cụ thể, không tạo đơn.</p>
+<p data-anchor="PRD:UC7/AC03"><b>AC03.</b> Đặt thành công → màn theo dõi đơn ở trạng thái "Chờ quán xác nhận".</p>
+<h3>Bước 3 · Theo dõi đơn</h3>
+<h4 data-anchor="PRD:UC8">UC8. Theo dõi trạng thái</h4>
+<h4 data-anchor="PRD:US8.1">US8.1 Biết đơn đang ở đâu</h4>
+<p>User Story: Là khách, tôi muốn thấy đơn đang ở bước nào và mấy giờ tới để chủ động.</p>
+<p data-anchor="PRD:US8.1/AC01"><b>AC01.</b> Tiêu đề trạng thái và tiến trình: Đã đặt → Quán chuẩn bị → Đang giao → Đã giao.</p>
+<p data-anchor="PRD:US8.1/AC02"><b>AC02.</b> Giờ giao dự kiến dạng khoảng ("12:25–12:35"); trễ hơn 5 phút so với lần báo trước → push.</p>
+<p data-anchor="PRD:US8.1/AC03"><b>AC03.</b> Trang chủ có banner đơn đang giao; chạm mở màn theo dõi.</p>
+<h4 data-anchor="PRD:US8.2">US8.2 Khi quán không nhận đơn</h4>
+<p data-anchor="PRD:US8.2/AC01"><b>AC01.</b> Đếm ngược 3 phút chờ quán; quán từ chối hoặc hết giờ → báo lý do, hoàn tiền nếu đã trả ví, gợi ý quán khác.</p>
+<h4 data-anchor="PRD:UC9">UC9. Thay đổi trong lúc quán chuẩn bị</h4>
+<h4 data-anchor="PRD:US9.1">US9.1 Món hết</h4>
+<p>User Story: Là khách, tôi muốn được chọn bỏ món hay huỷ đơn khi quán báo hết một món.</p>
+<p data-anchor="PRD:US9.1/AC01"><b>AC01.</b> Popup nêu món hết, số tiền sẽ hoàn nếu bỏ món; nút "Bỏ món", "Huỷ đơn".</p>
+<p data-anchor="PRD:US9.1/AC02"><b>AC02.</b> 3 phút không chọn → món tự được bỏ; mọi món đều hết → đơn huỷ, hoàn toàn bộ.</p>
+<h4 data-anchor="PRD:US9.2">US9.2 Quán cần thêm thời gian</h4>
+<p data-anchor="PRD:US9.2/AC01"><b>AC01.</b> Push giờ giao mới; màn theo dõi cập nhật.</p>
+<h4 data-anchor="PRD:UC10">UC10. Tài xế và nhận đồ</h4>
+<h4 data-anchor="PRD:US10.1">US10.1 Thấy tài xế</h4>
+<p data-anchor="PRD:US10.1/AC01"><b>AC01.</b> Khi có tài xế: ảnh, tên, biển số; bản đồ vị trí cập nhật mỗi 5 giây; "Cập nhật {n} giây trước" khi mất tín hiệu.</p>
+<p data-anchor="PRD:US10.1/AC02"><b>AC02.</b> Không tìm được tài xế sau 25 phút → đơn huỷ, hoàn tiền, xin lỗi kèm nút đặt lại.</p>
+<h4 data-anchor="PRD:US10.2">US10.2 Liên lạc tài xế</h4>
+<p data-anchor="PRD:US10.2/AC01"><b>AC01.</b> Gọi qua số trung gian; nhắn tin trong app với tin nhắn nhanh ("Tôi đang xuống", "Để ở bảo vệ giúp tôi").</p>
+<h4 data-anchor="PRD:US10.3">US10.3 Ra nhận đồ</h4>
+<p data-anchor="PRD:US10.3/AC01"><b>AC01.</b> Tài xế tới → push, màn theo dõi đổi sang "Tài xế đã tới", nút gọi nổi bật.</p>
+<p data-anchor="PRD:US10.3/AC02"><b>AC02.</b> Giao để ở bảo vệ, lễ tân → ảnh xác nhận hiện trên màn.</p>
+<p data-anchor="PRD:US10.3/AC03"><b>AC03.</b> Không ra nhận trong 10 phút và tài xế đã gọi ít nhất 2 lần → giao thất bại, đơn vẫn tính tiền.</p>
+<h3>Bước 4 · Huỷ, đánh giá &amp; sự cố</h3>
+<h4 data-anchor="PRD:UC11">UC11. Huỷ đơn</h4>
+<h4 data-anchor="PRD:US11.1">US11.1 Huỷ khi quán chưa nhận</h4>
+<p>User Story: Là khách đặt nhầm, tôi muốn huỷ ngay khi quán chưa nhận để không mất tiền.</p>
+<p data-anchor="PRD:US11.1/AC01"><b>AC01.</b> Đơn chờ quán xác nhận → nút "Huỷ đơn"; chọn lý do; huỷ ngay, hoàn ví.</p>
+<p data-anchor="PRD:US11.1/AC02"><b>AC02.</b> Quán vừa nhận đúng lúc khách bấm huỷ → báo không huỷ được nữa.</p>
+<h4 data-anchor="PRD:US11.2">US11.2 Khi không còn huỷ được</h4>
+<p data-anchor="PRD:US11.2/AC01"><b>AC01.</b> Quán đã nhận → không có nút huỷ; hiện "Quán đã bắt đầu chuẩn bị" và nút "Cần hỗ trợ".</p>
+<h4 data-anchor="PRD:UC12">UC12. Đánh giá và tip</h4>
+<h4 data-anchor="PRD:US12.1">US12.1 Đánh giá quán, tài xế</h4>
+<p data-anchor="PRD:US12.1/AC01"><b>AC01.</b> Sau khi giao, màn đánh giá hiện tự động một lần; vào lại được từ chi tiết đơn trong 7 ngày.</p>
+<p data-anchor="PRD:US12.1/AC02"><b>AC02.</b> Quán: 1–5 sao, nhãn theo số sao, bình luận ≤ 300 ký tự, ≤ 3 ảnh. Tài xế: 1–5 sao, nhãn.</p>
+<p data-anchor="PRD:US12.1/AC03"><b>AC03.</b> Quán ≤ 2 sao → bắt buộc chọn ít nhất 1 nhãn; nhãn Thiếu món, Sai món → gợi ý báo sự cố.</p>
+<h4 data-anchor="PRD:US12.2">US12.2 Tip tài xế</h4>
+<p data-anchor="PRD:US12.2/AC01"><b>AC01.</b> Chọn mức tip; trừ ví; tài xế nhận 100%.</p>
+<p data-anchor="PRD:US12.2/AC02"><b>AC02.</b> Ví không đủ → báo; không ảnh hưởng đánh giá.</p>
+<h4 data-anchor="PRD:UC13">UC13. Báo sự cố</h4>
+<h4 data-anchor="PRD:US13.1">US13.1 Thiếu, sai, đổ vỡ, chất lượng</h4>
+<p>User Story: Là khách nhận thiếu món, tôi muốn báo trong vài chạm và được hoàn tiền ngay.</p>
+<p data-anchor="PRD:US13.1/AC01"><b>AC01.</b> Chọn vấn đề, chọn món và số lượng bị ảnh hưởng, chụp ảnh (bắt buộc).</p>
+<p data-anchor="PRD:US13.1/AC02"><b>AC02.</b> Hiện số tiền hoàn trước khi gửi.</p>
+<p data-anchor="PRD:US13.1/AC03"><b>AC03.</b> Đủ điều kiện → hoàn ví ngay, báo thành công; không đủ → hỗ trợ duyệt trong 24 giờ.</p>
+<h4 data-anchor="PRD:US13.2">US13.2 Không nhận được đơn</h4>
+<p data-anchor="PRD:US13.2/AC01"><b>AC01.</b> Đơn báo đã giao nhưng khách không nhận → gửi yêu cầu; hỗ trợ đối chiếu ảnh, vị trí giao.</p>
+<h4 data-anchor="PRD:UC14">UC14. Lịch sử và đặt lại</h4>
+<p data-anchor="PRD:UC14/AC01"><b>AC01.</b> Lịch sử 6 tháng; mỗi đơn: quán, ngày, món, tổng, trạng thái.</p>
+<p data-anchor="PRD:UC14/AC02"><b>AC02.</b> "Đặt lại" thêm món còn bán vào giỏ (Bước 2).</p>
+<h2>8. Chỉ số theo dõi</h2>
+<table><tr><th><b>Chỉ số</b></th><th><b>Định nghĩa</b></th><th><b>Mục tiêu MVP</b></th></tr><tr><td>Tỉ lệ thêm giỏ</td><td>Phiên có thêm món / phiên mở app</td><td>≥ 50%</td></tr><tr><td>Thời gian tới món đầu tiên</td><td>Mở app → thêm món đầu tiên</td><td>≤ 90 giây (trung vị)</td></tr><tr><td>Tỉ lệ tìm có kết quả</td><td>Lượt tìm có kết quả / tổng lượt tìm</td><td>≥ 85%</td></tr><tr><td>Tỉ lệ dùng Đặt lại</td><td>Đơn từ Đặt lại / tổng đơn</td><td>Theo dõi</td></tr><tr><td>Từ chối vì hết món</td><td>Đơn quán từ chối lý do hết món / tổng đơn</td><td>≤ 3%</td></tr><tr><td>Tỉ lệ đặt đơn</td><td>Đơn thành công / phiên mở giỏ</td><td>≥ 65%</td></tr><tr><td>Tỉ lệ có chi tiết địa chỉ</td><td>Đơn có chi tiết toà, tầng hoặc ghi chú tài xế / tổng đơn</td><td>Theo dõi</td></tr><tr><td>Tỉ lệ tài xế gọi hỏi địa chỉ</td><td>Đơn tài xế gọi khách trước khi tới / tổng đơn</td><td>≤ 15%</td></tr><tr><td>Tỉ lệ chạm giải thích phí</td><td>Phiên chạm ⓘ / phiên mở giỏ</td><td>Theo dõi</td></tr><tr><td>Đơn trùng</td><td>Đơn trùng do bấm nhiều lần</td><td>0</td></tr><tr><td>Cuộc gọi hỏi đơn</td><td>Cuộc gọi, chat hỗ trợ hỏi trạng thái / tổng đơn</td><td>Giảm 50%</td></tr><tr><td>Đúng giờ</td><td>Đơn giao trước giờ dự kiến cuối / tổng đơn</td><td>≥ 85%</td></tr><tr><td>Huỷ vì quán, không có tài xế</td><td>Đơn huỷ do quán từ chối, quá giờ, không có tài xế / tổng đơn</td><td>≤ 4%</td></tr><tr><td>Chọn khi món hết</td><td>Khách chọn trong 3 phút / lần quán báo hết món</td><td>Theo dõi</td></tr><tr><td>Dùng nhắn tin</td><td>Đơn có tin nhắn khách – tài xế / tổng đơn</td><td>Theo dõi</td></tr><tr><td>Giao thất bại</td><td>Đơn <code>GIAO_THAT_BAI</code> / tổng đơn</td><td>≤ 1%</td></tr><tr><td>Hoàn tự động</td><td>Sự cố hoàn tự động trong 5 phút / sự cố thiếu, sai món</td><td>≥ 70%</td></tr><tr><td>Tỉ lệ đánh giá</td><td>Đơn có đánh giá / đơn đã giao</td><td>≥ 35%</td></tr><tr><td>Tỉ lệ tip</td><td>Đơn có tip / đơn đã giao</td><td>Theo dõi</td></tr><tr><td>Tỉ lệ sự cố</td><td>Đơn có sự cố / đơn đã giao</td><td>≤ 3%</td></tr><tr><td>Quay lại sau sự cố</td><td>Khách đặt lại trong 30 ngày sau sự cố được xử lý</td><td>≥ 60%</td></tr><tr><td>Huỷ bởi khách</td><td>Đơn khách huỷ / tổng đơn</td><td>Theo dõi</td></tr></table>
+<h2>9. Phụ thuộc và rủi ro</h2>
+<table><tr><th><b>Mục</b></th><th><b>Mô tả</b></th><th><b>Hướng xử lý</b></th></tr><tr><td>Dữ liệu menu do quán nhập</td><td>Ảnh xấu, giá sai, quên tắt món hết</td><td>Quán bật tắt món nhanh trên ứng dụng quán; nhắc khi bị từ chối vì hết món</td></tr><tr><td>Thời gian dự kiến</td><td>Sai lệch giờ cao điểm</td><td>Tính từ dữ liệu thực tế 7 ngày, cập nhật mỗi 15 phút</td></tr><tr><td>Dịch vụ bản đồ</td><td>Tính đường đi chậm</td><td>Ước tính theo đường chim bay × 1,3 khi chưa có kết quả</td></tr><tr><td>Ví liên kết</td><td>Lỗi, chậm khi trừ tiền</td><td>Thời gian chờ 15 giây, báo lỗi rõ, gợi ý tiền mặt</td></tr><tr><td>Phụ phí thời tiết</td><td>Khách phản ứng</td><td>Hiện nhãn và giải thích; chỉ áp khi vận hành bật theo khu vực</td></tr><tr><td>Đơn tiền mặt bị bom</td><td>Khách không nhận hàng</td><td>Giới hạn tiền mặt; khoá tiền mặt với khách có 2 lần không nhận (Bước 4)</td></tr><tr><td>Ứng dụng quán, tài xế</td><td>Cập nhật trạng thái chậm</td><td>Đồng bộ thời gian thực, dự phòng làm mới mỗi 10 giây</td></tr><tr><td>Định vị tài xế</td><td>Mất GPS trong hẻm, toà nhà</td><td>Hiện thời điểm cập nhật cuối, không đoán vị trí</td></tr><tr><td>Số trung gian</td><td>Lỗi nhà mạng</td><td>Nhắn tin trong app luôn khả dụng</td></tr><tr><td>Lạm dụng hoàn tiền</td><td>Báo sự cố giả</td><td>Ngưỡng tự động theo lịch sử; ảnh bắt buộc; hỗ trợ duyệt khi vượt ngưỡng</td></tr><tr><td>Đánh giá ác ý</td><td>Quán bị đánh giá thấp không công bằng</td><td>Chỉ khách đã nhận đơn mới đánh giá; ẩn bình luận vi phạm theo báo cáo</td></tr><tr><td>Tranh chấp với quán</td><td>Quán không đồng ý bị trừ tiền</td><td>Quán khiếu nại trên web quản lý (ngoài phạm vi)</td></tr></table>
+<h2>10. Câu hỏi mở</h2>
+<ul><li>Có cho đặt món của nhiều quán trong một đơn? → <b>Đã chốt:</b> Không. Giỏ chỉ có 1 quán (SRS BR-09).</li><li>Quán đóng cửa có hiện trong kết quả tìm kiếm? → <b>Đã chốt:</b> Có, xếp cuối, ghi giờ mở lại (SRS BR-04).</li><li>Thời gian dự kiến hiện một số hay khoảng? → <b>Đã chốt:</b> Khoảng 10 phút, ví dụ "25–35 phút" (SRS BR-03).</li><li>Có hiện quán ngoài bán kính 10 km? → <b>Đã chốt:</b> Không (SRS BR-02).</li><li>Trừ tiền ví lúc nào? → <b>Đã chốt:</b> Ngay khi đặt đơn; hoàn tự động nếu đơn bị huỷ không do lỗi khách (SRS BR-16).</li><li>Tip cho tài xế đặt ở bước nào? → <b>Đã chốt:</b> Sau khi giao, ở màn đánh giá (Bước 4), không ở bước đặt đơn.</li><li>Giỏ hàng giữ bao lâu? → <b>Đã chốt:</b> 24 giờ, lưu theo tài khoản (SRS BR-11).</li><li>Có cho đổi phương thức thanh toán sau khi đặt? → <b>Đã chốt:</b> Không (SRS BR-16).</li><li>Khách có huỷ được khi quán đã nhận? → <b>Đã chốt:</b> Không trong app; nút "Cần hỗ trợ" (Bước 4 BR-35).</li><li>Có cho đổi địa chỉ khi đang giao? → <b>Đã chốt:</b> Không; khách nhắn tài xế (SRS BR-33).</li><li>Ảnh giao có hiện cho khách? → <b>Đã chốt:</b> Có, trên màn theo dõi và chi tiết đơn (SRS BR-32).</li><li>Giờ dự kiến trễ bao nhiêu thì báo? → <b>Đã chốt:</b> Trễ hơn 5 phút so với lần báo trước (SRS BR-25).</li><li>Đơn tiền mặt có sự cố thì hoàn bằng gì? → <b>Đã chốt:</b> Hoàn vào ví của khách (SRS BR-41).</li><li>Đánh giá tài xế có công khai? → <b>Đã chốt:</b> Không; chỉ dùng nội bộ. Đánh giá quán công khai với tên viết tắt (SRS BR-38).</li><li>Khách huỷ sau khi quán nhận qua hỗ trợ có mất tiền? → <b>Đã chốt:</b> Do hỗ trợ quyết định theo từng trường hợp; app chỉ dẫn tới hỗ trợ (SRS BR-35).</li><li>Ai chịu tiền bồi hoàn? → <b>Đã chốt:</b> Thiếu, sai, chất lượng → trừ vào tiền quán; đổ vỡ khi giao → nền tảng chịu (SRS BR-46).</li></ul>

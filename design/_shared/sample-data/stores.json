@@ -1,0 +1,165 @@
+[
+  {
+    "id": "bunCha",
+    "name": "Bún Chả Cô Lan",
+    "categories": [
+      "Bún phở"
+    ],
+    "rating": 4.7,
+    "reviewCount": 320,
+    "distanceKm": 2.4,
+    "openTime": "07:00",
+    "closeTime": "21:00",
+    "status": "DANG_MO",
+    "freeDelivery": false,
+    "prepMinutes": 15,
+    "coverImage": "images/dishes/bun-cha.jpg"
+  },
+  {
+    "id": "traSua",
+    "name": "Trà Sữa Mây",
+    "categories": [
+      "Trà sữa",
+      "Cà phê"
+    ],
+    "rating": 4.9,
+    "reviewCount": 6,
+    "distanceKm": 1.2,
+    "openTime": "08:00",
+    "closeTime": "22:00",
+    "status": "DANG_MO",
+    "freeDelivery": true,
+    "prepMinutes": 10,
+    "coverImage": "images/dishes/tra-sua-tran-chau.jpg"
+  },
+  {
+    "id": "pho",
+    "name": "Phở Bò Hà Thành",
+    "categories": [
+      "Bún phở"
+    ],
+    "rating": 4.5,
+    "reviewCount": 88,
+    "distanceKm": 5.2,
+    "openTime": "06:00",
+    "closeTime": "12:20",
+    "status": "SAP_DONG",
+    "freeDelivery": false,
+    "prepMinutes": 12,
+    "coverImage": "images/dishes/pho-bo-tai.jpg"
+  },
+  {
+    "id": "comTam",
+    "name": "Cơm Tấm Sài Gòn",
+    "categories": [
+      "Cơm"
+    ],
+    "rating": 4.4,
+    "reviewCount": 150,
+    "distanceKm": 3.0,
+    "openTime": "16:00",
+    "closeTime": "22:00",
+    "status": "DONG_CUA",
+    "freeDelivery": false,
+    "prepMinutes": 15,
+    "coverImage": "images/dishes/com-tam-suon.jpg"
+  },
+  {
+    "id": "banhMi",
+    "name": "Bánh Mì Phố",
+    "categories": [
+      "Bánh mì",
+      "Ăn vặt"
+    ],
+    "rating": 4.6,
+    "reviewCount": 210,
+    "distanceKm": 0.8,
+    "openTime": "06:00",
+    "closeTime": "21:00",
+    "status": "TAM_NGUNG",
+    "freeDelivery": false,
+    "prepMinutes": 8,
+    "coverImage": "images/dishes/banh-mi-pate.jpg"
+  },
+  {
+    "id": "gaRan",
+    "name": "Gà Rán Phố Cổ",
+    "categories": [
+      "Gà rán"
+    ],
+    "rating": 4.3,
+    "reviewCount": 95,
+    "distanceKm": 3.6,
+    "openTime": "09:00",
+    "closeTime": "22:00",
+    "status": "DANG_MO",
+    "freeDelivery": false,
+    "prepMinutes": 15,
+    "coverImage": "images/dishes/ga-ran.jpg"
+  },
+  {
+    "id": "comGa",
+    "name": "Cơm Gà Hội An",
+    "categories": [
+      "Cơm"
+    ],
+    "rating": 4.6,
+    "reviewCount": 140,
+    "distanceKm": 4.1,
+    "openTime": "10:00",
+    "closeTime": "21:00",
+    "status": "DANG_MO",
+    "freeDelivery": false,
+    "prepMinutes": 12,
+    "coverImage": "images/dishes/mi-quang.jpg"
+  },
+  {
+    "id": "salad",
+    "name": "Salad Xanh",
+    "categories": [
+      "Healthy",
+      "Chay"
+    ],
+    "rating": 4.8,
+    "reviewCount": 60,
+    "distanceKm": 4.7,
+    "openTime": "09:00",
+    "closeTime": "20:00",
+    "status": "DANG_MO",
+    "freeDelivery": false,
+    "prepMinutes": 10,
+    "coverImage": "images/dishes/salad-uc-ga.jpg"
+  },
+  {
+    "id": "bunBoHue",
+    "name": "Bún Bò Huế O Xuân",
+    "categories": [
+      "Bún phở"
+    ],
+    "rating": 4.6,
+    "reviewCount": 230,
+    "distanceKm": 3.4,
+    "openTime": "06:00",
+    "closeTime": "22:00",
+    "status": "DANG_MO",
+    "freeDelivery": false,
+    "prepMinutes": 12,
+    "coverImage": "images/dishes/bun-bo-hue.jpg"
+  },
+  {
+    "id": "bunBoNamBo",
+    "name": "Bún Bò Nam Bộ",
+    "categories": [
+      "Bún phở"
+    ],
+    "rating": 4.2,
+    "reviewCount": 75,
+    "distanceKm": 2.1,
+    "openTime": "17:00",
+    "closeTime": "23:00",
+    "status": "DONG_CUA",
+    "freeDelivery": false,
+    "prepMinutes": 10,
+    "coverImage": "images/dishes/bun-bo-nam-bo.jpg"
+  }
+]

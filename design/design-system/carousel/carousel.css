@@ -1,0 +1,44 @@
+/* Carousel · design system 2food · spec: spec.md
+   Chỉ dùng token --ds-* khai trong ../tokens/tokens.css.
+   Cấu trúc: ul.ds-carousel > li > .ds-carousel__item (button hoặc a).
+   Class: .ds-carousel (cuộn ngang, snap) · item .ds-carousel__item; kiểu item: --card (ảnh + chữ) · --category (icon + nhãn).
+   Phần con: __media, __label, __supporting, __icon. State ép tĩnh: .is-hover .is-focus .is-pressed */
+.ds-carousel {
+  display: flex; gap: var(--ds-carousel-gap); box-sizing: border-box; margin: 0;
+  padding: var(--ds-space-sm) var(--ds-space-lg); list-style: none;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--ds-space-lg);
+  scrollbar-width: none;
+}
+.ds-carousel::-webkit-scrollbar { display: none; }
+.ds-carousel > li { flex: none; margin: 0; padding: 0; scroll-snap-align: start; }
+.ds-carousel__item {
+  position: relative; isolation: isolate; flex: none; scroll-snap-align: start;
+  box-sizing: border-box; border: 0; padding: 0; margin: 0; background: transparent; color: var(--ds-color-on-surface);
+  text-align: left; text-decoration: none; cursor: pointer;
+}
+.ds-carousel__item::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--ds-color-on-surface); opacity: 0; pointer-events: none; transition: opacity var(--ds-motion-duration-short-2) var(--ds-motion-easing-standard); }
+.ds-carousel__item:hover::before, .ds-carousel__item.is-hover::before { opacity: var(--ds-state-hover-opacity); }
+.ds-carousel__item:focus-visible::before, .ds-carousel__item.is-focus::before { opacity: var(--ds-state-focus-opacity); }
+.ds-carousel__item:active::before, .ds-carousel__item.is-pressed::before { opacity: var(--ds-state-pressed-opacity); }
+.ds-carousel__item:focus-visible, .ds-carousel__item.is-focus { outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring-color); outline-offset: var(--ds-focus-ring-offset); }
+
+/* Item kiểu card: ảnh trên, chữ dưới */
+.ds-carousel__item--card {
+  width: var(--ds-carousel-item-width-card); overflow: hidden; border-radius: var(--ds-carousel-item-radius);
+  background: var(--ds-color-surface-container-low); box-shadow: var(--ds-elevation-1);
+}
+.ds-carousel__media { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--ds-color-surface-container-highest); }
+.ds-carousel__label { display: block; padding: var(--ds-space-sm) var(--ds-space-md) 0; font: var(--ds-type-title-small); letter-spacing: var(--ds-type-title-small-tracking); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-carousel__supporting { display: block; padding: 0 var(--ds-space-md) var(--ds-space-md); font: var(--ds-type-body-small); letter-spacing: var(--ds-type-body-small-tracking); color: var(--ds-color-on-surface-variant); }
+
+/* Item kiểu danh mục: icon trong ô bo, nhãn dưới */
+.ds-carousel__item--category { width: var(--ds-carousel-item-width-category); display: flex; flex-direction: column; align-items: center; gap: var(--ds-space-xs); border-radius: var(--ds-radius-md); padding: var(--ds-space-xs) 0; }
+.ds-carousel__item--category .ds-carousel__icon {
+  display: flex; align-items: center; justify-content: center; width: var(--ds-carousel-category-icon-size); height: var(--ds-carousel-category-icon-size);
+  border-radius: var(--ds-radius-lg); background: var(--ds-color-secondary-container); color: var(--ds-color-on-secondary-container);
+}
+.ds-carousel__item--category .ds-carousel__icon svg { width: var(--ds-size-icon); height: var(--ds-size-icon); fill: currentColor; }
+.ds-carousel__item--category .ds-carousel__label {
+  padding: 0; max-width: 100%; text-align: center; font: var(--ds-type-label-medium); letter-spacing: var(--ds-type-label-medium-tracking);
+  white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}

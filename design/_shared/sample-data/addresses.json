@@ -1,0 +1,142 @@
+[
+  {
+    "id": "home",
+    "customerId": "cus-01",
+    "label": "Nhà",
+    "name": "Nhà",
+    "street": "Số 12 ngõ 34 Trần Thái Tông",
+    "ward": "Phường Dịch Vọng Hậu, Cầu Giấy",
+    "detail": "Ngõ 34, nhà số 12",
+    "driverNote": ""
+  },
+  {
+    "id": "work",
+    "customerId": "cus-01",
+    "label": "Công ty",
+    "name": "Công ty",
+    "street": "8 Phạm Hùng",
+    "ward": "Phường Mai Dịch, Cầu Giấy",
+    "detail": "",
+    "driverNote": ""
+  },
+  {
+    "id": "dongAnh",
+    "customerId": "cus-01",
+    "label": "Khác",
+    "name": "Đông Anh",
+    "street": "Thôn Hậu Dưỡng",
+    "ward": "Xã Kim Chung, Đông Anh",
+    "detail": "",
+    "driverNote": ""
+  },
+  {
+    "id": "x4",
+    "customerId": "cus-01",
+    "label": "Khác",
+    "name": "Nhà ngoại",
+    "street": "25 Nguyễn Khang",
+    "ward": "Phường Yên Hoà, Cầu Giấy",
+    "detail": "",
+    "driverNote": ""
+  },
+  {
+    "id": "x5",
+    "customerId": "cus-01",
+    "label": "Khác",
+    "name": "Phòng gym",
+    "street": "120 Xuân Thuỷ",
+    "ward": "Phường Dịch Vọng Hậu, Cầu Giấy",
+    "detail": "",
+    "driverNote": ""
+  },
+  {
+    "id": "x6",
+    "customerId": "cus-01",
+    "label": "Khác",
+    "name": "Nhà bạn Linh",
+    "street": "45 Hoàng Quốc Việt",
+    "ward": "Phường Nghĩa Đô, Cầu Giấy",
+    "detail": "",
+    "driverNote": ""
+  },
+  {
+    "id": "x7",
+    "customerId": "cus-01",
+    "label": "Khác",
+    "name": "Trung tâm tiếng Anh",
+    "street": "9 Trần Quốc Hoàn",
+    "ward": "Phường Dịch Vọng Hậu, Cầu Giấy",
+    "detail": "",
+    "driverNote": ""
+  },
+  {
+    "id": "x8",
+    "customerId": "cus-01",
+    "label": "Khác",
+    "name": "Văn phòng 2",
+    "street": "72 Trần Duy Hưng",
+    "ward": "Phường Trung Hoà, Cầu Giấy",
+    "detail": "",
+    "driverNote": ""
+  },
+  {
+    "id": "x9",
+    "customerId": "cus-01",
+    "label": "Khác",
+    "name": "Sân bóng",
+    "street": "1 Tôn Thất Thuyết",
+    "ward": "Phường Dịch Vọng, Cầu Giấy",
+    "detail": "",
+    "driverNote": ""
+  },
+  {
+    "id": "x10",
+    "customerId": "cus-01",
+    "label": "Khác",
+    "name": "Nhà chị Mai",
+    "street": "18 Nguyễn Phong Sắc",
+    "ward": "Phường Dịch Vọng Hậu, Cầu Giấy",
+    "detail": "",
+    "driverNote": ""
+  },
+  {
+    "id": "ha-home",
+    "customerId": "cus-02",
+    "label": "Nhà",
+    "name": "Nhà",
+    "street": "56 Nguyễn Chí Thanh",
+    "ward": "Phường Láng Thượng, Đống Đa",
+    "detail": "Tầng 9, phòng 902",
+    "driverNote": "Gọi trước khi lên"
+  },
+  {
+    "id": "bao-home",
+    "customerId": "cus-03",
+    "label": "Nhà",
+    "name": "Nhà",
+    "street": "Ngõ 102 Trường Chinh",
+    "ward": "Phường Phương Mai, Đống Đa",
+    "detail": "Nhà số 7, cổng xanh",
+    "driverNote": ""
+  },
+  {
+    "id": "linh-work",
+    "customerId": "cus-04",
+    "label": "Công ty",
+    "name": "Công ty",
+    "street": "Toà nhà FPT, 17 Duy Tân",
+    "ward": "Phường Dịch Vọng Hậu, Cầu Giấy",
+    "detail": "Sảnh A, tầng 1",
+    "driverNote": "Để ở quầy lễ tân"
+  },
+  {
+    "id": "huy-home",
+    "customerId": "cus-05",
+    "label": "Nhà",
+    "name": "Nhà",
+    "street": "215 Lạc Long Quân",
+    "ward": "Phường Nghĩa Đô, Cầu Giấy",
+    "detail": "Ngõ 215, nhà 3",
+    "driverNote": ""
+  }
+]

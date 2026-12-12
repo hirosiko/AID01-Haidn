@@ -1,0 +1,3005 @@
+{
+ "_note": "Sinh bởi scripts/build-ds-manifest.py. Không sửa tay.",
+ "components": [
+  {
+   "name": "Button",
+   "folder": "button",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Button",
+   "summary": "Nút bấm để thực hiện một hành động (đặt đơn, gửi, xác nhận, huỷ). Component có sẵn trong design system nền, nên spec này chỉ ghi phần dự án dùng; số đo và anatomy theo nền hiện tại (mục Current Base).",
+   "source": "nền",
+   "composedOf": "",
+   "variantsUsed": "filled, tonal, outlined, text, `--block`; default, hover, focus, pressed, disabled, loading",
+   "properties": [
+    {
+     "name": "variant",
+     "values": "`filled` · `tonal` · `elevated` · `outlined` · `text`"
+    },
+    {
+     "name": "block",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "icon",
+     "values": "có · không"
+    },
+    {
+     "name": "disabled",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "loading",
+     "values": "`true` · `false`"
+    }
+   ],
+   "modifiers": [
+    "block",
+    "elevated",
+    "filled",
+    "outlined",
+    "text",
+    "tonal"
+   ],
+   "states": [
+    "disabled",
+    "focus",
+    "hover",
+    "loading",
+    "pressed"
+   ],
+   "elements": [
+    {
+     "part": "icon",
+     "css": ".ds-button__icon",
+     "figmaName": "--button / Icon"
+    },
+    {
+     "part": "spinner",
+     "css": ".ds-button__spinner",
+     "figmaName": "--button / Spinner"
+    }
+   ],
+   "usesComponents": [],
+   "tokens": [
+    "--ds-button-gap",
+    "--ds-button-height",
+    "--ds-button-icon-size",
+    "--ds-button-outline-width",
+    "--ds-button-padding-x",
+    "--ds-button-padding-x-text",
+    "--ds-button-padding-x-with-icon",
+    "--ds-button-radius",
+    "--ds-color-on-primary",
+    "--ds-color-on-secondary-container",
+    "--ds-color-on-surface",
+    "--ds-color-outline",
+    "--ds-color-primary",
+    "--ds-color-secondary-container",
+    "--ds-color-surface-container-low",
+    "--ds-elevation-1",
+    "--ds-elevation-2",
+    "--ds-focus-ring-color",
+    "--ds-focus-ring-offset",
+    "--ds-focus-ring-width",
+    "--ds-motion-duration-short-2",
+    "--ds-motion-duration-short-4",
+    "--ds-motion-easing-standard",
+    "--ds-radius-full",
+    "--ds-size-icon-sm",
+    "--ds-size-touch-target",
+    "--ds-space-2xs",
+    "--ds-state-disabled-container-opacity",
+    "--ds-state-disabled-content-opacity",
+    "--ds-state-focus-opacity",
+    "--ds-state-hover-opacity",
+    "--ds-state-pressed-opacity",
+    "--ds-type-label-large",
+    "--ds-type-label-large-tracking"
+   ],
+   "params": [],
+   "spec": "design/design-system/button/spec.md",
+   "css": "design/design-system/button/button.css",
+   "screens": [
+    "F001-food-ordering/SCR-01",
+    "F001-food-ordering/SCR-02",
+    "F001-food-ordering/SCR-03",
+    "F001-food-ordering/SCR-04",
+    "F001-food-ordering/SCR-05",
+    "F001-food-ordering/SCR-06",
+    "F001-food-ordering/SCR-07",
+    "F001-food-ordering/SCR-08",
+    "F001-food-ordering/SCR-09",
+    "F001-food-ordering/SCR-10"
+   ]
+  },
+  {
+   "name": "Icon button",
+   "folder": "icon-button",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Icon Button",
+   "summary": "Nút chỉ có icon, cho hành động phụ hoặc lặp lại nhiều lần (quay lại, gọi, nhắn tin, xoá, mở menu). Component có sẵn trong design system nền, nên spec này chỉ ghi phần dự án dùng; số đo theo nền hiện tại (mục Current Base).",
+   "source": "nền",
+   "composedOf": "",
+   "variantsUsed": "standard, filled, tonal, outlined, `--small`; toggle",
+   "properties": [
+    {
+     "name": "variant",
+     "values": "`standard` · `filled` · `tonal` · `outlined`"
+    },
+    {
+     "name": "size",
+     "values": "`medium` · `small`"
+    },
+    {
+     "name": "toggle",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "selected",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "disabled",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "icon",
+     "values": "`svg` (slot)"
+    }
+   ],
+   "modifiers": [
+    "filled",
+    "outlined",
+    "small",
+    "tonal"
+   ],
+   "states": [
+    "disabled",
+    "focus",
+    "hover",
+    "pressed",
+    "selected"
+   ],
+   "elements": [
+    {
+     "part": "icon",
+     "css": ".ds-icon-button__icon",
+     "figmaName": "--icon-button / Icon"
+    }
+   ],
+   "usesComponents": [],
+   "tokens": [
+    "--ds-color-inverse-on-surface",
+    "--ds-color-inverse-surface",
+    "--ds-color-on-primary",
+    "--ds-color-on-secondary-container",
+    "--ds-color-on-surface",
+    "--ds-color-on-surface-variant",
+    "--ds-color-outline",
+    "--ds-color-primary",
+    "--ds-color-secondary-container",
+    "--ds-color-surface-container-highest",
+    "--ds-focus-ring-color",
+    "--ds-focus-ring-offset",
+    "--ds-focus-ring-width",
+    "--ds-icon-button-icon-size",
+    "--ds-icon-button-outline-width",
+    "--ds-icon-button-radius",
+    "--ds-icon-button-size",
+    "--ds-motion-duration-short-2",
+    "--ds-motion-easing-standard",
+    "--ds-size-icon-sm",
+    "--ds-size-touch-target",
+    "--ds-space-sm",
+    "--ds-state-disabled-container-opacity",
+    "--ds-state-disabled-content-opacity",
+    "--ds-state-focus-opacity",
+    "--ds-state-hover-opacity",
+    "--ds-state-pressed-opacity"
+   ],
+   "params": [],
+   "spec": "design/design-system/icon-button/spec.md",
+   "css": "design/design-system/icon-button/icon-button.css",
+   "screens": [
+    "F001-food-ordering/SCR-07"
+   ]
+  },
+  {
+   "name": "Card",
+   "folder": "card",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Card",
+   "summary": "Khối chứa nội dung và hành động về một đối tượng (quán, đơn, tài xế, số tiền hoàn). Component có sẵn trong design system nền, nên spec này chỉ ghi phần dự án dùng; số đo theo nền hiện tại (mục Current Base).",
+   "source": "nền",
+   "composedOf": "",
+   "variantsUsed": "filled, elevated, outlined; interactive",
+   "properties": [
+    {
+     "name": "variant",
+     "values": "`filled` · `elevated` · `outlined`"
+    },
+    {
+     "name": "interactive",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "parts",
+     "values": "`media` · `body` · `title` · `text` · `actions` (ghép nhiều phần, cách nhau bằng dấu phẩy)"
+    },
+    {
+     "name": "disabled",
+     "values": "`true` · `false`"
+    }
+   ],
+   "modifiers": [
+    "elevated",
+    "filled",
+    "interactive",
+    "outlined"
+   ],
+   "states": [
+    "disabled",
+    "focus",
+    "hover",
+    "pressed"
+   ],
+   "elements": [
+    {
+     "part": "actions",
+     "css": ".ds-card__actions",
+     "figmaName": "--card / Actions"
+    },
+    {
+     "part": "body",
+     "css": ".ds-card__body",
+     "figmaName": "--card / Body"
+    },
+    {
+     "part": "media",
+     "css": ".ds-card__media",
+     "figmaName": "--card / Media"
+    },
+    {
+     "part": "text",
+     "css": ".ds-card__text",
+     "figmaName": "--card / Text"
+    },
+    {
+     "part": "title",
+     "css": ".ds-card__title",
+     "figmaName": "--card / Title"
+    }
+   ],
+   "usesComponents": [],
+   "tokens": [
+    "--ds-card-media-aspect-ratio",
+    "--ds-card-outline-width",
+    "--ds-card-padding",
+    "--ds-card-radius",
+    "--ds-color-on-surface",
+    "--ds-color-on-surface-variant",
+    "--ds-color-outline",
+    "--ds-color-outline-variant",
+    "--ds-color-surface",
+    "--ds-color-surface-container-high",
+    "--ds-color-surface-container-highest",
+    "--ds-color-surface-container-low",
+    "--ds-elevation-1",
+    "--ds-elevation-2",
+    "--ds-focus-ring-color",
+    "--ds-focus-ring-offset",
+    "--ds-focus-ring-width",
+    "--ds-motion-duration-short-2",
+    "--ds-motion-easing-standard",
+    "--ds-space-sm",
+    "--ds-space-xs",
+    "--ds-state-disabled-container-opacity",
+    "--ds-state-disabled-content-opacity",
+    "--ds-state-focus-opacity",
+    "--ds-state-hover-opacity",
+    "--ds-state-pressed-opacity",
+    "--ds-type-body-medium",
+    "--ds-type-body-medium-tracking",
+    "--ds-type-title-medium",
+    "--ds-type-title-medium-tracking"
+   ],
+   "params": [],
+   "spec": "design/design-system/card/spec.md",
+   "css": "design/design-system/card/card.css",
+   "screens": [
+    "F001-food-ordering/SCR-01",
+    "F001-food-ordering/SCR-02",
+    "F001-food-ordering/SCR-05",
+    "F001-food-ordering/SCR-07",
+    "F001-food-ordering/SCR-10"
+   ]
+  },
+  {
+   "name": "List item",
+   "folder": "list-item",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "List Item",
+   "summary": "Một hàng trong danh sách: dòng chọn (địa chỉ, thanh toán), dòng món, dòng phí, dòng lựa chọn có radio, checkbox, switch. Component có sẵn trong design system nền, nên spec này chỉ ghi phần dự án dùng; số đo theo nền hiện tại (mục Current Base).",
+   "source": "nền",
+   "composedOf": "",
+   "variantsUsed": "one/two/three-line; leading icon/avatar/image/control; trailing text/icon/switch; expandable; error",
+   "properties": [
+    {
+     "name": "lines",
+     "values": "`one-line` · `two-line` · `three-line`"
+    },
+    {
+     "name": "leading",
+     "values": "`none` · `icon` · `avatar` · `image` · `control`"
+    },
+    {
+     "name": "trailing",
+     "values": "`none` · `text` · `icon` · `chevron` · `switch` · `icon-button`"
+    },
+    {
+     "name": "interactive",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "expandable",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "selected",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "error",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "disabled",
+     "values": "`true` · `false`"
+    }
+   ],
+   "modifiers": [
+    "expandable",
+    "interactive",
+    "three-line",
+    "two-line"
+   ],
+   "states": [
+    "disabled",
+    "error",
+    "focus",
+    "hover",
+    "pressed",
+    "selected"
+   ],
+   "elements": [
+    {
+     "part": "avatar",
+     "css": ".ds-list-item__avatar",
+     "figmaName": "--list-item / Avatar"
+    },
+    {
+     "part": "content",
+     "css": ".ds-list-item__content",
+     "figmaName": "--list-item / Content"
+    },
+    {
+     "part": "control",
+     "css": ".ds-list-item__control",
+     "figmaName": "--list-item / Control"
+    },
+    {
+     "part": "error",
+     "css": ".ds-list-item__error",
+     "figmaName": "--list-item / Error"
+    },
+    {
+     "part": "headline",
+     "css": ".ds-list-item__headline",
+     "figmaName": "--list-item / Headline"
+    },
+    {
+     "part": "icon",
+     "css": ".ds-list-item__icon",
+     "figmaName": "--list-item / Icon"
+    },
+    {
+     "part": "image",
+     "css": ".ds-list-item__image",
+     "figmaName": "--list-item / Image"
+    },
+    {
+     "part": "overline",
+     "css": ".ds-list-item__overline",
+     "figmaName": "--list-item / Overline"
+    },
+    {
+     "part": "panel",
+     "css": ".ds-list-item__panel",
+     "figmaName": "--list-item / Panel"
+    },
+    {
+     "part": "supporting",
+     "css": ".ds-list-item__supporting",
+     "figmaName": "--list-item / Supporting"
+    },
+    {
+     "part": "trailing",
+     "css": ".ds-list-item__trailing",
+     "figmaName": "--list-item / Trailing"
+    },
+    {
+     "part": "trailing-text",
+     "css": ".ds-list-item__trailing-text",
+     "figmaName": "--list-item / Trailing Text"
+    }
+   ],
+   "usesComponents": [],
+   "tokens": [
+    "--ds-color-error",
+    "--ds-color-on-primary-container",
+    "--ds-color-on-secondary-container",
+    "--ds-color-on-surface",
+    "--ds-color-on-surface-variant",
+    "--ds-color-primary-container",
+    "--ds-color-secondary-container",
+    "--ds-color-surface-container-high",
+    "--ds-focus-ring-color",
+    "--ds-focus-ring-width",
+    "--ds-list-item-avatar-size",
+    "--ds-list-item-gap",
+    "--ds-list-item-height-one-line",
+    "--ds-list-item-height-three-line",
+    "--ds-list-item-height-two-line",
+    "--ds-list-item-image-size",
+    "--ds-list-item-padding-x",
+    "--ds-list-item-padding-y",
+    "--ds-motion-duration-short-2",
+    "--ds-motion-duration-short-4",
+    "--ds-motion-easing-standard",
+    "--ds-radius-full",
+    "--ds-radius-sm",
+    "--ds-size-icon",
+    "--ds-size-icon-sm",
+    "--ds-space-lg",
+    "--ds-space-md",
+    "--ds-space-sm",
+    "--ds-space-xs",
+    "--ds-state-disabled-content-opacity",
+    "--ds-state-focus-opacity",
+    "--ds-state-hover-opacity",
+    "--ds-state-pressed-opacity",
+    "--ds-type-body-large",
+    "--ds-type-body-large-tracking",
+    "--ds-type-body-medium",
+    "--ds-type-body-medium-tracking",
+    "--ds-type-body-small",
+    "--ds-type-body-small-tracking",
+    "--ds-type-label-small",
+    "--ds-type-label-small-tracking",
+    "--ds-type-title-medium",
+    "--ds-type-title-medium-tracking",
+    "--ds-type-title-small",
+    "--ds-type-title-small-tracking"
+   ],
+   "params": [],
+   "spec": "design/design-system/list-item/spec.md",
+   "css": "design/design-system/list-item/list-item.css",
+   "screens": [
+    "F001-food-ordering/SCR-02",
+    "F001-food-ordering/SCR-03",
+    "F001-food-ordering/SCR-04",
+    "F001-food-ordering/SCR-05",
+    "F001-food-ordering/SCR-06",
+    "F001-food-ordering/SCR-07",
+    "F001-food-ordering/SCR-08",
+    "F001-food-ordering/SCR-09",
+    "F001-food-ordering/SCR-10"
+   ]
+  },
+  {
+   "name": "Text field",
+   "folder": "text-field",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Text Field",
+   "summary": "Ô nhập một dòng hoặc nhiều dòng chữ (ghi chú cho quán, tên người nhận, số điện thoại, mô tả sự cố). Component có sẵn trong design system nền, nên spec này chỉ ghi phần dự án dùng; số đo theo nền hiện tại (mục Current Base).",
+   "source": "nền",
+   "composedOf": "",
+   "variantsUsed": "outlined; single, multi; status error; disabled; readOnly; counter",
+   "properties": [
+    {
+     "name": "variant",
+     "values": "`outlined`"
+    },
+    {
+     "name": "lines",
+     "values": "`single` · `multi`"
+    },
+    {
+     "name": "status",
+     "values": "`none` · `error`"
+    },
+    {
+     "name": "disabled",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "readOnly",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "label",
+     "values": "`text`"
+    },
+    {
+     "name": "placeholder",
+     "values": "`text` · `none`"
+    },
+    {
+     "name": "supporting",
+     "values": "`text` · `none`"
+    },
+    {
+     "name": "showCounter",
+     "values": "`true` · `false`"
+    }
+   ],
+   "modifiers": [],
+   "states": [
+    "disabled",
+    "error",
+    "focus",
+    "hover",
+    "readonly"
+   ],
+   "elements": [
+    {
+     "part": "counter",
+     "css": ".ds-text-field__counter",
+     "figmaName": "--text-field / Counter"
+    },
+    {
+     "part": "supporting",
+     "css": ".ds-text-field__supporting",
+     "figmaName": "--text-field / Supporting"
+    }
+   ],
+   "usesComponents": [],
+   "tokens": [
+    "--ds-color-error",
+    "--ds-color-on-surface",
+    "--ds-color-on-surface-variant",
+    "--ds-color-outline",
+    "--ds-color-primary",
+    "--ds-motion-duration-short-2",
+    "--ds-motion-easing-standard",
+    "--ds-space-lg",
+    "--ds-space-xs",
+    "--ds-state-disabled-container-opacity",
+    "--ds-state-disabled-content-opacity",
+    "--ds-text-field-container-color",
+    "--ds-text-field-outline-width",
+    "--ds-text-field-outline-width-focus",
+    "--ds-text-field-padding-x",
+    "--ds-text-field-padding-y",
+    "--ds-text-field-radius",
+    "--ds-type-body-large",
+    "--ds-type-body-large-tracking",
+    "--ds-type-body-small",
+    "--ds-type-body-small-tracking"
+   ],
+   "params": [],
+   "spec": "design/design-system/text-field/spec.md",
+   "css": "design/design-system/text-field/text-field.css",
+   "screens": [
+    "F001-food-ordering/SCR-04",
+    "F001-food-ordering/SCR-05",
+    "F001-food-ordering/SCR-06",
+    "F001-food-ordering/SCR-07",
+    "F001-food-ordering/SCR-08",
+    "F001-food-ordering/SCR-09"
+   ]
+  },
+  {
+   "name": "Search",
+   "folder": "search",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Search",
+   "summary": "Ô tìm kiếm và màn tìm kiếm. Component có sẵn trong design system nền, nên spec này chỉ ghi phần dự án dùng; số đo theo nền hiện tại (mục Current Base).",
+   "source": "nền",
+   "composedOf": "",
+   "variantsUsed": "bar, view",
+   "properties": [
+    {
+     "name": "variant",
+     "values": "`bar` · `view`"
+    },
+    {
+     "name": "leadingIcon",
+     "values": "`icon` · `back`"
+    },
+    {
+     "name": "trailing",
+     "values": "`none` · `clear`"
+    },
+    {
+     "name": "placeholder",
+     "values": "`text`"
+    },
+    {
+     "name": "disabled",
+     "values": "`true` · `false` (chỉ `bar`)"
+    }
+   ],
+   "modifiers": [
+    "bar",
+    "view"
+   ],
+   "states": [
+    "disabled",
+    "focus",
+    "hover",
+    "pressed"
+   ],
+   "elements": [
+    {
+     "part": "body",
+     "css": ".ds-search__body",
+     "figmaName": "--search / Body"
+    },
+    {
+     "part": "header",
+     "css": ".ds-search__header",
+     "figmaName": "--search / Header"
+    },
+    {
+     "part": "icon",
+     "css": ".ds-search__icon",
+     "figmaName": "--search / Icon"
+    },
+    {
+     "part": "input",
+     "css": ".ds-search__input",
+     "figmaName": "--search / Input"
+    }
+   ],
+   "usesComponents": [],
+   "tokens": [
+    "--ds-color-on-surface",
+    "--ds-color-on-surface-variant",
+    "--ds-color-outline",
+    "--ds-color-surface-container-high",
+    "--ds-divider-thickness",
+    "--ds-focus-ring-color",
+    "--ds-focus-ring-offset",
+    "--ds-focus-ring-width",
+    "--ds-motion-duration-short-2",
+    "--ds-motion-easing-standard",
+    "--ds-search-bar-height",
+    "--ds-search-bar-radius",
+    "--ds-search-view-header-height",
+    "--ds-size-icon",
+    "--ds-space-lg",
+    "--ds-space-xs",
+    "--ds-state-disabled-content-opacity",
+    "--ds-state-hover-opacity",
+    "--ds-state-pressed-opacity",
+    "--ds-type-body-large",
+    "--ds-type-body-large-tracking"
+   ],
+   "params": [],
+   "spec": "design/design-system/search/spec.md",
+   "css": "design/design-system/search/search.css",
+   "screens": [
+    "F001-food-ordering/SCR-01",
+    "F001-food-ordering/SCR-02",
+    "F001-food-ordering/SCR-03",
+    "F001-food-ordering/SCR-06"
+   ]
+  },
+  {
+   "name": "Chip",
+   "folder": "chip",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Chip",
+   "summary": "Nút nhỏ dạng viên dùng để lọc, chọn nhanh, gợi ý hoặc hiện mục đã nhập. Component có sẵn trong design system nền, nên spec này chỉ ghi phần dự án dùng; số đo theo nền hiện tại (mục Current Base).",
+   "source": "nền",
+   "composedOf": "",
+   "variantsUsed": "assist, filter, input, suggestion; selected",
+   "properties": [
+    {
+     "name": "variant",
+     "values": "`default` · `assist` · `filter` · `suggestion` · `input`"
+    },
+    {
+     "name": "elevated",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "selected",
+     "values": "`true` · `false`; chỉ ở `filter` và `suggestion`, chip không variant, `assist`, `input` không hỗ trợ"
+    },
+    {
+     "name": "icon",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "check",
+     "values": "`true` · `false`; chỉ ở `filter`"
+    },
+    {
+     "name": "trailing-icon",
+     "values": "`true` · `false`; chỉ ở `filter` mở menu"
+    },
+    {
+     "name": "remove",
+     "values": "`true` · `false`; chỉ ở `input`"
+    },
+    {
+     "name": "disabled",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "group",
+     "values": "`wrap` · `scroll`"
+    }
+   ],
+   "modifiers": [
+    "assist",
+    "elevated",
+    "filter",
+    "input",
+    "suggestion"
+   ],
+   "states": [
+    "disabled",
+    "focus",
+    "hover",
+    "pressed",
+    "selected"
+   ],
+   "elements": [
+    {
+     "part": "check",
+     "css": ".ds-chip__check",
+     "figmaName": "--chip / Check"
+    },
+    {
+     "part": "icon",
+     "css": ".ds-chip__icon",
+     "figmaName": "--chip / Icon"
+    },
+    {
+     "part": "remove",
+     "css": ".ds-chip__remove",
+     "figmaName": "--chip / Remove"
+    },
+    {
+     "part": "trailing-icon",
+     "css": ".ds-chip__trailing-icon",
+     "figmaName": "--chip / Trailing Icon"
+    }
+   ],
+   "usesComponents": [],
+   "tokens": [
+    "--ds-chip-height",
+    "--ds-chip-icon-size",
+    "--ds-chip-outline-width",
+    "--ds-chip-padding-x",
+    "--ds-chip-padding-x-with-icon",
+    "--ds-chip-radius",
+    "--ds-color-on-secondary-container",
+    "--ds-color-on-surface",
+    "--ds-color-on-surface-variant",
+    "--ds-color-outline",
+    "--ds-color-primary",
+    "--ds-color-secondary-container",
+    "--ds-color-surface-container-low",
+    "--ds-elevation-1",
+    "--ds-focus-ring-color",
+    "--ds-focus-ring-offset",
+    "--ds-focus-ring-width",
+    "--ds-motion-duration-short-2",
+    "--ds-motion-easing-standard",
+    "--ds-radius-full",
+    "--ds-space-sm",
+    "--ds-state-disabled-container-opacity",
+    "--ds-state-disabled-content-opacity",
+    "--ds-state-focus-opacity",
+    "--ds-state-hover-opacity",
+    "--ds-state-pressed-opacity",
+    "--ds-type-label-large",
+    "--ds-type-label-large-tracking"
+   ],
+   "params": [],
+   "spec": "design/design-system/chip/spec.md",
+   "css": "design/design-system/chip/chip.css",
+   "screens": [
+    "F001-food-ordering/SCR-02",
+    "F001-food-ordering/SCR-06",
+    "F001-food-ordering/SCR-07",
+    "F001-food-ordering/SCR-08"
+   ]
+  },
+  {
+   "name": "Checkbox",
+   "folder": "checkbox",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Checkbox",
+   "summary": "Ô chọn để bật/tắt một lựa chọn độc lập hoặc chọn nhiều mục trong nhóm. Component có sẵn trong design system nền, nên spec này chỉ ghi phần dự án dùng.",
+   "source": "nền",
+   "composedOf": "",
+   "variantsUsed": "checked, indeterminate, error, disabled",
+   "properties": [
+    {
+     "name": "checked",
+     "values": "`true` · `false` · `mixed`"
+    },
+    {
+     "name": "status",
+     "values": "`none` · `error`"
+    },
+    {
+     "name": "disabled",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "tag",
+     "values": "`native` · `custom`"
+    }
+   ],
+   "modifiers": [],
+   "states": [
+    "disabled",
+    "error",
+    "focus",
+    "hover",
+    "indeterminate",
+    "pressed",
+    "selected"
+   ],
+   "elements": [],
+   "usesComponents": [],
+   "tokens": [
+    "--ds-checkbox-outline-width",
+    "--ds-checkbox-radius",
+    "--ds-checkbox-size",
+    "--ds-color-error",
+    "--ds-color-on-error",
+    "--ds-color-on-primary",
+    "--ds-color-on-surface",
+    "--ds-color-on-surface-variant",
+    "--ds-color-primary",
+    "--ds-color-surface",
+    "--ds-focus-ring-color",
+    "--ds-focus-ring-offset",
+    "--ds-focus-ring-width",
+    "--ds-motion-duration-short-2",
+    "--ds-motion-easing-standard",
+    "--ds-radius-full",
+    "--ds-selection-state-layer-size",
+    "--ds-space-2xs",
+    "--ds-space-xs",
+    "--ds-state-disabled-content-opacity",
+    "--ds-state-focus-opacity",
+    "--ds-state-hover-opacity",
+    "--ds-state-pressed-opacity"
+   ],
+   "params": [],
+   "spec": "design/design-system/checkbox/spec.md",
+   "css": "design/design-system/checkbox/checkbox.css",
+   "screens": [
+    "F001-food-ordering/SCR-04",
+    "F001-food-ordering/SCR-06"
+   ]
+  },
+  {
+   "name": "Radio button",
+   "folder": "radio-button",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Radio Button",
+   "summary": "Nút tròn để chọn đúng một lựa chọn trong một nhóm (phương thức thanh toán, lý do huỷ, tuỳ chọn món). Component có sẵn trong design system nền, nên spec này chỉ ghi phần dự án dùng.",
+   "source": "nền",
+   "composedOf": "",
+   "variantsUsed": "selected, disabled",
+   "properties": [
+    {
+     "name": "selected",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "disabled",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "tag",
+     "values": "`native` · `custom`"
+    }
+   ],
+   "modifiers": [],
+   "states": [
+    "disabled",
+    "focus",
+    "hover",
+    "pressed",
+    "selected"
+   ],
+   "elements": [],
+   "usesComponents": [],
+   "tokens": [
+    "--ds-color-on-surface",
+    "--ds-color-on-surface-variant",
+    "--ds-color-primary",
+    "--ds-focus-ring-color",
+    "--ds-focus-ring-offset",
+    "--ds-focus-ring-width",
+    "--ds-motion-duration-short-2",
+    "--ds-motion-duration-short-3",
+    "--ds-motion-easing-standard",
+    "--ds-radio-dot-size",
+    "--ds-radio-outline-width",
+    "--ds-radio-size",
+    "--ds-radius-full",
+    "--ds-selection-state-layer-size",
+    "--ds-space-xs",
+    "--ds-state-disabled-content-opacity",
+    "--ds-state-focus-opacity",
+    "--ds-state-hover-opacity",
+    "--ds-state-pressed-opacity"
+   ],
+   "params": [],
+   "spec": "design/design-system/radio-button/spec.md",
+   "css": "design/design-system/radio-button/radio-button.css",
+   "screens": [
+    "F001-food-ordering/SCR-04",
+    "F001-food-ordering/SCR-05",
+    "F001-food-ordering/SCR-09"
+   ]
+  },
+  {
+   "name": "Switch",
+   "folder": "switch",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Switch",
+   "summary": "Công tắc bật/tắt một thiết lập có hiệu lực ngay, không cần bấm lưu. Component có sẵn trong design system nền, nên spec này chỉ ghi phần dự án dùng.",
+   "source": "nền",
+   "composedOf": "",
+   "variantsUsed": "selected, disabled",
+   "properties": [
+    {
+     "name": "selected",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "disabled",
+     "values": "`true` · `false`"
+    }
+   ],
+   "modifiers": [],
+   "states": [
+    "disabled",
+    "focus",
+    "hover",
+    "pressed",
+    "selected"
+   ],
+   "elements": [
+    {
+     "part": "handle",
+     "css": ".ds-switch__handle",
+     "figmaName": "--switch / Handle"
+    }
+   ],
+   "usesComponents": [],
+   "tokens": [
+    "--ds-color-on-primary",
+    "--ds-color-on-surface",
+    "--ds-color-on-surface-variant",
+    "--ds-color-outline",
+    "--ds-color-primary",
+    "--ds-color-primary-container",
+    "--ds-color-surface",
+    "--ds-color-surface-container-highest",
+    "--ds-focus-ring-color",
+    "--ds-focus-ring-offset",
+    "--ds-focus-ring-width",
+    "--ds-motion-duration-short-2",
+    "--ds-motion-duration-short-4",
+    "--ds-motion-easing-standard",
+    "--ds-radius-full",
+    "--ds-selection-state-layer-size",
+    "--ds-state-disabled-container-opacity",
+    "--ds-state-disabled-content-opacity",
+    "--ds-state-focus-opacity",
+    "--ds-state-hover-opacity",
+    "--ds-state-pressed-opacity",
+    "--ds-switch-handle-size",
+    "--ds-switch-handle-size-pressed",
+    "--ds-switch-handle-size-selected",
+    "--ds-switch-track-height",
+    "--ds-switch-track-outline-width",
+    "--ds-switch-track-width"
+   ],
+   "params": [],
+   "spec": "design/design-system/switch/spec.md",
+   "css": "design/design-system/switch/switch.css",
+   "screens": [
+    "F001-food-ordering/SCR-05"
+   ]
+  },
+  {
+   "name": "Menu",
+   "folder": "menu",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Menu",
+   "summary": "Danh sách lựa chọn nổi, mở từ một nút. Component có sẵn trong design system nền, nên spec này chỉ ghi phần dự án dùng; số đo theo nền hiện tại (mục Current Base).",
+   "source": "nền",
+   "composedOf": "",
+   "variantsUsed": "item selected, disabled",
+   "properties": [
+    {
+     "name": "items",
+     "values": "danh sách"
+    },
+    {
+     "name": "icon",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "selected",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "disabled",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "divider",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "static",
+     "values": "`true` · `false`"
+    }
+   ],
+   "modifiers": [
+    "static"
+   ],
+   "states": [
+    "disabled",
+    "focus",
+    "hover",
+    "pressed",
+    "selected"
+   ],
+   "elements": [
+    {
+     "part": "divider",
+     "css": ".ds-menu__divider",
+     "figmaName": "--menu / Divider"
+    },
+    {
+     "part": "icon",
+     "css": ".ds-menu__icon",
+     "figmaName": "--menu / Icon"
+    },
+    {
+     "part": "item",
+     "css": ".ds-menu__item",
+     "figmaName": "--menu / Item"
+    },
+    {
+     "part": "label",
+     "css": ".ds-menu__label",
+     "figmaName": "--menu / Label"
+    }
+   ],
+   "usesComponents": [],
+   "tokens": [
+    "--ds-color-on-secondary-container",
+    "--ds-color-on-surface",
+    "--ds-color-on-surface-variant",
+    "--ds-color-outline-variant",
+    "--ds-color-secondary-container",
+    "--ds-color-surface-container",
+    "--ds-divider-thickness",
+    "--ds-elevation-2",
+    "--ds-focus-ring-color",
+    "--ds-focus-ring-width",
+    "--ds-menu-item-height",
+    "--ds-menu-max-width",
+    "--ds-menu-min-width",
+    "--ds-menu-radius",
+    "--ds-motion-duration-short-2",
+    "--ds-motion-easing-standard",
+    "--ds-size-icon",
+    "--ds-space-md",
+    "--ds-space-sm",
+    "--ds-state-disabled-content-opacity",
+    "--ds-state-focus-opacity",
+    "--ds-state-hover-opacity",
+    "--ds-state-pressed-opacity",
+    "--ds-type-label-large",
+    "--ds-type-label-large-tracking"
+   ],
+   "params": [],
+   "spec": "design/design-system/menu/spec.md",
+   "css": "design/design-system/menu/menu.css",
+   "screens": [
+    "F001-food-ordering/SCR-02",
+    "F001-food-ordering/SCR-06"
+   ]
+  },
+  {
+   "name": "Dialog",
+   "folder": "dialog",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Dialog",
+   "summary": "Hộp thoại chặn màn để báo việc quan trọng hoặc xin xác nhận. Component có sẵn trong design system nền, nên spec này chỉ ghi phần dự án dùng; số đo theo nền hiện tại (mục Current Base).",
+   "source": "nền",
+   "composedOf": "",
+   "variantsUsed": "basic, full-screen",
+   "properties": [
+    {
+     "name": "variant",
+     "values": "`basic` · `fullscreen`"
+    },
+    {
+     "name": "scrim",
+     "values": "`true`"
+    },
+    {
+     "name": "icon",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "headline",
+     "values": "chuỗi"
+    },
+    {
+     "name": "content",
+     "values": "chuỗi, nội dung"
+    },
+    {
+     "name": "actions",
+     "values": "1–3 nút"
+    },
+    {
+     "name": "header",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "result",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "status",
+     "values": "`none` · `error` · `success` · `warning`"
+    }
+   ],
+   "modifiers": [
+    "fullscreen"
+   ],
+   "states": [
+    "error",
+    "success",
+    "warning"
+   ],
+   "elements": [
+    {
+     "part": "actions",
+     "css": ".ds-dialog__actions",
+     "figmaName": "--dialog / Actions"
+    },
+    {
+     "part": "close",
+     "css": ".ds-dialog__close",
+     "figmaName": "--dialog / Close"
+    },
+    {
+     "part": "confirm",
+     "css": ".ds-dialog__confirm",
+     "figmaName": "--dialog / Confirm"
+    },
+    {
+     "part": "content",
+     "css": ".ds-dialog__content",
+     "figmaName": "--dialog / Content"
+    },
+    {
+     "part": "header",
+     "css": ".ds-dialog__header",
+     "figmaName": "--dialog / Header"
+    },
+    {
+     "part": "headline",
+     "css": ".ds-dialog__headline",
+     "figmaName": "--dialog / Headline"
+    },
+    {
+     "part": "icon",
+     "css": ".ds-dialog__icon",
+     "figmaName": "--dialog / Icon"
+    },
+    {
+     "part": "result",
+     "css": ".ds-dialog__result",
+     "figmaName": "--dialog / Result"
+    },
+    {
+     "part": "result-icon",
+     "css": ".ds-dialog__result-icon",
+     "figmaName": "--dialog / Result Icon"
+    },
+    {
+     "part": "result-text",
+     "css": ".ds-dialog__result-text",
+     "figmaName": "--dialog / Result Text"
+    },
+    {
+     "part": "scrim",
+     "css": ".ds-dialog__scrim",
+     "figmaName": "--dialog / Scrim"
+    }
+   ],
+   "usesComponents": [],
+   "tokens": [
+    "--ds-color-on-error-container",
+    "--ds-color-on-success-container",
+    "--ds-color-on-surface",
+    "--ds-color-on-surface-variant",
+    "--ds-color-on-tertiary-container",
+    "--ds-color-primary",
+    "--ds-color-primary-container",
+    "--ds-color-scrim",
+    "--ds-color-secondary",
+    "--ds-color-success",
+    "--ds-color-success-container",
+    "--ds-color-surface",
+    "--ds-color-surface-container-high",
+    "--ds-dialog-max-width",
+    "--ds-dialog-min-width",
+    "--ds-dialog-padding",
+    "--ds-dialog-radius",
+    "--ds-dialog-result-icon-size",
+    "--ds-elevation-0",
+    "--ds-elevation-3",
+    "--ds-motion-duration-medium-2",
+    "--ds-motion-duration-short-4",
+    "--ds-motion-easing-emphasized-decelerate",
+    "--ds-motion-easing-standard",
+    "--ds-radius-full",
+    "--ds-radius-none",
+    "--ds-scrim-opacity",
+    "--ds-size-icon",
+    "--ds-space-2xl",
+    "--ds-space-3xl",
+    "--ds-space-4xl",
+    "--ds-space-lg",
+    "--ds-space-sm",
+    "--ds-space-xs",
+    "--ds-top-app-bar-height",
+    "--ds-type-body-medium",
+    "--ds-type-body-medium-tracking",
+    "--ds-type-headline-small",
+    "--ds-type-headline-small-tracking",
+    "--ds-type-title-large",
+    "--ds-type-title-large-tracking"
+   ],
+   "params": [
+    "--ds-size-safe-area-bottom"
+   ],
+   "spec": "design/design-system/dialog/spec.md",
+   "css": "design/design-system/dialog/dialog.css",
+   "screens": [
+    "F001-food-ordering/SCR-01",
+    "F001-food-ordering/SCR-03",
+    "F001-food-ordering/SCR-04",
+    "F001-food-ordering/SCR-05",
+    "F001-food-ordering/SCR-07",
+    "F001-food-ordering/SCR-08",
+    "F001-food-ordering/SCR-09",
+    "F001-food-ordering/SCR-10"
+   ]
+  },
+  {
+   "name": "Bottom sheet",
+   "folder": "bottom-sheet",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Bottom Sheet",
+   "summary": "Tấm trượt lên từ đáy chứa nội dung phụ của màn: lựa chọn, form ngắn, giải thích. Component có sẵn trong design system nền, nên spec này chỉ ghi phần dự án dùng; số đo theo nền hiện tại (mục Current Base).",
+   "source": "nền",
+   "composedOf": "",
+   "variantsUsed": "modal, full-height",
+   "properties": [
+    {
+     "name": "variant",
+     "values": "`modal` · `full-height`"
+    },
+    {
+     "name": "scrim",
+     "values": "`true`"
+    },
+    {
+     "name": "handle",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "headline",
+     "values": "chuỗi"
+    },
+    {
+     "name": "content",
+     "values": "nội dung"
+    },
+    {
+     "name": "actions",
+     "values": "`true` · `false`"
+    }
+   ],
+   "modifiers": [
+    "full-height"
+   ],
+   "states": [
+    "disabled",
+    "focus",
+    "hover"
+   ],
+   "elements": [
+    {
+     "part": "actions",
+     "css": ".ds-bottom-sheet__actions",
+     "figmaName": "--bottom-sheet / Actions"
+    },
+    {
+     "part": "content",
+     "css": ".ds-bottom-sheet__content",
+     "figmaName": "--bottom-sheet / Content"
+    },
+    {
+     "part": "handle",
+     "css": ".ds-bottom-sheet__handle",
+     "figmaName": "--bottom-sheet / Handle"
+    },
+    {
+     "part": "headline",
+     "css": ".ds-bottom-sheet__headline",
+     "figmaName": "--bottom-sheet / Headline"
+    },
+    {
+     "part": "scrim",
+     "css": ".ds-bottom-sheet__scrim",
+     "figmaName": "--bottom-sheet / Scrim"
+    }
+   ],
+   "usesComponents": [
+    "text-field"
+   ],
+   "tokens": [
+    "--ds-bottom-sheet-handle-height",
+    "--ds-bottom-sheet-handle-width",
+    "--ds-bottom-sheet-max-width",
+    "--ds-bottom-sheet-radius",
+    "--ds-color-on-surface",
+    "--ds-color-on-surface-variant",
+    "--ds-color-scrim",
+    "--ds-color-surface-container-low",
+    "--ds-elevation-1",
+    "--ds-focus-ring-color",
+    "--ds-focus-ring-width",
+    "--ds-motion-duration-medium-2",
+    "--ds-motion-duration-short-4",
+    "--ds-motion-easing-emphasized-decelerate",
+    "--ds-motion-easing-standard",
+    "--ds-radius-full",
+    "--ds-radius-none",
+    "--ds-radius-sm",
+    "--ds-scrim-opacity",
+    "--ds-space-2xl",
+    "--ds-space-lg",
+    "--ds-space-sm",
+    "--ds-space-xl",
+    "--ds-space-xs",
+    "--ds-state-disabled-container-opacity",
+    "--ds-type-body-large",
+    "--ds-type-body-large-tracking",
+    "--ds-type-title-large",
+    "--ds-type-title-large-tracking"
+   ],
+   "params": [
+    "--ds-size-safe-area-bottom",
+    "--ds-size-safe-area-top"
+   ],
+   "spec": "design/design-system/bottom-sheet/spec.md",
+   "css": "design/design-system/bottom-sheet/bottom-sheet.css",
+   "screens": [
+    "F001-food-ordering/SCR-04",
+    "F001-food-ordering/SCR-05",
+    "F001-food-ordering/SCR-07",
+    "F001-food-ordering/SCR-08",
+    "F001-food-ordering/SCR-09"
+   ]
+  },
+  {
+   "name": "Snackbar",
+   "folder": "snackbar",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Snackbar",
+   "summary": "Thông báo ngắn ở đáy màn, tự ẩn, không chặn thao tác. Component có sẵn trong design system nền, nên spec này chỉ ghi phần dự án dùng; số đo theo nền hiện tại (mục Current Base).",
+   "source": "nền",
+   "composedOf": "",
+   "variantsUsed": "một dòng, hai dòng, có action",
+   "properties": [
+    {
+     "name": "variant",
+     "values": "`single-line` · `two-line`"
+    },
+    {
+     "name": "text",
+     "values": "chuỗi"
+    },
+    {
+     "name": "action",
+     "values": "`none` · `one`"
+    },
+    {
+     "name": "close",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "offset",
+     "values": "độ dài"
+    },
+    {
+     "name": "static",
+     "values": "`true` · `false`"
+    }
+   ],
+   "modifiers": [
+    "static",
+    "two-line"
+   ],
+   "states": [
+    "focus",
+    "hover",
+    "pressed"
+   ],
+   "elements": [
+    {
+     "part": "action",
+     "css": ".ds-snackbar__action",
+     "figmaName": "--snackbar / Action"
+    },
+    {
+     "part": "close",
+     "css": ".ds-snackbar__close",
+     "figmaName": "--snackbar / Close"
+    },
+    {
+     "part": "text",
+     "css": ".ds-snackbar__text",
+     "figmaName": "--snackbar / Text"
+    }
+   ],
+   "usesComponents": [
+    "button"
+   ],
+   "tokens": [
+    "--ds-color-inverse-on-surface",
+    "--ds-color-inverse-primary",
+    "--ds-color-inverse-surface",
+    "--ds-elevation-3",
+    "--ds-focus-ring-width",
+    "--ds-icon-button-radius",
+    "--ds-icon-button-size",
+    "--ds-motion-duration-short-4",
+    "--ds-motion-easing-emphasized-decelerate",
+    "--ds-size-icon",
+    "--ds-snackbar-min-height",
+    "--ds-snackbar-radius",
+    "--ds-space-lg",
+    "--ds-space-sm",
+    "--ds-space-xs",
+    "--ds-state-focus-opacity",
+    "--ds-state-hover-opacity",
+    "--ds-state-pressed-opacity",
+    "--ds-type-body-medium",
+    "--ds-type-body-medium-tracking"
+   ],
+   "params": [
+    "--ds-size-safe-area-bottom",
+    "--ds-snackbar-offset-bottom"
+   ],
+   "spec": "design/design-system/snackbar/spec.md",
+   "css": "design/design-system/snackbar/snackbar.css",
+   "screens": [
+    "F001-food-ordering/SCR-01",
+    "F001-food-ordering/SCR-02",
+    "F001-food-ordering/SCR-03",
+    "F001-food-ordering/SCR-04",
+    "F001-food-ordering/SCR-05",
+    "F001-food-ordering/SCR-07",
+    "F001-food-ordering/SCR-08",
+    "F001-food-ordering/SCR-09",
+    "F001-food-ordering/SCR-10"
+   ]
+  },
+  {
+   "name": "Top app bar",
+   "folder": "top-app-bar",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Top App Bar",
+   "summary": "Thanh đầu màn chứa tiêu đề, nút back hoặc đóng, và hành động của màn. Component có sẵn trong design system nền, nên spec này chỉ ghi phần dự án dùng; số đo theo nền hiện tại (mục Current Base).",
+   "source": "nền",
+   "composedOf": "",
+   "variantsUsed": "small, large; back, đóng; title chạm được",
+   "properties": [
+    {
+     "name": "variant",
+     "values": "`small` · `large`"
+    },
+    {
+     "name": "navigationIcon",
+     "values": "`none` · `back` · `close`"
+    },
+    {
+     "name": "title",
+     "values": "chuỗi"
+    },
+    {
+     "name": "subtitle",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "titleButton",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "actions",
+     "values": "0–3 Icon button"
+    },
+    {
+     "name": "scrolled",
+     "values": "`true` · `false`"
+    }
+   ],
+   "modifiers": [
+    "large"
+   ],
+   "states": [
+    "focus",
+    "hover",
+    "pressed",
+    "scrolled"
+   ],
+   "elements": [
+    {
+     "part": "actions",
+     "css": ".ds-top-app-bar__actions",
+     "figmaName": "--top-app-bar / Actions"
+    },
+    {
+     "part": "icon",
+     "css": ".ds-top-app-bar__icon",
+     "figmaName": "--top-app-bar / Icon"
+    },
+    {
+     "part": "subtitle",
+     "css": ".ds-top-app-bar__subtitle",
+     "figmaName": "--top-app-bar / Subtitle"
+    },
+    {
+     "part": "title",
+     "css": ".ds-top-app-bar__title",
+     "figmaName": "--top-app-bar / Title"
+    },
+    {
+     "part": "title-button",
+     "css": ".ds-top-app-bar__title-button",
+     "figmaName": "--top-app-bar / Title Button"
+    }
+   ],
+   "usesComponents": [
+    "icon-button"
+   ],
+   "tokens": [
+    "--ds-color-on-surface",
+    "--ds-color-on-surface-variant",
+    "--ds-color-surface",
+    "--ds-color-surface-container",
+    "--ds-focus-ring-color",
+    "--ds-focus-ring-width",
+    "--ds-motion-duration-short-2",
+    "--ds-motion-duration-short-4",
+    "--ds-motion-easing-standard",
+    "--ds-radius-full",
+    "--ds-size-icon",
+    "--ds-size-touch-target",
+    "--ds-space-3xl",
+    "--ds-space-md",
+    "--ds-space-sm",
+    "--ds-space-xs",
+    "--ds-state-focus-opacity",
+    "--ds-state-hover-opacity",
+    "--ds-state-pressed-opacity",
+    "--ds-top-app-bar-height",
+    "--ds-top-app-bar-height-large",
+    "--ds-type-body-medium",
+    "--ds-type-body-medium-tracking",
+    "--ds-type-headline-medium",
+    "--ds-type-headline-medium-tracking",
+    "--ds-type-title-large",
+    "--ds-type-title-large-tracking"
+   ],
+   "params": [],
+   "spec": "design/design-system/top-app-bar/spec.md",
+   "css": "design/design-system/top-app-bar/top-app-bar.css",
+   "screens": [
+    "F001-food-ordering/SCR-01",
+    "F001-food-ordering/SCR-02",
+    "F001-food-ordering/SCR-03",
+    "F001-food-ordering/SCR-05",
+    "F001-food-ordering/SCR-06",
+    "F001-food-ordering/SCR-07",
+    "F001-food-ordering/SCR-08",
+    "F001-food-ordering/SCR-09",
+    "F001-food-ordering/SCR-10",
+    "F001-food-ordering/support.html"
+   ]
+  },
+  {
+   "name": "Tabs",
+   "folder": "tabs",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Tabs",
+   "summary": "Chuyển giữa các nhóm nội dung cùng cấp trong một màn. Component có sẵn trong design system nền, nên spec này chỉ ghi phần dự án dùng; số đo theo nền hiện tại (mục Current Base).",
+   "source": "nền",
+   "composedOf": "",
+   "variantsUsed": "primary, scrollable",
+   "properties": [
+    {
+     "name": "variant",
+     "values": "`primary` · `scrollable`"
+    },
+    {
+     "name": "tabs",
+     "values": "`list` (danh sách tab)"
+    },
+    {
+     "name": "hasIcon",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "selected",
+     "values": "`1`…`n` (thứ tự tab đang chọn)"
+    },
+    {
+     "name": "disabled",
+     "values": "`true` · `false` (theo từng tab)"
+    }
+   ],
+   "modifiers": [
+    "scrollable"
+   ],
+   "states": [
+    "disabled",
+    "focus",
+    "hover",
+    "pressed",
+    "selected"
+   ],
+   "elements": [
+    {
+     "part": "icon",
+     "css": ".ds-tabs__icon",
+     "figmaName": "--tabs / Icon"
+    },
+    {
+     "part": "label",
+     "css": ".ds-tabs__label",
+     "figmaName": "--tabs / Label"
+    },
+    {
+     "part": "tab",
+     "css": ".ds-tabs__tab",
+     "figmaName": "--tabs / Tab"
+    }
+   ],
+   "usesComponents": [],
+   "tokens": [
+    "--ds-color-on-surface",
+    "--ds-color-on-surface-variant",
+    "--ds-color-primary",
+    "--ds-color-surface",
+    "--ds-color-surface-variant",
+    "--ds-divider-thickness",
+    "--ds-focus-ring-color",
+    "--ds-focus-ring-width",
+    "--ds-motion-duration-short-2",
+    "--ds-motion-easing-standard",
+    "--ds-radius-none",
+    "--ds-size-icon",
+    "--ds-space-lg",
+    "--ds-space-sm",
+    "--ds-state-disabled-content-opacity",
+    "--ds-state-focus-opacity",
+    "--ds-state-hover-opacity",
+    "--ds-state-pressed-opacity",
+    "--ds-tabs-height",
+    "--ds-tabs-indicator-height",
+    "--ds-type-title-small",
+    "--ds-type-title-small-tracking"
+   ],
+   "params": [],
+   "spec": "design/design-system/tabs/spec.md",
+   "css": "design/design-system/tabs/tabs.css",
+   "screens": [
+    "F001-food-ordering/SCR-03",
+    "F001-food-ordering/SCR-10"
+   ]
+  },
+  {
+   "name": "Progress indicator",
+   "folder": "progress-indicator",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Progress Indicator",
+   "summary": "Báo hệ thống đang xử lý, có hoặc không biết tiến độ. Component có sẵn trong design system nền, nên spec này chỉ ghi phần dự án dùng; số đo theo nền hiện tại (mục Current Base).",
+   "source": "nền",
+   "composedOf": "",
+   "variantsUsed": "linear, circular; determinate, indeterminate",
+   "properties": [
+    {
+     "name": "variant",
+     "values": "`linear` · `circular`"
+    },
+    {
+     "name": "indeterminate",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "value",
+     "values": "0–1"
+    },
+    {
+     "name": "size",
+     "values": "`default` · `small`"
+    }
+   ],
+   "modifiers": [
+    "circular",
+    "linear",
+    "small"
+   ],
+   "states": [
+    "indeterminate"
+   ],
+   "elements": [
+    {
+     "part": "indicator",
+     "css": ".ds-progress-indicator__indicator",
+     "figmaName": "--progress-indicator / Indicator"
+    }
+   ],
+   "usesComponents": [],
+   "tokens": [
+    "--ds-color-primary",
+    "--ds-color-surface-container-highest",
+    "--ds-motion-duration-medium-2",
+    "--ds-motion-easing-standard",
+    "--ds-progress-circular-size",
+    "--ds-progress-circular-stroke",
+    "--ds-progress-linear-height",
+    "--ds-radius-full",
+    "--ds-size-icon"
+   ],
+   "params": [
+    "--ds-progress-circular-stroke-small",
+    "--ds-progress-value"
+   ],
+   "spec": "design/design-system/progress-indicator/spec.md",
+   "css": "design/design-system/progress-indicator/progress-indicator.css",
+   "screens": []
+  },
+  {
+   "name": "Divider",
+   "folder": "divider",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Divider",
+   "summary": "Đường kẻ mảnh tách các nhóm nội dung trong danh sách hoặc giữa các khối. Component có sẵn trong design system nền, nên spec này chỉ ghi phần dự án dùng.",
+   "source": "nền",
+   "composedOf": "",
+   "variantsUsed": "full-width, inset",
+   "properties": [
+    {
+     "name": "variant",
+     "values": "`full-width` · `inset` · `middle-inset` · `vertical`"
+    }
+   ],
+   "modifiers": [
+    "inset",
+    "middle-inset",
+    "vertical"
+   ],
+   "states": [],
+   "elements": [],
+   "usesComponents": [],
+   "tokens": [
+    "--ds-color-outline-variant",
+    "--ds-divider-thickness",
+    "--ds-list-item-padding-x",
+    "--ds-size-icon"
+   ],
+   "params": [],
+   "spec": "design/design-system/divider/spec.md",
+   "css": "design/design-system/divider/divider.css",
+   "screens": []
+  },
+  {
+   "name": "Badge",
+   "folder": "badge",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Badge",
+   "summary": "Dấu nhỏ gắn lên icon để báo có thông tin mới hoặc số lượng (tin nhắn mới, số món). Component có sẵn trong design system nền, nên spec này chỉ ghi phần dự án dùng.",
+   "source": "nền",
+   "composedOf": "",
+   "variantsUsed": "small, large",
+   "properties": [
+    {
+     "name": "size",
+     "values": "`small` · `large`"
+    },
+    {
+     "name": "content",
+     "values": "`empty` (small) · số 1–999 · `999+` (large)"
+    },
+    {
+     "name": "anchor",
+     "values": "`none` · `icon-button`"
+    }
+   ],
+   "modifiers": [
+    "large"
+   ],
+   "states": [],
+   "elements": [],
+   "usesComponents": [
+    "icon-button"
+   ],
+   "tokens": [
+    "--ds-badge-size-large",
+    "--ds-badge-size-small",
+    "--ds-color-error",
+    "--ds-color-on-error",
+    "--ds-radius-full",
+    "--ds-space-2xs",
+    "--ds-space-md",
+    "--ds-space-sm",
+    "--ds-space-xs",
+    "--ds-type-label-small",
+    "--ds-type-label-small-tracking"
+   ],
+   "params": [],
+   "spec": "design/design-system/badge/spec.md",
+   "css": "design/design-system/badge/badge.css",
+   "screens": []
+  },
+  {
+   "name": "Carousel",
+   "folder": "carousel",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Carousel",
+   "summary": "Dải item cuộn ngang để lướt nhanh một nhóm lựa chọn. Component có sẵn trong design system nền, nên spec này chỉ ghi phần dự án dùng; số đo theo nền hiện tại (mục Current Base).",
+   "source": "nền",
+   "composedOf": "",
+   "variantsUsed": "item card, item danh mục",
+   "properties": [
+    {
+     "name": "items",
+     "values": "danh sách"
+    },
+    {
+     "name": "itemType",
+     "values": "`card` · `category`"
+    },
+    {
+     "name": "media",
+     "values": "ảnh"
+    },
+    {
+     "name": "icon",
+     "values": "icon"
+    },
+    {
+     "name": "label` · `supporting",
+     "values": "chuỗi"
+    }
+   ],
+   "modifiers": [],
+   "states": [
+    "focus",
+    "hover",
+    "pressed"
+   ],
+   "elements": [
+    {
+     "part": "icon",
+     "css": ".ds-carousel__icon",
+     "figmaName": "--carousel / Icon"
+    },
+    {
+     "part": "item",
+     "css": ".ds-carousel__item",
+     "figmaName": "--carousel / Item"
+    },
+    {
+     "part": "item--card",
+     "css": ".ds-carousel__item--card",
+     "figmaName": "--carousel / Item  Card"
+    },
+    {
+     "part": "item--category",
+     "css": ".ds-carousel__item--category",
+     "figmaName": "--carousel / Item  Category"
+    },
+    {
+     "part": "label",
+     "css": ".ds-carousel__label",
+     "figmaName": "--carousel / Label"
+    },
+    {
+     "part": "media",
+     "css": ".ds-carousel__media",
+     "figmaName": "--carousel / Media"
+    },
+    {
+     "part": "supporting",
+     "css": ".ds-carousel__supporting",
+     "figmaName": "--carousel / Supporting"
+    }
+   ],
+   "usesComponents": [],
+   "tokens": [
+    "--ds-carousel-category-icon-size",
+    "--ds-carousel-gap",
+    "--ds-carousel-item-radius",
+    "--ds-carousel-item-width-card",
+    "--ds-carousel-item-width-category",
+    "--ds-color-on-secondary-container",
+    "--ds-color-on-surface",
+    "--ds-color-on-surface-variant",
+    "--ds-color-secondary-container",
+    "--ds-color-surface-container-highest",
+    "--ds-color-surface-container-low",
+    "--ds-elevation-1",
+    "--ds-focus-ring-color",
+    "--ds-focus-ring-offset",
+    "--ds-focus-ring-width",
+    "--ds-motion-duration-short-2",
+    "--ds-motion-easing-standard",
+    "--ds-radius-lg",
+    "--ds-radius-md",
+    "--ds-size-icon",
+    "--ds-space-lg",
+    "--ds-space-md",
+    "--ds-space-sm",
+    "--ds-space-xs",
+    "--ds-state-focus-opacity",
+    "--ds-state-hover-opacity",
+    "--ds-state-pressed-opacity",
+    "--ds-type-body-small",
+    "--ds-type-body-small-tracking",
+    "--ds-type-label-medium",
+    "--ds-type-label-medium-tracking",
+    "--ds-type-title-small",
+    "--ds-type-title-small-tracking"
+   ],
+   "params": [],
+   "spec": "design/design-system/carousel/spec.md",
+   "css": "design/design-system/carousel/carousel.css",
+   "screens": [
+    "F001-food-ordering/SCR-01",
+    "F001-food-ordering/SCR-02"
+   ]
+  },
+  {
+   "name": "Banner",
+   "folder": "banner",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Banner",
+   "summary": "Thông báo trạng thái kéo dài, nằm trong nội dung màn (quán đóng cửa, giỏ dưới mức tối thiểu, đơn đang giao, mất mạng). Component custom: design system nền hiện tại không có banner.",
+   "source": "custom",
+   "composedOf": "ghép Card filled + icon + Button text",
+   "variantsUsed": "info, warning, error, success; sticky",
+   "properties": [
+    {
+     "name": "severity",
+     "values": "`neutral` · `info` · `warning` · `error` · `success`"
+    },
+    {
+     "name": "placement",
+     "values": "`inline` · `sticky`"
+    },
+    {
+     "name": "title",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "action",
+     "values": "`true` · `false`"
+    }
+   ],
+   "modifiers": [
+    "error",
+    "info",
+    "sticky",
+    "success",
+    "warning"
+   ],
+   "states": [],
+   "elements": [
+    {
+     "part": "action",
+     "css": ".ds-banner__action",
+     "figmaName": "--banner / Action"
+    },
+    {
+     "part": "body",
+     "css": ".ds-banner__body",
+     "figmaName": "--banner / Body"
+    },
+    {
+     "part": "icon",
+     "css": ".ds-banner__icon",
+     "figmaName": "--banner / Icon"
+    },
+    {
+     "part": "text",
+     "css": ".ds-banner__text",
+     "figmaName": "--banner / Text"
+    },
+    {
+     "part": "title",
+     "css": ".ds-banner__title",
+     "figmaName": "--banner / Title"
+    }
+   ],
+   "usesComponents": [
+    "button"
+   ],
+   "tokens": [
+    "--ds-card-radius",
+    "--ds-color-error-container",
+    "--ds-color-on-error-container",
+    "--ds-color-on-secondary-container",
+    "--ds-color-on-success-container",
+    "--ds-color-on-surface",
+    "--ds-color-on-tertiary-container",
+    "--ds-color-secondary-container",
+    "--ds-color-success-container",
+    "--ds-color-surface-container-high",
+    "--ds-color-tertiary-container",
+    "--ds-radius-none",
+    "--ds-size-icon",
+    "--ds-space-2xs",
+    "--ds-space-lg",
+    "--ds-space-md",
+    "--ds-space-sm",
+    "--ds-type-body-medium",
+    "--ds-type-body-medium-tracking",
+    "--ds-type-title-small",
+    "--ds-type-title-small-tracking"
+   ],
+   "params": [],
+   "spec": "design/design-system/banner/spec.md",
+   "css": "design/design-system/banner/banner.css",
+   "screens": [
+    "F001-food-ordering/SCR-03",
+    "F001-food-ordering/SCR-04",
+    "F001-food-ordering/SCR-05",
+    "F001-food-ordering/SCR-08",
+    "F001-food-ordering/SCR-09",
+    "F001-food-ordering/SCR-10"
+   ]
+  },
+  {
+   "name": "Skeleton",
+   "folder": "skeleton",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Skeleton",
+   "summary": "Khối xám giữ chỗ cho nội dung đang tải, có hiệu ứng ánh sáng chạy ngang. Component custom: design system nền hiện tại chỉ có progress indicator, không có skeleton.",
+   "source": "custom",
+   "composedOf": "token surface container",
+   "variantsUsed": "line, block, circle, image",
+   "properties": [
+    {
+     "name": "shape",
+     "values": "`default` · `line` · `block` · `circle` · `image`"
+    },
+    {
+     "name": "width`, `height` (shape `default`)",
+     "values": "độ dài CSS"
+    },
+    {
+     "name": "length` (line)",
+     "values": "`full` · `medium` · `short`"
+    }
+   ],
+   "modifiers": [
+    "block",
+    "circle",
+    "image",
+    "line",
+    "line-medium",
+    "line-short"
+   ],
+   "states": [
+    "reduced-motion"
+   ],
+   "elements": [],
+   "usesComponents": [],
+   "tokens": [
+    "--ds-color-surface-container-high",
+    "--ds-color-surface-container-highest",
+    "--ds-list-item-avatar-size",
+    "--ds-list-item-image-size",
+    "--ds-motion-easing-linear",
+    "--ds-radius-full",
+    "--ds-radius-md",
+    "--ds-radius-sm",
+    "--ds-radius-xs",
+    "--ds-skeleton-block-height",
+    "--ds-skeleton-shimmer-duration",
+    "--ds-space-xs",
+    "--ds-type-body-medium-size"
+   ],
+   "params": [
+    "--ds-skeleton-height",
+    "--ds-skeleton-width"
+   ],
+   "spec": "design/design-system/skeleton/spec.md",
+   "css": "design/design-system/skeleton/skeleton.css",
+   "screens": []
+  },
+  {
+   "name": "Empty state",
+   "folder": "empty-state",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Empty State",
+   "summary": "Khối thay cho nội dung khi danh sách rỗng hoặc tải không được: nói vì sao trống và việc làm tiếp. Component custom: design system nền không có empty state.",
+   "source": "custom",
+   "composedOf": "ghép icon + chữ + Button text",
+   "variantsUsed": "neutral, error, illustration",
+   "properties": [
+    {
+     "name": "media",
+     "values": "`icon` · `illustration`"
+    },
+    {
+     "name": "tone",
+     "values": "`neutral` · `error`"
+    },
+    {
+     "name": "density",
+     "values": "`default` · `compact`"
+    }
+   ],
+   "modifiers": [
+    "compact",
+    "error",
+    "illustration"
+   ],
+   "states": [],
+   "elements": [
+    {
+     "part": "action",
+     "css": ".ds-empty-state__action",
+     "figmaName": "--empty-state / Action"
+    },
+    {
+     "part": "media",
+     "css": ".ds-empty-state__media",
+     "figmaName": "--empty-state / Media"
+    },
+    {
+     "part": "text",
+     "css": ".ds-empty-state__text",
+     "figmaName": "--empty-state / Text"
+    },
+    {
+     "part": "title",
+     "css": ".ds-empty-state__title",
+     "figmaName": "--empty-state / Title"
+    }
+   ],
+   "usesComponents": [],
+   "tokens": [
+    "--ds-color-error-container",
+    "--ds-color-on-error-container",
+    "--ds-color-on-surface",
+    "--ds-color-on-surface-variant",
+    "--ds-color-surface-container-high",
+    "--ds-empty-state-icon-size",
+    "--ds-empty-state-illustration-height",
+    "--ds-empty-state-illustration-width",
+    "--ds-empty-state-media-size",
+    "--ds-empty-state-text-max-width",
+    "--ds-radius-full",
+    "--ds-radius-none",
+    "--ds-space-2xl",
+    "--ds-space-3xl",
+    "--ds-space-4xl",
+    "--ds-space-lg",
+    "--ds-space-sm",
+    "--ds-type-body-medium",
+    "--ds-type-body-medium-tracking",
+    "--ds-type-title-medium",
+    "--ds-type-title-medium-tracking"
+   ],
+   "params": [],
+   "spec": "design/design-system/empty-state/spec.md",
+   "css": "design/design-system/empty-state/empty-state.css",
+   "screens": [
+    "F001-food-ordering/SCR-01",
+    "F001-food-ordering/SCR-02",
+    "F001-food-ordering/SCR-03",
+    "F001-food-ordering/SCR-10"
+   ]
+  },
+  {
+   "name": "Bottom action bar",
+   "folder": "bottom-action-bar",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Bottom Action Bar",
+   "summary": "Thanh dính đáy màn, chứa hành động chính của màn và, khi cần, lý do nút chính không bấm được. Component custom: design system nền không có thanh nào chứa nút chính dạng chữ ở đáy màn.",
+   "source": "custom",
+   "composedOf": "ghép Button; gần Bottom app bar",
+   "variantsUsed": "default, actions, floating; fixed; reason",
+   "properties": [
+    {
+     "name": "variant",
+     "values": "`default` · `actions` · `floating`"
+    },
+    {
+     "name": "fixed",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "reason",
+     "values": "`true` · `false`"
+    }
+   ],
+   "modifiers": [
+    "actions",
+    "fixed",
+    "floating"
+   ],
+   "states": [],
+   "elements": [
+    {
+     "part": "reason",
+     "css": ".ds-bottom-action-bar__reason",
+     "figmaName": "--bottom-action-bar / Reason"
+    }
+   ],
+   "usesComponents": [
+    "button"
+   ],
+   "tokens": [
+    "--ds-color-error",
+    "--ds-color-on-surface",
+    "--ds-color-surface-container",
+    "--ds-size-touch-target",
+    "--ds-space-lg",
+    "--ds-space-md",
+    "--ds-space-sm",
+    "--ds-type-body-small",
+    "--ds-type-body-small-tracking"
+   ],
+   "params": [
+    "--ds-size-safe-area-bottom"
+   ],
+   "spec": "design/design-system/bottom-action-bar/spec.md",
+   "css": "design/design-system/bottom-action-bar/bottom-action-bar.css",
+   "screens": [
+    "F001-food-ordering/SCR-01",
+    "F001-food-ordering/SCR-03",
+    "F001-food-ordering/SCR-05",
+    "F001-food-ordering/SCR-06",
+    "F001-food-ordering/SCR-07",
+    "F001-food-ordering/SCR-08",
+    "F001-food-ordering/SCR-09",
+    "F001-food-ordering/SCR-10"
+   ]
+  },
+  {
+   "name": "Quantity stepper",
+   "folder": "quantity-stepper",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Quantity Stepper",
+   "summary": "Bộ tăng giảm số lượng của một mục: nút −, số lượng, nút +. Component custom: design system nền không có stepper số lượng.",
+   "source": "custom",
+   "composedOf": "ghép Icon button outlined",
+   "variantsUsed": "default, large; nút xoá ở mức thấp nhất; min/max disabled",
+   "properties": [
+    {
+     "name": "size",
+     "values": "`default` · `large`"
+    },
+    {
+     "name": "atMin",
+     "values": "`remove` · `disabled`"
+    },
+    {
+     "name": "atMax",
+     "values": "`disabled`"
+    }
+   ],
+   "modifiers": [
+    "large"
+   ],
+   "states": [
+    "disabled",
+    "focus",
+    "hover",
+    "pressed"
+   ],
+   "elements": [
+    {
+     "part": "button",
+     "css": ".ds-quantity-stepper__button",
+     "figmaName": "--quantity-stepper / Button"
+    },
+    {
+     "part": "button--remove",
+     "css": ".ds-quantity-stepper__button--remove",
+     "figmaName": "--quantity-stepper / Button  Remove"
+    },
+    {
+     "part": "icon",
+     "css": ".ds-quantity-stepper__icon",
+     "figmaName": "--quantity-stepper / Icon"
+    },
+    {
+     "part": "value",
+     "css": ".ds-quantity-stepper__value",
+     "figmaName": "--quantity-stepper / Value"
+    }
+   ],
+   "usesComponents": [],
+   "tokens": [
+    "--ds-color-error",
+    "--ds-color-on-surface",
+    "--ds-color-on-surface-variant",
+    "--ds-color-outline-variant",
+    "--ds-focus-ring-color",
+    "--ds-focus-ring-offset",
+    "--ds-focus-ring-width",
+    "--ds-icon-button-icon-size",
+    "--ds-icon-button-outline-width",
+    "--ds-icon-button-radius",
+    "--ds-icon-button-size",
+    "--ds-motion-duration-short-2",
+    "--ds-motion-easing-standard",
+    "--ds-size-icon",
+    "--ds-size-icon-sm",
+    "--ds-size-touch-target",
+    "--ds-space-3xl",
+    "--ds-space-xs",
+    "--ds-state-disabled-container-opacity",
+    "--ds-state-disabled-content-opacity",
+    "--ds-state-focus-opacity",
+    "--ds-state-hover-opacity",
+    "--ds-state-pressed-opacity",
+    "--ds-type-title-medium",
+    "--ds-type-title-medium-tracking",
+    "--ds-type-title-small",
+    "--ds-type-title-small-tracking"
+   ],
+   "params": [],
+   "spec": "design/design-system/quantity-stepper/spec.md",
+   "css": "design/design-system/quantity-stepper/quantity-stepper.css",
+   "screens": [
+    "F001-food-ordering/SCR-03",
+    "F001-food-ordering/SCR-04",
+    "F001-food-ordering/SCR-05",
+    "F001-food-ordering/SCR-09"
+   ]
+  },
+  {
+   "name": "Map",
+   "folder": "map",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Map",
+   "summary": "Khung bản đồ để chọn một vị trí (ghim giữa) hoặc theo dõi các điểm trên bản đồ (marker). Component custom: design system nền không có bản đồ; trong app thật bản đồ là SDK bên ngoài, prototype dùng ảnh tĩnh.",
+   "source": "custom",
+   "composedOf": "khung ảnh + ghim + marker",
+   "variantsUsed": "draggable, compact; marker",
+   "properties": [
+    {
+     "name": "size",
+     "values": "`default` · `compact`"
+    },
+    {
+     "name": "draggable",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "marker",
+     "values": "`origin` · `moving` · `destination`"
+    }
+   ],
+   "modifiers": [
+    "compact",
+    "draggable"
+   ],
+   "states": [
+    "pressed"
+   ],
+   "elements": [
+    {
+     "part": "area",
+     "css": ".ds-map__area",
+     "figmaName": "--map / Area"
+    },
+    {
+     "part": "caption",
+     "css": ".ds-map__caption",
+     "figmaName": "--map / Caption"
+    },
+    {
+     "part": "image",
+     "css": ".ds-map__image",
+     "figmaName": "--map / Image"
+    },
+    {
+     "part": "marker",
+     "css": ".ds-map__marker",
+     "figmaName": "--map / Marker"
+    },
+    {
+     "part": "marker--destination",
+     "css": ".ds-map__marker--destination",
+     "figmaName": "--map / Marker  Destination"
+    },
+    {
+     "part": "marker--moving",
+     "css": ".ds-map__marker--moving",
+     "figmaName": "--map / Marker  Moving"
+    },
+    {
+     "part": "marker-icon",
+     "css": ".ds-map__marker-icon",
+     "figmaName": "--map / Marker Icon"
+    },
+    {
+     "part": "pin",
+     "css": ".ds-map__pin",
+     "figmaName": "--map / Pin"
+    },
+    {
+     "part": "pin-icon",
+     "css": ".ds-map__pin-icon",
+     "figmaName": "--map / Pin Icon"
+    },
+    {
+     "part": "street",
+     "css": ".ds-map__street",
+     "figmaName": "--map / Street"
+    }
+   ],
+   "usesComponents": [],
+   "tokens": [
+    "--ds-color-error",
+    "--ds-color-on-error",
+    "--ds-color-on-primary",
+    "--ds-color-on-surface",
+    "--ds-color-on-surface-variant",
+    "--ds-color-primary",
+    "--ds-color-surface",
+    "--ds-color-surface-container-high",
+    "--ds-color-surface-container-highest",
+    "--ds-elevation-2",
+    "--ds-radius-full",
+    "--ds-size-icon-sm",
+    "--ds-space-lg",
+    "--ds-space-md",
+    "--ds-space-xs",
+    "--ds-type-body-medium",
+    "--ds-type-body-medium-tracking",
+    "--ds-type-title-medium",
+    "--ds-type-title-medium-tracking"
+   ],
+   "params": [
+    "--ds-map-marker-x",
+    "--ds-map-marker-y"
+   ],
+   "spec": "design/design-system/map/spec.md",
+   "css": "design/design-system/map/map.css",
+   "screens": [
+    "F001-food-ordering/SCR-06"
+   ]
+  },
+  {
+   "name": "Photo upload",
+   "folder": "photo-upload",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Photo Upload",
+   "summary": "Lưới ô ảnh để đính kèm ảnh vào một form: ảnh đã chọn có nút xoá, ô thêm mở nguồn ảnh, ô trống báo số ảnh còn thêm được. Component custom: design system nền không có component tải ảnh.",
+   "source": "custom",
+   "composedOf": "ghép Icon button + dáng Card outlined",
+   "variantsUsed": "tuỳ chọn, bắt buộc (error)",
+   "properties": [
+    {
+     "name": "count` · `max",
+     "values": "số"
+    },
+    {
+     "name": "error",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "disabled",
+     "values": "`true` · `false`"
+    }
+   ],
+   "modifiers": [],
+   "states": [
+    "disabled",
+    "error",
+    "focus",
+    "hover",
+    "pressed"
+   ],
+   "elements": [
+    {
+     "part": "add",
+     "css": ".ds-photo-upload__add",
+     "figmaName": "--photo-upload / Add"
+    },
+    {
+     "part": "add-icon",
+     "css": ".ds-photo-upload__add-icon",
+     "figmaName": "--photo-upload / Add Icon"
+    },
+    {
+     "part": "cell",
+     "css": ".ds-photo-upload__cell",
+     "figmaName": "--photo-upload / Cell"
+    },
+    {
+     "part": "remove",
+     "css": ".ds-photo-upload__remove",
+     "figmaName": "--photo-upload / Remove"
+    },
+    {
+     "part": "remove-icon",
+     "css": ".ds-photo-upload__remove-icon",
+     "figmaName": "--photo-upload / Remove Icon"
+    },
+    {
+     "part": "slot",
+     "css": ".ds-photo-upload__slot",
+     "figmaName": "--photo-upload / Slot"
+    },
+    {
+     "part": "support",
+     "css": ".ds-photo-upload__support",
+     "figmaName": "--photo-upload / Support"
+    }
+   ],
+   "usesComponents": [],
+   "tokens": [
+    "--ds-card-outline-width",
+    "--ds-color-error",
+    "--ds-color-inverse-on-surface",
+    "--ds-color-on-surface",
+    "--ds-color-on-surface-variant",
+    "--ds-color-outline",
+    "--ds-color-outline-variant",
+    "--ds-color-primary",
+    "--ds-color-scrim",
+    "--ds-color-surface-container-high",
+    "--ds-focus-ring-color",
+    "--ds-focus-ring-offset",
+    "--ds-focus-ring-width",
+    "--ds-motion-duration-short-2",
+    "--ds-motion-easing-standard",
+    "--ds-radius-full",
+    "--ds-radius-sm",
+    "--ds-size-icon",
+    "--ds-size-icon-sm",
+    "--ds-space-2xs",
+    "--ds-space-lg",
+    "--ds-space-sm",
+    "--ds-space-xs",
+    "--ds-state-disabled-container-opacity",
+    "--ds-state-disabled-content-opacity",
+    "--ds-state-focus-opacity",
+    "--ds-state-hover-opacity",
+    "--ds-state-pressed-opacity",
+    "--ds-type-body-small",
+    "--ds-type-body-small-tracking",
+    "--ds-type-label-medium",
+    "--ds-type-label-medium-tracking"
+   ],
+   "params": [],
+   "spec": "design/design-system/photo-upload/spec.md",
+   "css": "design/design-system/photo-upload/photo-upload.css",
+   "screens": [
+    "F001-food-ordering/SCR-08",
+    "F001-food-ordering/SCR-09"
+   ]
+  },
+  {
+   "name": "Progress stepper",
+   "folder": "progress-stepper",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Progress Stepper",
+   "summary": "Thanh tiến trình theo mốc của một quy trình nhiều giai đoạn, đi một chiều. Component custom: design system nền không có stepper tiến trình.",
+   "source": "custom",
+   "composedOf": "icon + nhãn, đường như Progress indicator",
+   "variantsUsed": "complete, current, error",
+   "properties": [
+    {
+     "name": "steps",
+     "values": "3–5 mốc"
+    },
+    {
+     "name": "current",
+     "values": "chỉ số mốc · `done`"
+    },
+    {
+     "name": "error",
+     "values": "chỉ số mốc bị dừng"
+    }
+   ],
+   "modifiers": [],
+   "states": [
+    "complete",
+    "current",
+    "error"
+   ],
+   "elements": [
+    {
+     "part": "label",
+     "css": ".ds-progress-stepper__label",
+     "figmaName": "--progress-stepper / Label"
+    },
+    {
+     "part": "marker",
+     "css": ".ds-progress-stepper__marker",
+     "figmaName": "--progress-stepper / Marker"
+    },
+    {
+     "part": "step",
+     "css": ".ds-progress-stepper__step",
+     "figmaName": "--progress-stepper / Step"
+    }
+   ],
+   "usesComponents": [],
+   "tokens": [
+    "--ds-color-error",
+    "--ds-color-error-container",
+    "--ds-color-on-error-container",
+    "--ds-color-on-primary",
+    "--ds-color-on-primary-container",
+    "--ds-color-on-surface",
+    "--ds-color-on-surface-variant",
+    "--ds-color-primary",
+    "--ds-color-primary-container",
+    "--ds-color-surface-container-highest",
+    "--ds-progress-linear-height",
+    "--ds-radius-full",
+    "--ds-size-icon-sm",
+    "--ds-space-lg",
+    "--ds-space-sm",
+    "--ds-space-xs",
+    "--ds-state-focus-opacity",
+    "--ds-type-label-large",
+    "--ds-type-label-large-tracking",
+    "--ds-type-label-medium",
+    "--ds-type-label-medium-tracking"
+   ],
+   "params": [],
+   "spec": "design/design-system/progress-stepper/spec.md",
+   "css": "design/design-system/progress-stepper/progress-stepper.css",
+   "screens": [
+    "F001-food-ordering/SCR-07"
+   ]
+  },
+  {
+   "name": "Rating",
+   "folder": "rating",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Rating",
+   "summary": "Chấm điểm 1–5 sao cho quán, tài xế; hoặc hiện điểm đã chấm. Component custom: design system nền không có rating.",
+   "source": "custom",
+   "composedOf": "ghép Icon button toggle × 5",
+   "variantsUsed": "md, sm, readonly",
+   "properties": [
+    {
+     "name": "value",
+     "values": "0–5"
+    },
+    {
+     "name": "size",
+     "values": "`md` · `sm`"
+    },
+    {
+     "name": "readonly",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "disabled",
+     "values": "`true` · `false`"
+    }
+   ],
+   "modifiers": [
+    "readonly",
+    "sm"
+   ],
+   "states": [
+    "disabled",
+    "focus",
+    "hover",
+    "pressed",
+    "selected"
+   ],
+   "elements": [
+    {
+     "part": "star",
+     "css": ".ds-rating__star",
+     "figmaName": "--rating / Star"
+    },
+    {
+     "part": "value",
+     "css": ".ds-rating__value",
+     "figmaName": "--rating / Value"
+    }
+   ],
+   "usesComponents": [],
+   "tokens": [
+    "--ds-color-on-surface",
+    "--ds-color-outline-variant",
+    "--ds-color-rating",
+    "--ds-focus-ring-color",
+    "--ds-focus-ring-offset",
+    "--ds-focus-ring-width",
+    "--ds-icon-button-radius",
+    "--ds-icon-button-size",
+    "--ds-motion-duration-short-2",
+    "--ds-motion-easing-standard",
+    "--ds-rating-star-size",
+    "--ds-rating-star-size-sm",
+    "--ds-size-icon-sm",
+    "--ds-size-touch-target",
+    "--ds-space-2xs",
+    "--ds-space-xs",
+    "--ds-state-disabled-content-opacity",
+    "--ds-state-focus-opacity",
+    "--ds-state-hover-opacity",
+    "--ds-state-pressed-opacity",
+    "--ds-type-label-large",
+    "--ds-type-label-large-size",
+    "--ds-type-label-large-tracking"
+   ],
+   "params": [],
+   "spec": "design/design-system/rating/spec.md",
+   "css": "design/design-system/rating/rating.css",
+   "screens": [
+    "F001-food-ordering/SCR-08",
+    "F001-food-ordering/SCR-10"
+   ]
+  },
+  {
+   "name": "Tag",
+   "folder": "tag",
+   "tier": "base",
+   "status": "beta",
+   "figmaName": "Tag",
+   "summary": "Nhãn nhỏ không bấm được, gắn trạng thái lên một mục (món \"Hết món\", \"Đổi giá\"; đơn \"Đang giao\", \"Đã huỷ\"). Component custom: design system nền không có tag; chip của nền là phần tử bấm được.",
+   "source": "custom",
+   "composedOf": "typescale label + màu container",
+   "variantsUsed": "neutral, info, success, warning, error",
+   "properties": [
+    {
+     "name": "tone",
+     "values": "`neutral` · `info` · `success` · `warning` · `error`"
+    },
+    {
+     "name": "size",
+     "values": "`default` · `sm`"
+    },
+    {
+     "name": "icon",
+     "values": "`true` · `false`"
+    }
+   ],
+   "modifiers": [
+    "error",
+    "info",
+    "sm",
+    "success",
+    "warning"
+   ],
+   "states": [],
+   "elements": [
+    {
+     "part": "icon",
+     "css": ".ds-tag__icon",
+     "figmaName": "--tag / Icon"
+    }
+   ],
+   "usesComponents": [],
+   "tokens": [
+    "--ds-color-error-container",
+    "--ds-color-on-error-container",
+    "--ds-color-on-primary-container",
+    "--ds-color-on-success-container",
+    "--ds-color-on-surface-variant",
+    "--ds-color-on-tertiary-container",
+    "--ds-color-primary-container",
+    "--ds-color-success-container",
+    "--ds-color-surface-container-high",
+    "--ds-color-tertiary-container",
+    "--ds-radius-xs",
+    "--ds-space-sm",
+    "--ds-space-xs",
+    "--ds-type-label-medium",
+    "--ds-type-label-medium-line-height",
+    "--ds-type-label-medium-size",
+    "--ds-type-label-medium-tracking",
+    "--ds-type-label-small",
+    "--ds-type-label-small-line-height",
+    "--ds-type-label-small-size",
+    "--ds-type-label-small-tracking"
+   ],
+   "params": [],
+   "spec": "design/design-system/tag/spec.md",
+   "css": "design/design-system/tag/tag.css",
+   "screens": []
+  },
+  {
+   "name": "Order summary",
+   "folder": "order-summary",
+   "tier": "snowflake",
+   "status": "beta",
+   "figmaName": "Order Summary",
+   "summary": "Phần tóm tắt đơn đặt trong thanh đáy màn: dòng tổng thanh toán nằm trên nút Đặt đơn, và nút giỏ hàng nổi báo số món cùng tổng tiền. Item riêng của sản phẩm: không dùng riêng, luôn nằm trong [Bottom action bar](../../design-system/bottom-action-bar/spec.md) của core.",
+   "source": "custom",
+   "composedOf": "đặt trong Bottom action bar; ghép Button, Skeleton",
+   "variantsUsed": "total (loading); cart (default, hover, focus, pressed)",
+   "properties": [
+    {
+     "name": "totalLoading",
+     "values": "`true` · `false`"
+    },
+    {
+     "name": "hasIcon",
+     "values": "`true` · `false`"
+    }
+   ],
+   "modifiers": [],
+   "states": [
+    "focus",
+    "hover",
+    "loading",
+    "pressed"
+   ],
+   "elements": [
+    {
+     "part": "cart",
+     "css": ".ds-order-summary__cart",
+     "figmaName": "--order-summary / Cart"
+    },
+    {
+     "part": "cart-icon",
+     "css": ".ds-order-summary__cart-icon",
+     "figmaName": "--order-summary / Cart Icon"
+    },
+    {
+     "part": "cart-label",
+     "css": ".ds-order-summary__cart-label",
+     "figmaName": "--order-summary / Cart Label"
+    },
+    {
+     "part": "cart-value",
+     "css": ".ds-order-summary__cart-value",
+     "figmaName": "--order-summary / Cart Value"
+    },
+    {
+     "part": "count",
+     "css": ".ds-order-summary__count",
+     "figmaName": "--order-summary / Count"
+    },
+    {
+     "part": "total",
+     "css": ".ds-order-summary__total",
+     "figmaName": "--order-summary / Total"
+    },
+    {
+     "part": "total-label",
+     "css": ".ds-order-summary__total-label",
+     "figmaName": "--order-summary / Total Label"
+    },
+    {
+     "part": "total-value",
+     "css": ".ds-order-summary__total-value",
+     "figmaName": "--order-summary / Total Value"
+    }
+   ],
+   "usesComponents": [
+    "skeleton"
+   ],
+   "tokens": [
+    "--ds-color-on-primary",
+    "--ds-color-on-surface-variant",
+    "--ds-color-primary",
+    "--ds-elevation-2",
+    "--ds-focus-ring-color",
+    "--ds-focus-ring-offset",
+    "--ds-focus-ring-width",
+    "--ds-motion-duration-short-2",
+    "--ds-motion-easing-standard",
+    "--ds-radius-full",
+    "--ds-radius-lg",
+    "--ds-size-icon",
+    "--ds-size-touch-target",
+    "--ds-space-md",
+    "--ds-space-sm",
+    "--ds-space-xl",
+    "--ds-space-xs",
+    "--ds-state-focus-opacity",
+    "--ds-state-hover-opacity",
+    "--ds-state-pressed-opacity",
+    "--ds-type-body-large",
+    "--ds-type-body-large-tracking",
+    "--ds-type-label-large",
+    "--ds-type-label-large-tracking",
+    "--ds-type-label-medium",
+    "--ds-type-label-medium-tracking",
+    "--ds-type-title-large",
+    "--ds-type-title-large-size",
+    "--ds-type-title-large-tracking",
+    "--ds-type-title-medium",
+    "--ds-type-title-medium-tracking"
+   ],
+   "params": [],
+   "spec": "design/snowflake/order-summary/spec.md",
+   "css": "design/snowflake/order-summary/order-summary.css",
+   "screens": [
+    "F001-food-ordering/SCR-01",
+    "F001-food-ordering/SCR-03",
+    "F001-food-ordering/SCR-05"
+   ]
+  }
+ ]
+}

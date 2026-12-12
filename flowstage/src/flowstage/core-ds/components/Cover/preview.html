@@ -1,0 +1,39 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:var(--bg-canvas)}
+.cv{position:relative;width:960px;height:288px;overflow:hidden;background:var(--bg-canvas)}
+.cv svg{position:absolute;inset:0}
+.accent{fill:var(--accent-default)}
+.raised{fill:var(--bg-surface-raised)}
+.track{fill:var(--bg-track)}
+.blk{rx:var(--radius-lg)}
+.on-accent{fill:var(--text-on-accent)}
+.pill{rx:16px}
+.txt{position:absolute;left:48px;bottom:40px;max-width:440px}
+.name{font-family:var(--font-sans);font-size:120px;font-weight:700;letter-spacing:-0.04em;line-height:.92;color:var(--text-primary);margin:0}
+.tag{font-family:var(--font-sans);font-size:14px;font-weight:400;color:var(--text-secondary);margin:16px 0 0}
+</style></head><body>
+<div class="cv">
+<svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+<!--
+blocks: accent-default slab 296×288 bleeding right, bg-surface-raised 176×136 and bg-track 176×136 (radius-lg) — the monochrome trio: ink, raised, track
+arrangement: two stacked satellites left of one tall slab, gap space-2 (8px)
+pattern: control pills (size-control-sm 32px, rx = 16) — "every control is a pill"
+steps/radii: gap space-2, row pitch 48 = size-control-sm + space-4, pill rx 16, blocks radius-lg
+-->
+<rect class="accent blk" x="672" y="0" width="320" height="288"/>
+<rect class="raised blk" x="488" y="0" width="176" height="140"/>
+<rect class="track blk" x="488" y="148" width="176" height="140"/>
+<rect class="on-accent pill" x="704" y="40" width="160" height="32"/>
+<rect class="on-accent pill" x="752" y="88" width="176" height="32" opacity=".35"/>
+<rect class="on-accent pill" x="704" y="136" width="112" height="32"/>
+<rect class="on-accent pill" x="800" y="184" width="128" height="32" opacity=".35"/>
+<rect class="on-accent pill" x="704" y="232" width="96" height="32"/>
+<rect class="accent pill" x="504" y="40" width="128" height="32"/>
+<rect class="accent pill" x="536" y="88" width="96" height="32" opacity=".45"/>
+<rect class="accent pill" x="504" y="196" width="112" height="32" opacity=".45"/>
+</svg>
+<div class="txt"><p class="name">Core</p><p class="tag">A monochrome design system for internal tools — every control a pill.</p></div>
+</div>
+</body></html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCR-09 Báo sự cố · 2food prototype</title>
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/button/button.css">
+<link rel="stylesheet" href="../../../../design-system/text-field/text-field.css">
+<link rel="stylesheet" href="../../../../design-system/snackbar/snackbar.css">
+<link rel="stylesheet" href="../../../../design-system/dialog/dialog.css">
+<link rel="stylesheet" href="../../../../design-system/bottom-sheet/bottom-sheet.css">
+<link rel="stylesheet" href="../../../../design-system/chip/chip.css">
+<link rel="stylesheet" href="../../../../design-system/switch/switch.css">
+<link rel="stylesheet" href="../../../../design-system/checkbox/checkbox.css">
+<link rel="stylesheet" href="../../../../design-system/radio-button/radio-button.css">
+<link rel="stylesheet" href="../../../../design-system/quantity-stepper/quantity-stepper.css">
+<link rel="stylesheet" href="../../../../design-system/icon-button/icon-button.css">
+<link rel="stylesheet" href="../../../../design-system/skeleton/skeleton.css">
+<link rel="stylesheet" href="../../../../design-system/tag/tag.css">
+<link rel="stylesheet" href="../../../../design-system/top-app-bar/top-app-bar.css">
+<link rel="stylesheet" href="../../../../design-system/list-item/list-item.css">
+<link rel="stylesheet" href="../../../../design-system/banner/banner.css">
+<link rel="stylesheet" href="../../../../design-system/bottom-action-bar/bottom-action-bar.css">
+<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="../assets/cancel-rate-report.css">
+</head>
+<body data-step="cancel-rate-report" data-screen="SCR-09"
+  data-states="scr-09/type-select scr-09/item-issue scr-09/not-received scr-09/failed-delivery scr-09/prefilled scr-09/photo-source-sheet scr-09/missing-type scr-09/missing-items scr-09/missing-photo scr-09/submitting scr-09/upload-error scr-09/result-refunded scr-09/result-pending scr-09/expired">
+<div class="screen" id="app"></div>
+<script src="../../../../../planning/_generated/code-index/F001-food-ordering.js"></script>
+<script src="../../../../_shared/sample-data/sample-data.js"></script>
+<script src="../data/cancel-rate-report.js"></script>
+<script src="../assets/logic/common.js"></script>
+<script src="../assets/logic/cancel-rate-report.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/bridge.js"></script>
+<script>
+(function () {
+  var D = P.data, L = P.L, esc = P.esc, money = L.money, num = L.number;
+  var m = null;
+  var timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function stopTimers() { timers.forEach(clearTimeout); timers = []; }
+  function newKey() { return "k-" + Math.random().toString(36).slice(2, 10); }
+  var BACK_DEFAULT = "scr-10-order-history.html";
+  var TMP = "Câu tạm: SRS, PRD không có câu này. Giả định, xem Open Questions của spec";
+
+  /* State ID → cách mở thẳng: scenario + thao tác dựng sẵn (spec mục Sample Data) */
+  var STATES = {
+    "scr-09/type-select": { scenario: "issue-validate" },
+    "scr-09/item-issue": { scenario: "issue-auto", then: function () { chooseType("Thiếu món"); } },
+    "scr-09/not-received": { scenario: "issue-not-received", then: function () { chooseType(L.NOT_RECEIVED); } },
+    "scr-09/failed-delivery": { scenario: "issue-failed-delivery" },
+    "scr-09/prefilled": { scenario: "issue-auto", prefill: "Thiếu món" },
+    "scr-09/photo-source-sheet": { scenario: "issue-auto", then: function () { chooseType("Thiếu món"); toggleItem(1); openPhoto(); } },
+    "scr-09/missing-type": { scenario: "issue-validate", then: function () { submit(true); } },
+    "scr-09/missing-items": { scenario: "issue-validate", then: function () { chooseType("Thiếu món"); submit(true); } },
+    "scr-09/missing-photo": { scenario: "issue-validate", then: function () { chooseType("Thiếu món"); toggleItem(1); submit(true); } },
+    "scr-09/submitting": { scenario: "issue-auto", then: function () { fill(); submit(false, 4000); } },
+    "scr-09/upload-error": { scenario: "issue-upload-fail", direct: true, then: function () { fill(); submit(true); } },
+    "scr-09/result-refunded": { scenario: "issue-auto", direct: true, then: function () { fill(); submit(true); } },
+    "scr-09/result-pending": { scenario: "issue-over", direct: true, then: function () { fill(); submit(true); } },
+    "scr-09/expired": { scenario: "issue-expired-submit", direct: true, then: function () { fill(); submit(true); } }
+  };
+  var SCENARIOS = ["happy", "issue-auto", "issue-whole", "issue-over", "issue-history", "issue-flagged", "issue-not-received",
+    "issue-failed-delivery", "issue-validate", "issue-upload-fail", "issue-expired-submit"];
+
+  /* ---------- Model ---------- */
+  function orderOf(key) {
+    var o = P.clone(D.orders[key]);
+    var over = (P.session()["crr:orders"] || {})[key];
+    if (over) Object.keys(over).forEach(function (k) { o[k] = over[k]; });
+    o.key = key;
+    o.lineList = P.sd.lines(D.lineSets[o.lines]);
+    o.total = L.lineTotal(o.lineList, D.fees);
+    o.storeInfo = P.sd.storeRef(D[o.store || "store"]);
+    return o;
+  }
+  function freshModel(name, orderKey, prefillType) {
+    var s = P.scenario(name);
+    var o = orderOf(orderKey || s.order);
+    m = {
+      scenario: s.name, s: s, order: o, account: P.clone(D.accounts[s.account]),
+      types: L.issueTypesFor(o.status), type: null, affected: o.lineList.map(function () { return 0; }), photos: 0, desc: "",
+      prefilled: false, error: null, view: null, overlay: null, toast: null, busy: false, direct: false,
+      key: newKey(), attempts: 0, uploadUsed: false
+    };
+    if (o.status === "GIAO_THAT_BAI") m.type = L.NOT_RECEIVED; // chỉ loại này, chọn sẵn (giả định)
+    if (prefillType && m.types.indexOf(prefillType) >= 0) { m.type = prefillType; m.prefilled = true; }
+    m.view = typeView();
+    return m;
+  }
+  function typeView() {
+    if (!m.type) return "scr-09/type-select";
+    if (m.type === L.NOT_RECEIVED) return m.order.status === "GIAO_THAT_BAI" ? "scr-09/failed-delivery" : "scr-09/not-received";
+    return m.prefilled ? "scr-09/prefilled" : "scr-09/item-issue";
+  }
+  function needsItems() { return L.issueNeedsItems(m.type); }
+  function amount() { return L.refundAmount(m.type, m.order.lineList, m.affected, D.fees); }
+  function anyItem() { return m.affected.some(function (q) { return q > 0; }); }
+
+  /* ---------- Vẽ ---------- */
+  function typeList() {
+    var failed = m.order.status === "GIAO_THAT_BAI";
+    var h = '<div class="section-title" data-src="SCR-09#1 BR-40">Loại sự cố</div><div data-ds="list-item radio-button">';
+    m.types.forEach(function (t) {
+      var on = m.type === t;
+      var sub = t === "Chất lượng món" ? '<span class="ds-list-item__supporting" data-src="BR-40">hỏng, có dị vật</span>' : "";
+      h += failed
+        ? '<button class="ds-list-item" data-act="type" data-t="' + esc(t) + '" data-src="SCR-09#1 BR-40 S4.4:GIAO_THAT_BAI" data-note="Giả định: đơn giao thất bại chỉ có loại này, chọn sẵn"><span class="ds-list-item__control"><span class="ds-radio-button' + (on ? " is-selected" : "") + '"></span></span><span class="ds-list-item__content"><span class="ds-list-item__headline">' + esc(t) + "</span>" + sub + "</span></button>"
+        : '<button class="ds-list-item" data-act="type" data-t="' + esc(t) + '" data-src="SCR-09#1 BR-40 UC-09#B2"><span class="ds-list-item__control"><span class="ds-radio-button' + (on ? " is-selected" : "") + '"></span></span><span class="ds-list-item__content"><span class="ds-list-item__headline">' + esc(t) + "</span>" + sub + "</span></button>";
+    });
+    h += "</div>";
+    if (m.error === "type") h += '<div class="inline-error" data-src="SCR-09#1 SCR-09#6">⚠ <span data-src="none" data-note="' + TMP + ' (Open Questions: Nút Gửi của màn báo sự cố)">Vui lòng chọn loại sự cố</span></div>';
+    return h;
+  }
+  function itemList() {
+    var h = '<div class="divider" style="margin-top:8px"></div><div class="section-title" data-src="SCR-09#2 BR-40 PRD:US13.1/AC01">Món bị ảnh hưởng</div>';
+    m.order.lineList.forEach(function (l, i) {
+      var q = m.affected[i];
+      var opts = (l.options || []).map(function (o) { return o.name; }).join(", ");
+      h += '<div class="issue-line">' +
+        '<button class="ds-checkbox" role="checkbox" data-src="SCR-09#2 BR-40 UC-09#B3" data-act="item" data-i="' + i + '" aria-checked="' + String(!!q) + '" aria-label="' + esc(l.name) + '"></button>' +
+        '<span class="avatar dish-thumb" style="background:' + l.color + '">' + esc(l.name.charAt(0)) + P.imgTag(l.image, l.name) + "</span>" +
+        '<div class="info"><div class="name">' + esc(l.name) + "</div><div class=\"meta\">" + esc(opts ? opts + " · " : "") + "× " + l.qty + "</div></div>" +
+        '<div class="ds-quantity-stepper" data-ds="quantity-stepper">' +
+        '<button class="ds-quantity-stepper__button" data-act="dec" data-i="' + i + '" data-src="SCR-09#2 BR-41 UC-09#B4" aria-label="Giảm"' + (q > 0 ? "" : " disabled") + ">" + P.icon("remove", "sm") + "</button>" +
+        '<span class="ds-quantity-stepper__value">' + q + "</span>" +
+        '<button class="ds-quantity-stepper__button" data-act="inc" data-i="' + i + '" data-src="SCR-09#2 BR-41 UC-09#B4" aria-label="Tăng"' + (q < l.qty ? "" : " disabled") + ">" + P.icon("add", "sm") + "</button></div></div>";
+    });
+    if (m.error === "items") h += '<div class="inline-error" data-src="SCR-09#2 SCR-09#6">⚠ <span data-src="none" data-note="' + TMP + ' (Open Questions: Nút Gửi của màn báo sự cố)">Vui lòng chọn món bị ảnh hưởng</span></div>';
+    return h;
+  }
+  function photoBlock() {
+    var h = '<div class="section-title" data-src="SCR-09#3 BR-40"><span data-src="none" data-note="' + TMP + ' (OQ-I: nhãn bắt buộc của ô ảnh)">Ảnh (bắt buộc, 1–3 ảnh)</span></div>';
+    h += '<div class="photo-grid" data-ds="photo-upload">';
+    for (var i = 0; i < m.photos; i++) h += '<div class="photo-cell"><img src="../assets/photo-sample.svg" alt="Ảnh ' + (i + 1) + '"><button class="del" data-act="photo-del" data-src="SCR-09#3" aria-label="Xoá ảnh">×</button></div>';
+    if (m.photos < L.ISSUE_PHOTO_MAX) h += '<button class="photo-add" data-act="photo-add" data-src="SCR-09#3 BR-40" aria-label="Thêm ảnh">+</button>';
+    for (var j = m.photos + 1; j < L.ISSUE_PHOTO_MAX; j++) h += '<div class="photo-slot"></div>';
+    h += "</div>";
+    if (m.error === "photo") h += '<div class="inline-error" data-src="UC-09#E2 SCR-09#3">⚠ <span>Vui lòng chụp ít nhất 1 ảnh</span></div>';
+    return h;
+  }
+  function amountCard() {
+    if (m.type === L.NOT_RECEIVED) {
+      return '<div class="ds-banner ds-banner--info" data-src="SCR-09#5 BR-41 UC-09#A2 PRD:US13.2/AC01" data-ds="banner"><div class="ds-banner__body"><span class="ds-banner__text" data-src="none" data-note="' + TMP + ' (OQ-H: số tiền với Không nhận được đơn)">Nếu được duyệt, bạn sẽ được hoàn <b>' + money(m.order.total) + "</b> vào ví. Bộ phận hỗ trợ sẽ xem xét yêu cầu của bạn.</span></div></div>";
+    }
+    if (!anyItem()) return ""; // chưa chọn món thì ẩn (giả định)
+    return '<div class="ds-banner ds-banner--info" data-src="SCR-09#5 BR-41 UC-09#B4 PRD:US13.1/AC02" data-ds="banner"><div class="ds-banner__body"><div class="ds-banner__text">Bạn sẽ được hoàn <span class="amount">' + num(amount()) + " ₫</span> vào ví</div></div></div>";
+  }
+  function resultHtml() {
+    if (m.view === "scr-09/result-refunded") {
+      return '<div class="ds-dialog ds-dialog--fullscreen" role="dialog" data-ds="dialog"><div class="fs-body"><div class="fs-ic">✓</div>' +
+        '<div class="fs-text" data-src="SCR-09#7 MSG-33 UC-09#B7 UC-09#B8 BR-42 PRD:US13.1/AC03 S4.4:DA_HOAN_TIEN" data-msg="MSG-33">' + esc(P.msg("MSG-33", { "số tiền": num(m.result.amount) }).text) + "</div></div>" +
+        '<div class="ds-dialog__actions"><button class="ds-button ds-button--filled ds-button--block" data-act="close-result" data-src="none" data-note="' + TMP + ' (OQ-K: nút đóng của MSG-33)" data-ds="button">Đóng</button></div></div>';
+    }
+    if (m.view === "scr-09/result-pending") {
+      return '<div class="ds-dialog ds-dialog--fullscreen" role="dialog" data-ds="dialog"><div class="fs-body"><div class="fs-ic wait">⏱</div>' +
+        '<div class="fs-text" data-src="SCR-09#7 MSG-34 UC-09#A1 BR-42 PRD:US13.1/AC03 S4.4:CHO_DUYET" data-msg="MSG-34">' + esc(P.msg("MSG-34").text) + "</div></div>" +
+        '<div class="ds-dialog__actions"><button class="ds-button ds-button--filled ds-button--block" data-act="close-result" data-src="none" data-note="' + TMP + ' (OQ-K: nút đóng của MSG-34)" data-ds="button">Đóng</button></div></div>';
+    }
+    return "";
+  }
+  function photoSheet() {
+    return '<div class="ds-bottom-sheet__scrim" data-act="close-overlay" data-src="SCR-09#3" role="button" aria-label="Đóng"></div>' +
+      '<div class="ds-bottom-sheet" data-ds="bottom-sheet"><button class="ds-bottom-sheet__handle" data-act="close-overlay" data-src="SCR-09#3" aria-label="Đóng"></button>' +
+      '<div class="ds-bottom-sheet__headline" data-src="none" data-note="' + TMP + ' (OQ-I: chọn nguồn ảnh)">Thêm ảnh</div>' +
+      '<button class="ds-list-item" data-act="pick-photo" data-src="none" data-note="' + TMP + ' (OQ-I). Giả lập: thêm ảnh mẫu" data-ds="list-item">Chụp ảnh</button>' +
+      '<button class="ds-list-item" data-act="pick-photo" data-src="none" data-note="' + TMP + ' (OQ-I). Giả lập: thêm ảnh mẫu" data-ds="list-item">Chọn từ thư viện</button></div>';
+  }
+  function expiredDialog() {
+    var key = "đánh giá: 7 ngày / báo sự cố: 2 giờ";
+    var v = {}; v[key] = "báo sự cố: 2 giờ";
+    return '<div class="ds-dialog__scrim"></div><div class="ds-dialog" role="dialog" data-ds="dialog">' +
+      '<div class="ds-dialog__content" data-src="MSG-32 UC-09#E1 BR-40" data-msg="MSG-32">' + esc(P.msg("MSG-32", v).text) + "</div>" +
+      '<div class="ds-dialog__actions"><button class="ds-button ds-button--text" data-act="close-expired" data-src="none" data-note="' + TMP + ' (OQ-K: nút đóng của MSG-32)" data-ds="button">Đóng</button></div></div>';
+  }
+  function render() {
+    var h = P.statusBar();
+    h += '<div class="ds-top-app-bar" data-ds="top-app-bar"><button class="ds-icon-button" data-act="back" data-src="SCR-09" data-note="Giả định: back về màn đã mở báo sự cố, không gửi" aria-label="Quay lại">' + P.icon("back") + "</button>" +
+      '<div class="ds-top-app-bar__title" data-src="SCR-09 UC-09 UC-09#B2">Báo sự cố</div></div>';
+    h += '<div class="screen-body" id="body"' + (m.busy ? ' style="pointer-events:none;opacity:.7"' : "") + ">";
+    h += typeList();
+    if (needsItems()) { h += itemList(); h += photoBlock(); }
+    h += '<div class="ds-text-field" style="margin-top:16px" data-ds="text-field"><textarea id="desc" rows="3" maxlength="' + L.ISSUE_DESC_MAX + '" data-src="SCR-09#4 BR-40">' + esc(m.desc) + '</textarea><label>Mô tả</label>' +
+      '<div class="ds-text-field__supporting"><span></span><span id="desc-count">' + m.desc.length + "/" + L.ISSUE_DESC_MAX + "</span></div></div>";
+    h += amountCard();
+    h += '<div style="height:24px"></div></div>';
+    h += '<div class="ds-bottom-action-bar ds-bottom-action-bar--actions" data-ds="bottom-action-bar">';
+    h += m.busy
+      ? '<button class="ds-button ds-button--filled ds-button--block" disabled data-src="SCR-09#6 UC-09#B5 UC-09#B6 S4.4:DA_GUI" data-note="Giả định: nút loading, form khoá khi đang gửi" aria-label="Đang gửi" data-ds="button"><span class="spinner"></span></button>'
+      : '<button class="ds-button ds-button--filled ds-button--block" data-act="send" data-src="SCR-09#6 UC-09#B5" data-note="Giả định: nút luôn bấm được, thiếu thông tin thì báo lỗi inline (Open Questions: Nút Gửi của màn báo sự cố)" data-ds="button">Gửi</button>';
+    h += "</div>";
+    h += '<div class="layer" id="overlay">';
+    if (m.overlay === "scr-09/photo-source-sheet") h += photoSheet();
+    if (m.overlay === "scr-09/expired") h += expiredDialog();
+    h += resultHtml();
+    if (m.toast === "MSG-36") h += '<div class="ds-snackbar" data-ds="snackbar"><span class="ds-snackbar__text" data-src="MSG-36 UC-09#E3" data-msg="MSG-36">' + esc(P.msg("MSG-36").text) + "</span></div>";
+    h += "</div>";
+    var body = document.getElementById("body");
+    var scroll = body ? body.scrollTop : 0;
+    document.getElementById("app").innerHTML = h;
+    document.getElementById("body").scrollTop = scroll;
+    P.setState(m.overlay || m.view);
+    updateTools();
+    P.rendered();
+  }
+
+  /* ---------- Hành vi ---------- */
+  function clearError() { if (m.error) { m.error = null; } }
+  function chooseType(t) {
+    if (m.types.indexOf(t) < 0) return;
+    if (m.type !== t) m.prefilled = false;
+    m.type = t; clearError();
+    m.view = typeView();
+    render();
+  }
+  function afterFix() { clearError(); if (/missing-/.test(m.view) || m.view === "scr-09/upload-error") m.view = typeView(); }
+  function toggleItem(i) {
+    m.affected[i] = m.affected[i] > 0 ? 0 : 1; // tick → số lượng 1 (giả định)
+    if (m.error === "items" && anyItem()) afterFix();
+    render();
+  }
+  function step(i, d) {
+    var l = m.order.lineList[i];
+    m.affected[i] = L.clampAffected(m.affected[i] + d, l.qty); // "−" ở 1 → bỏ tick (giả định)
+    if (m.error === "items" && anyItem()) afterFix();
+    render();
+  }
+  function openPhoto() { if (m.photos >= L.ISSUE_PHOTO_MAX) return; m.overlay = "scr-09/photo-source-sheet"; render(); }
+  function pickPhoto() {
+    m.photos++; m.overlay = null;
+    if (m.error === "photo") afterFix();
+    P.log("Thêm ảnh mẫu (" + m.photos + "/3)");
+    render();
+  }
+  function fill() {
+    if (m.s.issueType) { m.type = m.s.issueType; m.prefilled = false; }
+    if (m.s.affected) m.affected = m.s.affected.slice();
+    if (m.s.photos) m.photos = m.s.photos;
+    m.view = typeView();
+    render();
+  }
+  /* Thứ tự kiểm khi bấm Gửi: loại → món → ảnh; qua hết thì gọi IssueCreate */
+  function submit(fast, hold) {
+    if (m.busy) return;
+    var err = L.issueFormError({ type: m.type, affected: m.affected, photos: m.photos });
+    if (err) {
+      m.error = err;
+      m.view = err === "type" ? "scr-09/missing-type" : err === "items" ? "scr-09/missing-items" : "scr-09/missing-photo";
+      render(); return;
+    }
+    stopTimers();
+    m.busy = true; m.toast = null; m.attempts++; m.view = "scr-09/submitting";
+    P.log("IssueCreate lần " + m.attempts + " · " + m.type + " · idempotency key " + m.key);
+    render();
+    later(respond, hold || (fast ? 0 : 1500));
+  }
+  function remember(patch) {
+    var all = P.session()["crr:orders"] || {};
+    var cur = all[m.order.key] || {};
+    Object.keys(patch).forEach(function (k) { cur[k] = patch[k]; });
+    all[m.order.key] = cur;
+    P.session({ "crr:orders": all, "crr:openDetail": m.order.key });
+  }
+  function respond() {
+    m.busy = false;
+    if (m.s.issue === "upload-fail" && !m.uploadUsed) {
+      m.uploadUsed = true; m.view = "scr-09/upload-error"; m.toast = "MSG-36";
+      P.log("Lỗi mạng khi tải ảnh: giữ ảnh, món, mô tả; gửi lại dùng cùng key " + m.key);
+      render();
+      later(function () { m.toast = null; render(); }, 4000);
+      return;
+    }
+    if (L.issueExpired(m.order, D.now)) {
+      m.overlay = "scr-09/expired"; m.view = typeView();
+      P.log("IssueCreate từ chối: quá 2 giờ hoặc đơn đã có yêu cầu");
+      render(); return;
+    }
+    var amt = amount();
+    var status = L.issueResult({ type: m.type, amount: amt, approved30d: m.account.approved30d, flagged: m.account.flagged });
+    var items = needsItems() ? m.order.lineList.map(function (l, i) { return m.affected[i] ? l.name + " × " + m.affected[i] : null; }).filter(Boolean).join(", ") : "";
+    m.result = { status: status, type: m.type, amount: amt, items: items };
+    remember({ issue: status === "DA_HOAN_TIEN" ? { status: status, type: m.type, amount: amt, refunded: amt, items: items } : { status: status, type: m.type, amount: amt, items: items } });
+    P.log("IssueCreate → " + status + " · " + money(amt) + " (sự cố duyệt 30 ngày: " + m.account.approved30d + (m.account.flagged ? ", gắn cờ" : "") + ")");
+    m.view = status === "DA_HOAN_TIEN" ? "scr-09/result-refunded" : "scr-09/result-pending";
+    render();
+  }
+  function leave() { stopTimers(); P.go(P.backTarget(BACK_DEFAULT)); }
+
+  document.getElementById("app").addEventListener("click", function (ev) {
+    var el = ev.target.closest("[data-act]");
+    if (!el || el.disabled || m.busy) return;
+    var act = el.getAttribute("data-act"), i = +el.getAttribute("data-i");
+    switch (act) {
+      case "back": leave(); break;
+      case "type": chooseType(el.getAttribute("data-t")); break;
+      case "item": toggleItem(i); break;
+      case "inc": step(i, 1); break;
+      case "dec": step(i, -1); break;
+      case "photo-add": openPhoto(); break;
+      case "photo-del": m.photos = Math.max(0, m.photos - 1); render(); break;
+      case "pick-photo": pickPhoto(); break;
+      case "close-overlay": m.overlay = null; render(); break;
+      case "send": submit(false); break;
+      case "close-result": if (m.direct) { m.view = typeView(); render(); } else leave(); break;
+      case "close-expired": m.overlay = null; render(); if (!m.direct) leave(); break;
+    }
+  });
+  document.getElementById("app").addEventListener("input", function (ev) {
+    var t = ev.target;
+    if (t.id === "desc") { m.desc = t.value.slice(0, L.ISSUE_DESC_MAX); document.getElementById("desc-count").textContent = m.desc.length + "/" + L.ISSUE_DESC_MAX; }
+  });
+
+  /* ---------- Công cụ giả lập ---------- */
+  function updateTools() {
+    P.tools("sim", { title: "Giả lập", items: [{ note: "Đồng hồ cố định " + D.now.replace("T", " ") + ". Idempotency key: " + m.key + " · đã gửi " + m.attempts + " lần" }] });
+  }
+  function enterState(id) {
+    var def = STATES[id];
+    if (!def) return;
+    stopTimers();
+    freshModel(def.scenario, null, def.prefill);
+    m.direct = !!def.direct;
+    P.setScenario(m.scenario);
+    render();
+    if (def.then) def.then();
+  }
+  function startScenario(name, orderKey, type) {
+    stopTimers();
+    freshModel(name, orderKey, type);
+    P.setScenario(m.scenario);
+    render();
+  }
+  function onHash(p) {
+    if (p.state && STATES[p.state]) enterState(p.state);
+    else if (p.scenario) startScenario(p.scenario, p.order, p.type);
+  }
+  var params = P.params();
+  P.currentScenario = params.scenario || "issue-auto";
+  P.init({
+    title: "SCR-09 Báo sự cố",
+    scenarios: SCENARIOS,
+    onHash: onHash
+  });
+  if (params.state && STATES[params.state]) enterState(params.state);
+  else startScenario(P.currentScenario, params.order && D.orders[params.order] ? params.order : null, params.type);
+})();
+</script>
+</body>
+</html>

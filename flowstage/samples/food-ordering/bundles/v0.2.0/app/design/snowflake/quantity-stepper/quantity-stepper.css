@@ -1,0 +1,46 @@
+/* Quantity stepper (custom) · design system 2food · spec: spec.md
+   Nút − · số lượng · nút +. Nút dựa trên Icon button outlined (token --ds-icon-button-*).
+   Chỉ dùng token --ds-* khai trong ../tokens/tokens.css. */
+.ds-quantity-stepper { display: inline-flex; align-items: center; gap: var(--ds-space-xs); flex: none; }
+.ds-quantity-stepper__value {
+  min-width: var(--ds-size-icon); text-align: center;
+  font: var(--ds-type-title-small); letter-spacing: var(--ds-type-title-small-tracking); color: var(--ds-color-on-surface);
+}
+.ds-quantity-stepper__button {
+  position: relative; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 32px; height: 32px; margin: var(--ds-space-xs); padding: 0;
+  border: 0; border-radius: var(--ds-icon-button-radius);
+  background: transparent; color: var(--ds-color-on-surface-variant); cursor: pointer;
+  box-shadow: inset 0 0 0 var(--ds-icon-button-outline-width) var(--ds-color-outline-variant);
+}
+/* Vùng chạm 48 dù nút vẽ 32 */
+.ds-quantity-stepper__button::after {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: var(--ds-size-touch-target); height: var(--ds-size-touch-target);
+  transform: translate(-50%, -50%);
+}
+.ds-quantity-stepper__button::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: currentColor; opacity: 0; pointer-events: none;
+  transition: opacity var(--ds-motion-duration-short-2) var(--ds-motion-easing-standard);
+}
+.ds-quantity-stepper__button:hover::before, .ds-quantity-stepper__button.is-hover::before { opacity: var(--ds-state-hover-opacity); }
+.ds-quantity-stepper__button:focus-visible::before, .ds-quantity-stepper__button.is-focus::before { opacity: var(--ds-state-focus-opacity); }
+.ds-quantity-stepper__button:active::before, .ds-quantity-stepper__button.is-pressed::before { opacity: var(--ds-state-pressed-opacity); }
+.ds-quantity-stepper__button:focus-visible, .ds-quantity-stepper__button.is-focus {
+  outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring-color); outline-offset: var(--ds-focus-ring-offset);
+}
+.ds-quantity-stepper__icon { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); fill: currentColor; }
+/* Ở 1 trong giỏ: nút − thành nút xoá (icon thùng rác, màu error) */
+.ds-quantity-stepper__button--remove { color: var(--ds-color-error); }
+.ds-quantity-stepper__button:disabled, .ds-quantity-stepper__button[aria-disabled="true"], .ds-quantity-stepper__button.is-disabled {
+  cursor: default;
+  color: color-mix(in srgb, var(--ds-color-on-surface) calc(var(--ds-state-disabled-content-opacity) * 100%), transparent);
+  box-shadow: inset 0 0 0 var(--ds-icon-button-outline-width) color-mix(in srgb, var(--ds-color-on-surface) calc(var(--ds-state-disabled-container-opacity) * 100%), transparent);
+}
+.ds-quantity-stepper__button:disabled::before, .ds-quantity-stepper__button[aria-disabled="true"]::before, .ds-quantity-stepper__button.is-disabled::before { opacity: 0; }
+/* Cỡ lớn trong option sheet: nút 40 */
+.ds-quantity-stepper--large .ds-quantity-stepper__button { width: var(--ds-icon-button-size); height: var(--ds-icon-button-size); }
+.ds-quantity-stepper--large .ds-quantity-stepper__icon { width: var(--ds-icon-button-icon-size); height: var(--ds-icon-button-icon-size); }
+.ds-quantity-stepper--large .ds-quantity-stepper__value { font: var(--ds-type-title-medium); letter-spacing: var(--ds-type-title-medium-tracking); min-width: var(--ds-space-3xl); }

@@ -1,0 +1,92 @@
+/* Prototype F001 · layout của màn và component chưa chuyển sang class ds-* của design system.
+   Token --ds-* nạp từ design-system/tokens/tokens.css (màn nạp file đó trước app.css).
+   Không chứa device frame, status bar, công cụ, chế độ Xem nguồn: các thứ đó do khung xem bên ngoài vẽ. */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--ds-color-surface-dim); color: var(--ds-color-on-surface); font: var(--ds-type-body-medium); }
+button, input, textarea { font: inherit; color: inherit; }
+a { color: inherit; }
+
+/* ---------- Khung màn ----------
+   Màn chiếm trọn viewport, rộng tối đa 440 px (viewport iPhone 18 Pro Max), căn giữa khi cửa sổ rộng hơn.
+   Safe area: lấy của thiết bị; khung máy bên ngoài gán lại hai biến này. */
+:root { --ds-size-safe-area-top: env(safe-area-inset-top, 0px); --ds-size-safe-area-bottom: env(safe-area-inset-bottom, 0px); }
+/* Snackbar nằm trên thanh đáy: cách mép dưới màn 126 px + safe area */
+.screen { --ds-snackbar-offset-bottom: 126px; }
+.screen { position: relative; height: 100%; max-width: 440px; margin: 0 auto; overflow: hidden; display: flex; flex-direction: column;
+  background: var(--ds-color-surface); color: var(--ds-color-on-surface); }
+.safe-area-top { height: var(--ds-size-safe-area-top); flex: none; }
+.screen-body { flex: 1; overflow-y: auto; overflow-x: hidden; position: relative; }
+.screen > .screen-body:last-child { padding-bottom: var(--ds-size-safe-area-bottom); }
+/* Ẩn scrollbar mọi vùng cuộn trong màn; vẫn cuộn được bằng chuột, touch */
+.screen, .screen * { scrollbar-width: none; -ms-overflow-style: none; }
+.screen ::-webkit-scrollbar, .screen::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.layer { position: absolute; inset: 0; pointer-events: none; }
+.layer > * { pointer-events: auto; }
+
+/* ---------- Ảnh từ thư viện data mẫu (P.imgTag) ----------
+   Ảnh phủ kín khung chứa, cắt theo khung (object-fit: cover), bo góc theo khung; khung đặt position: relative,
+   giữ màu nền + chữ cái đầu làm ô giữ chỗ khi món không có ảnh. Khung ảnh món vuông 1:1. */
+.sd-frame { position: relative; }
+.sd-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+
+/* ---------- Component (chưa chuyển sang class ds-* của design system) ---------- */
+.icon { width: 24px; height: 24px; fill: currentColor; flex: none; display: inline-block; vertical-align: middle; }
+.icon.sm { width: 18px; height: 18px; }
+
+
+.spinner { width: 20px; height: 20px; border: 3px solid currentColor; border-right-color: transparent; border-radius: var(--ds-radius-full); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+
+/* List item (component: .ds-list-item): ô trống bắt buộc tô đỏ cả headline khi có overline; DS chỉ tô headline đứng một mình */
+.ds-list-item.is-error .ds-list-item__headline { color: var(--ds-color-error); }
+.avatar { position: relative; width: 56px; height: 56px; border-radius: var(--ds-radius-sm); display: flex; align-items: center; justify-content: center; font: var(--ds-type-title-medium); color: color-mix(in srgb, var(--ds-color-scrim) 55%, transparent); flex: none; }
+.divider { height: 1px; background: var(--ds-color-outline-variant); margin: 0 16px; }
+.section-title { font: var(--ds-type-title-small); color: var(--ds-color-on-surface-variant); padding: 16px 16px 4px; }
+
+.ds-text-field { margin: var(--ds-space-md) var(--ds-space-lg) var(--ds-space-xs); }
+
+/* Lề của ô tìm đứng riêng một hàng (component: .ds-search--bar) */
+.search-inset { margin: 8px 16px; }
+
+.checkbox-row { display: flex; align-items: center; gap: 12px; padding: 8px 16px; cursor: pointer; }
+
+/* Khoảng cách của hàng chip trong màn (component: .ds-chip-set) */
+.chip-set { padding: 4px 16px 8px; }
+
+/* Khoảng cách giữa các tag trong dòng (component: .ds-tag) */
+.label-tag { margin-right: 4px; }
+
+.inline-error { color: var(--ds-color-error); font: var(--ds-type-body-small); padding: 4px 16px 8px; display: flex; gap: 6px; align-items: flex-start; }
+
+.scrim { position: absolute; inset: 0; background: color-mix(in srgb, var(--ds-color-scrim) calc(var(--ds-scrim-opacity) * 100%), transparent); }
+.ds-bottom-sheet .ds-text-field { --ds-text-field-container-color: var(--ds-color-surface-container-low); }
+
+
+
+.cart-line { display: flex; gap: 12px; padding: 12px 16px; align-items: flex-start; }
+.cart-line .info { flex: 1; min-width: 0; cursor: pointer; }
+.cart-line .name { font: var(--ds-type-body-large); }
+.cart-line .meta { font: var(--ds-type-body-medium); color: var(--ds-color-on-surface-variant); }
+.cart-line .price { font: var(--ds-type-title-small); margin-top: 4px; }
+.cart-line .price s { color: var(--ds-color-on-surface-variant); font-weight: 400; margin-right: 6px; }
+.cart-line.out .info, .cart-line.out .avatar { opacity: .45; }
+.fee-row { display: flex; align-items: center; padding: 2px 8px 2px 16px; min-height: 40px; }
+.fee-row .f-name { flex: 1; font: var(--ds-type-body-large); display: flex; align-items: center; gap: 2px; }
+.fee-row .f-val { font: var(--ds-type-body-large); padding-right: 8px; }
+.fee-row.neg .f-val { color: var(--ds-color-success); }
+
+.map { height: 260px; position: relative; overflow: hidden; background: var(--ds-color-surface-container-high); cursor: grab; touch-action: none; }
+.map img { position: absolute; width: 760px; height: 560px; left: -185px; top: -150px; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.map .pin { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%); color: var(--ds-color-error); pointer-events: none; }
+.map .pin .icon { width: 44px; height: 44px; }
+.map-caption { padding: 12px 16px 4px; }
+.map-caption .street { font: var(--ds-type-title-medium); }
+.map-caption .ward { font: var(--ds-type-body-medium); color: var(--ds-color-on-surface-variant); }
+
+
+.stub { padding: 32px 24px; text-align: center; }
+.stub .stub-name { font: var(--ds-type-headline-small); margin: 24px 0 8px; }
+.stub .stub-tag { display: inline-block; padding: 4px 12px; border-radius: 8px; background: #FFE8CC; color: #A33F00; font: var(--ds-type-label-large); margin-bottom: 24px; }

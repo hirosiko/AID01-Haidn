@@ -1,0 +1,71 @@
+/* Prototype OS · Wireflow: màn của một use case xếp theo bước; nhánh nằm dưới hàng Main flow.
+   Bố cục theo mục Wireflow Layout của handoff-conventions.md. Nạp sau os-ui.css và viewer.css. Class riêng mang tiền tố wf-. */
+.wf { display: grid; grid-template-columns: 280px minmax(0, 1fr); grid-template-rows: var(--pv-top-h) minmax(0, 1fr); gap: 12px; padding: 12px; height: 100vh; }
+.wf-title { display: flex; align-items: center; gap: 6px; font-weight: 600; white-space: nowrap; }
+.wf-legend { display: flex; gap: 16px; margin: 0 auto; font-size: var(--text-xs); color: var(--muted-foreground); white-space: nowrap; }
+.wf-legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Danh sách use case, nhóm theo Stage */
+.wf-stage { display: block; padding: 6px 8px; margin-top: 10px; border-radius: var(--radius-md); text-decoration: none; color: var(--muted-foreground); font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.wf-stage:first-child { margin-top: 0; }
+.wf-stage:hover { background: var(--accent); }
+.wf-stage.cur { color: var(--foreground); }
+.wf-uc { display: block; padding: 7px 8px; border-radius: var(--radius-md); text-decoration: none; color: var(--foreground); }
+.wf-uc:hover { background: var(--accent); }
+.wf-uc.cur { background: var(--primary); color: var(--primary-foreground); }
+.wf-uc-name { display: block; font-weight: 500; line-height: 1.35; }
+.wf-uc-meta { display: block; font-size: 11px; color: var(--muted-foreground); margin-top: 1px; }
+.wf-uc.cur .wf-uc-meta { color: color-mix(in oklch, var(--primary-foreground) 70%, transparent); }
+
+/* Vùng wireflow: canvas zoom và pan được; .wf-canvas mang transform */
+.wf-board { position: relative; overflow: hidden; min-width: 0; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.wf-board.panning { cursor: grabbing; }
+.wf-board.panning .wf-thumb { pointer-events: none; }
+.wf-canvas { position: absolute; left: 0; top: 0; width: max-content; transform-origin: 0 0; will-change: transform; }
+.wf-zoom { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 2px; padding: 4px; z-index: 5; cursor: default; }
+.wf-zoom-pct { min-width: 48px; font-family: var(--font-mono); }
+.wf-head { margin-bottom: 20px; }
+/* Cụm của một use case trên canvas của Stage */
+.wf-sec { padding: 24px 28px 28px; margin-bottom: 48px; border-radius: 16px; background: color-mix(in oklch, var(--card, #fff) 60%, transparent); border: 1px solid var(--border); width: max-content; min-width: 100%; }
+.wf-sec-h h2 { font-size: 16px; font-weight: 600; line-height: 1.3; }
+.wf-sec-h p { font-size: var(--text-xs); color: var(--muted-foreground); margin: 2px 0 18px; }
+/* Tên màn phía trên device, như tên frame của Figma */
+.wf-name { display: block; font: 11px/1.4 var(--font-mono); color: var(--muted-foreground); margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wf-thumb:hover .wf-name { color: var(--foreground); }
+.wf-head h1 { font-size: 18px; font-weight: 600; line-height: 1.3; }
+.wf-head p { font-size: var(--text-xs); color: var(--muted-foreground); margin-top: 2px; }
+.wf-row-h { display: flex; align-items: center; gap: 6px; font-size: var(--text-xs); font-weight: 600; margin: 28px 0 12px; }
+.wf-row-h:first-of-type { margin-top: 0; }
+.wf-row { display: flex; align-items: flex-start; gap: 0; width: max-content; }
+
+/* Ô của một bước hoặc một nhánh: chỉ có màn trong device frame; nội dung bước nằm ở tooltip */
+.wf-cell { width: 150px; flex: none; }
+.wf-cell.hl .pv-device, .wf-cell.hl .wf-empty { box-shadow: 0 0 0 2px #46464A, 0 0 0 14px color-mix(in oklch, var(--pv-main) 45%, transparent); }
+.wf-row.branch { gap: 28px; }
+.wf-arrow { flex: none; width: 44px; height: 22px; margin-top: 168px; display: flex; align-items: center; justify-content: center; color: var(--muted-foreground); font-size: 18px; }
+
+/* Màn của một state: iframe của chính file màn, mở ở đúng state, nằm trong device frame của prototype viewer thu nhỏ */
+.wf-thumb { display: block; width: 150px; text-decoration: none; color: inherit; margin-top: 16px; }
+.wf-thumb:first-of-type { margin-top: 0; }
+.wf-frame { --pv-scale: .3233; display: block; position: relative; width: 150px; height: 317px; }
+.wf-frame .pv-device { display: block; box-shadow: 0 0 0 2px #46464A; }
+.wf-frame .pv-frame { pointer-events: none; }
+.wf-thumb:hover .pv-device, .wf-thumb:focus-visible .pv-device { box-shadow: 0 0 0 2px #46464A, 0 0 0 12px color-mix(in oklch, var(--ring) 45%, transparent); }
+.wf-moved { position: absolute; right: -3px; top: -3px; width: 10px; height: 10px; border-radius: 50%; background: var(--os-warning); border: 2px solid var(--card, #fff); z-index: 4; }
+.wf-empty { display: flex; align-items: center; justify-content: center; width: 150px; height: 317px; border: 1.5px dashed var(--border); border-radius: 22px; font-size: var(--text-xs); color: var(--muted-foreground); text-align: center; padding: 8px; }
+.wf-cell.alternative .wf-empty { border-color: color-mix(in oklch, var(--pv-alt) 55%, transparent); }
+.wf-cell.exception .wf-empty { border-color: color-mix(in oklch, var(--pv-exc) 55%, transparent); }
+
+/* Screen states: state chưa gắn bước use case nào, theo màn; đóng sẵn, mở mới nạp ảnh */
+.wf-states { margin-top: 22px; border-top: 1px solid var(--border); padding-top: 14px; }
+.wf-states > summary { display: flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; font-size: var(--text-xs); font-weight: 600; width: max-content; }
+.wf-states > summary::-webkit-details-marker { display: none; }
+.wf-states .wf-row { gap: 28px; margin-top: 10px; }
+.wf-state-cell { width: 150px; flex: none; }
+
+@media (max-width: 900px) {
+  html, body { height: auto; }
+  .wf { display: flex; flex-direction: column; height: auto; }
+  .wf-board { height: 80vh; }
+  .wf-list { overflow: visible; }
+}

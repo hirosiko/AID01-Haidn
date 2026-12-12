@@ -1,0 +1,16 @@
+{
+  "domains": [
+    {
+      "id": "2food",
+      "name": "2food"
+    }
+  ],
+  "projects": [
+    {
+      "id": "de06",
+      "name": "2food App",
+      "domain": "2food",
+      "config": "../samples/food-ordering/flowstage.config.json"
+    }
+  ]
+}

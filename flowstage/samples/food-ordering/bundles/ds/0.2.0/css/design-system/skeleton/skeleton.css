@@ -1,0 +1,27 @@
+/* Skeleton (custom) · design system 2food · spec: spec.md
+   Khối giữ chỗ khi nội dung đang tải. Chỉ dùng token --ds-* khai trong ../tokens/tokens.css. */
+.ds-skeleton {
+  display: block; box-sizing: border-box;
+  border-radius: var(--ds-radius-xs);
+  background: linear-gradient(90deg,
+    var(--ds-color-surface-container-high) 25%,
+    var(--ds-color-surface-container-highest) 50%,
+    var(--ds-color-surface-container-high) 75%);
+  background-size: 200% 100%;
+  animation: ds-skeleton-shimmer var(--ds-skeleton-shimmer-duration) var(--ds-motion-easing-linear) infinite;
+}
+/* Shape mặc định (không class shape): kích thước qua tham số runtime --ds-skeleton-width, --ds-skeleton-height.
+   :where() để luật kích thước của màn và của shape luôn thắng. */
+:where(.ds-skeleton) { width: var(--ds-skeleton-width, auto); height: var(--ds-skeleton-height, var(--ds-type-body-medium-size)); }
+.ds-skeleton--line { height: var(--ds-type-body-medium-size); margin: var(--ds-space-xs) 0; }
+.ds-skeleton--line-short { width: 40%; }
+.ds-skeleton--line-medium { width: 70%; }
+.ds-skeleton--block { width: 100%; height: var(--ds-skeleton-block-height); border-radius: var(--ds-radius-md); }
+.ds-skeleton--circle { width: var(--ds-list-item-avatar-size); height: var(--ds-list-item-avatar-size); border-radius: var(--ds-radius-full); }
+.ds-skeleton--image { width: var(--ds-list-item-image-size); height: var(--ds-list-item-image-size); border-radius: var(--ds-radius-sm); }
+@keyframes ds-skeleton-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+/* Reduced motion: theo cài đặt máy, hoặc ép tĩnh bằng .is-reduced-motion */
+.ds-skeleton.is-reduced-motion { animation: none; background: var(--ds-color-surface-container-high); }
+@media (prefers-reduced-motion: reduce) {
+  .ds-skeleton { animation: none; background: var(--ds-color-surface-container-high); }
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowstage</title>
+<!-- Shell của Flowstage: một trang cho cả mode Flow và mode Prototype (AD-2). Web app tĩnh, không build, không CDN (AD-3).
+     Data nạp bằng fetch: ../registry.json → config của project → manifest.json của bundle. Chạy qua: node src/flowstage/cli.js serve -->
+<link rel="stylesheet" href="core-ds/fonts/inter.css">
+<link rel="stylesheet" href="core-ds/tokens.css">
+<link rel="stylesheet" href="core-ds/components/bundle.css">
+<link rel="stylesheet" href="shell/shell.css">
+</head>
+<body>
+<div class="fs-stage" id="stage">
+  <div class="fs-canvas" id="canvas"><div class="fs-world" id="world"></div></div>
+  <div class="fs-proto" id="proto" hidden></div>
+
+  <aside class="fs-float fs-panel fs-left" id="left" aria-label="Flows">
+    <header class="fs-lh"><button class="fs-lh-feature" id="b-feature" type="button"></button><button class="ds-badge" id="b-version" type="button" aria-label="Version"></button></header>
+    <div class="fs-tree" id="tree"></div>
+  </aside>
+  <button class="fs-float ds-icon-button ds-icon-button--sm fs-ptog fs-ptog-l" id="b-left" type="button" aria-label="Toggle left panel"></button>
+  <button class="fs-float ds-icon-button ds-icon-button--sm fs-ptog fs-pback" id="b-home" type="button" aria-label="Flowstage: all projects">F</button>
+
+  <aside class="fs-float fs-panel fs-right" id="right" aria-label="Details">
+    <div class="fs-track"><section class="fs-pane" id="pane-main"></section><section class="fs-pane" id="pane-doc"></section></div>
+  </aside>
+  <div class="fs-float fs-rz fs-rz-l" id="rz-l" role="separator" aria-orientation="vertical" aria-label="Resize left panel"></div>
+  <div class="fs-float fs-rz fs-rz-r" id="rz-r" role="separator" aria-orientation="vertical" aria-label="Resize right panel"></div>
+  <button class="fs-float ds-icon-button ds-icon-button--sm fs-ptog fs-ptog-r" id="b-right" type="button" aria-label="Toggle right panel"></button>
+
+  <div class="fs-barbox" id="barbox"><!-- rộng đúng bằng vùng canvas giữa hai panel; main.js đo, không vừa thì thêm fs-tight (nút device chỉ còn icon) -->
+    <div class="fs-bar" id="bar" role="toolbar" aria-label="View">
+      <div class="ds-segmented" id="modes">
+        <button type="button" class="ds-segmented__option" data-mode="flow">Flow</button>
+        <button type="button" class="ds-segmented__option" data-mode="proto">Prototype</button>
+      </div>
+      <button class="ds-button ds-button--sm" id="b-device" type="button" aria-label="Device"></button>
+      <button class="ds-button ds-button--sm" id="b-source" type="button" aria-pressed="false">Spec</button>
+    </div>
+  </div>
+  <div class="fs-float fs-bar fs-zoomc" id="zoom">
+    <button class="ds-icon-button ds-icon-button--sm" type="button" data-z="out" aria-label="Zoom out"><i data-icon="minus"></i></button>
+    <button class="ds-button ds-button--sm" type="button" data-z="100" id="z-pct" aria-label="Zoom to 100%">100%</button>
+    <button class="ds-icon-button ds-icon-button--sm" type="button" data-z="in" aria-label="Zoom in"><i data-icon="plus"></i></button>
+    <button class="ds-button ds-button--sm" type="button" data-z="fit">Fit</button>
+  </div>
+  <div class="fs-tip" id="tip" hidden></div>
+  <div class="ds-menu fs-pop" id="pop" role="menu" hidden></div>
+  <p class="fs-float fs-err" id="err" hidden></p>
+
+  <!-- Màn DS docs (ds.js): library canvas của DS bundle. Phủ lên canvas khi hash có `ds` -->
+  <div class="fs-ds" id="dsv" hidden>
+    <div class="fs-ds-canvas" id="ds-canvas"><div class="fs-ds-world" id="ds-world"></div></div>
+    <aside class="fs-float fs-panel fs-left" aria-label="Cards">
+      <header class="fs-lh"><b class="fs-ds-title" id="ds-name"></b><span class="ds-badge" id="ds-ver"></span></header>
+      <div class="fs-tree" id="ds-tree"></div>
+    </aside>
+    <button class="fs-float ds-icon-button ds-icon-button--sm fs-ptog fs-ptog-l" id="ds-b-left" type="button" aria-label="Toggle left panel"></button>
+    <button class="fs-float ds-icon-button ds-icon-button--sm fs-ptog fs-pback" id="ds-b-home" type="button" aria-label="Flowstage: all projects">F</button>
+    <aside class="fs-float fs-panel fs-right fs-ds-ins" id="ds-ins" aria-label="Inspect"></aside>
+    <button class="fs-float ds-icon-button ds-icon-button--sm fs-ptog fs-ptog-r" id="ds-b-right" type="button" aria-label="Toggle right panel"></button>
+    <div class="fs-float fs-bar fs-zoomc" id="ds-zoom">
+      <button class="ds-icon-button ds-icon-button--sm" type="button" data-z="out" aria-label="Zoom out"><i data-icon="minus"></i></button>
+      <button class="ds-button ds-button--sm" type="button" data-z="100" id="ds-zpct" aria-label="Zoom to 100%">100%</button>
+      <button class="ds-icon-button ds-icon-button--sm" type="button" data-z="in" aria-label="Zoom in"><i data-icon="plus"></i></button>
+      <button class="ds-button ds-button--sm" type="button" data-z="fit">Fit</button>
+    </div>
+    <p class="fs-float fs-err" id="ds-err" hidden></p>
+  </div>
+
+  <!-- Trang Home (home.js): sidebar project theo domain, lưới feature của project đang chọn. Phủ lên canvas khi hash không có `f` -->
+  <div class="fs-home" id="home" hidden>
+    <aside class="fs-float fs-panel fs-left fs-home-side" aria-label="Projects"><div class="fs-tree" id="home-side"></div></aside>
+    <main class="fs-home-main"><h1 class="fs-home-h" id="home-title"></h1><p class="fs-home-err" id="home-err" hidden></p><div class="fs-home-grid" id="home-grid"></div></main>
+  </div>
+</div>
+<script src="core-ds/icons.js"></script>
+<script src="contract.js"></script>
+<script type="module" src="shell/main.js"></script>
+</body>
+</html>

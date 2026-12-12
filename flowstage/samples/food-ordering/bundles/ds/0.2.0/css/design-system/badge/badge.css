@@ -1,0 +1,21 @@
+/* Badge · design system 2food · spec: spec.md
+   Chỉ dùng token --ds-* khai trong ../tokens/tokens.css.
+   Class: .ds-badge (chấm nhỏ, không chữ) · .ds-badge--large (có số); đặt trong .ds-badge-anchor để gắn lên góc icon. */
+.ds-badge-anchor { position: relative; display: inline-flex; }
+.ds-badge {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  width: var(--ds-badge-size-small); height: var(--ds-badge-size-small); min-width: var(--ds-badge-size-small);
+  padding: 0; border-radius: var(--ds-radius-full);
+  background: var(--ds-color-error); color: var(--ds-color-on-error);
+  font: var(--ds-type-label-small); letter-spacing: var(--ds-type-label-small-tracking);
+  pointer-events: none;
+}
+.ds-badge--large {
+  width: auto; height: var(--ds-badge-size-large); min-width: var(--ds-badge-size-large);
+  padding: 0 var(--ds-space-xs);
+}
+/* Vị trí khi gắn lên icon 24px: chấm nhỏ ở góc trên phải, badge lớn lệch ra ngoài */
+.ds-badge-anchor > .ds-badge { position: absolute; top: 0; right: 0; }
+.ds-badge-anchor > .ds-badge--large { top: calc(var(--ds-space-xs) * -1); right: calc(var(--ds-space-md) * -1); left: auto; }
+.ds-icon-button.ds-badge-anchor > .ds-badge { top: var(--ds-space-sm); right: var(--ds-space-sm); }
+.ds-icon-button.ds-badge-anchor > .ds-badge--large { top: var(--ds-space-xs); right: var(--ds-space-2xs); }

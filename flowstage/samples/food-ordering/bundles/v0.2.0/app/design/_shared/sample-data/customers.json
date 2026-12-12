@@ -1,0 +1,57 @@
+[
+  {
+    "id": "cus-01",
+    "name": "Nguyễn Minh An",
+    "phone": "0912345678",
+    "cashLockedUntil": null,
+    "defaultAddressId": "home",
+    "wallet": {
+      "linked": true,
+      "balance": 500000
+    }
+  },
+  {
+    "id": "cus-02",
+    "name": "Trần Thu Hà",
+    "phone": "0987654321",
+    "cashLockedUntil": null,
+    "defaultAddressId": "ha-home",
+    "wallet": {
+      "linked": false,
+      "balance": 0
+    }
+  },
+  {
+    "id": "cus-03",
+    "name": "Phạm Gia Bảo",
+    "phone": "0938214507",
+    "cashLockedUntil": "15/12/2026",
+    "defaultAddressId": "bao-home",
+    "wallet": {
+      "linked": true,
+      "balance": 20000
+    }
+  },
+  {
+    "id": "cus-04",
+    "name": "Đỗ Khánh Linh",
+    "phone": "0976403158",
+    "cashLockedUntil": null,
+    "defaultAddressId": "linh-work",
+    "wallet": {
+      "linked": true,
+      "balance": 1250000
+    }
+  },
+  {
+    "id": "cus-05",
+    "name": "Vũ Quang Huy",
+    "phone": "0965127840",
+    "cashLockedUntil": null,
+    "defaultAddressId": "huy-home",
+    "wallet": {
+      "linked": false,
+      "balance": 0
+    }
+  }
+]

@@ -1,0 +1,53 @@
+/* Card · design system 2food · spec: spec.md
+   Chỉ dùng token --ds-* khai trong ../tokens/tokens.css.
+   Class: .ds-card + .ds-card--<variant>; phần con .ds-card__media, .ds-card__body, .ds-card__title, .ds-card__text, .ds-card__actions.
+   Card bấm được: thẻ <button>/<a> hoặc thêm .ds-card--interactive.
+   State ép tĩnh: .is-hover .is-focus .is-pressed .is-disabled */
+.ds-card {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: block; box-sizing: border-box; margin: 0; padding: 0;
+  border: 0; border-radius: var(--ds-card-radius);
+  background: var(--ds-color-surface-container-highest); color: var(--ds-color-on-surface);
+  font: var(--ds-type-body-medium); letter-spacing: var(--ds-type-body-medium-tracking);
+  text-align: left; text-decoration: none;
+}
+.ds-card--filled { background: var(--ds-color-surface-container-highest); }
+.ds-card--elevated { background: var(--ds-color-surface-container-low); box-shadow: var(--ds-elevation-1); }
+.ds-card--outlined { background: var(--ds-color-surface); box-shadow: inset 0 0 0 var(--ds-card-outline-width) var(--ds-color-outline-variant); }
+
+/* Media: tỉ lệ mặc định và nền giữ chỗ khi chưa có ảnh */
+.ds-card__media { display: block; width: 100%; aspect-ratio: var(--ds-card-media-aspect-ratio); object-fit: cover; background: var(--ds-color-surface-container-high); }
+/* Card là <button>/<a> thì phần con là <span>: ép block để giữ bố cục */
+.ds-card__body, .ds-card__title, .ds-card__text { display: block; }
+.ds-card__body { padding: var(--ds-card-padding); }
+.ds-card__title { margin: 0; font: var(--ds-type-title-medium); letter-spacing: var(--ds-type-title-medium-tracking); }
+.ds-card__text { margin: var(--ds-space-xs) 0 0; color: var(--ds-color-on-surface-variant); }
+.ds-card__actions { display: flex; justify-content: flex-end; gap: var(--ds-space-sm); padding: 0 var(--ds-card-padding) var(--ds-card-padding); }
+
+/* Card bấm được */
+button.ds-card, a.ds-card, .ds-card--interactive { cursor: pointer; width: 100%; }
+button.ds-card::before, a.ds-card::before, .ds-card--interactive::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: var(--ds-color-on-surface); opacity: 0; pointer-events: none;
+  transition: opacity var(--ds-motion-duration-short-2) var(--ds-motion-easing-standard);
+}
+button.ds-card:hover::before, a.ds-card:hover::before, .ds-card--interactive:hover::before, .ds-card.is-hover::before { opacity: var(--ds-state-hover-opacity); }
+button.ds-card:focus-visible::before, a.ds-card:focus-visible::before, .ds-card--interactive:focus-visible::before, .ds-card.is-focus::before { opacity: var(--ds-state-focus-opacity); }
+button.ds-card:active::before, a.ds-card:active::before, .ds-card--interactive:active::before, .ds-card.is-pressed::before { opacity: var(--ds-state-pressed-opacity); }
+button.ds-card:focus-visible, a.ds-card:focus-visible, .ds-card--interactive:focus-visible, .ds-card.is-focus {
+  outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring-color); outline-offset: var(--ds-focus-ring-offset);
+}
+.ds-card--elevated:hover, .ds-card--elevated.is-hover { box-shadow: var(--ds-elevation-2); }
+
+/* Disabled: nền filled, elevated là on-surface × disabled-container-opacity (như Button); outlined giữ nền, viền mờ */
+.ds-card:disabled, .ds-card[aria-disabled="true"], .ds-card.is-disabled {
+  cursor: default; box-shadow: none;
+  background: color-mix(in srgb, var(--ds-color-on-surface) calc(var(--ds-state-disabled-container-opacity) * 100%), transparent);
+  color: color-mix(in srgb, var(--ds-color-on-surface) calc(var(--ds-state-disabled-content-opacity) * 100%), transparent);
+}
+.ds-card--outlined:disabled, .ds-card--outlined[aria-disabled="true"], .ds-card--outlined.is-disabled {
+  background: var(--ds-color-surface);
+  box-shadow: inset 0 0 0 var(--ds-card-outline-width) color-mix(in srgb, var(--ds-color-outline) calc(var(--ds-state-disabled-container-opacity) * 100%), transparent);
+}
+.ds-card:disabled .ds-card__text, .ds-card[aria-disabled="true"] .ds-card__text, .ds-card.is-disabled .ds-card__text { color: inherit; }
+.ds-card:disabled::before, .ds-card[aria-disabled="true"]::before, .ds-card.is-disabled::before { opacity: 0; }

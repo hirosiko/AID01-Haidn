@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2food · Đặt ship đồ ăn (F001) · Mục lục flow</title>
+<link rel="stylesheet" href="../../../design-system/tokens/tokens.css">
+<style>
+  :root { --ink:var(--ds-color-on-surface); --muted:var(--ds-color-on-surface-variant); --line:var(--ds-color-outline-variant); --primary:var(--ds-color-primary); --bg:var(--ds-color-surface); }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#F4F4F5; color:var(--ink); font:15px/1.5 Roboto, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width:1240px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:26px; margin:0 0 4px; } h2 { font-size:19px; margin:32px 0 8px; } h3 { font-size:16px; margin:20px 0 6px; }
+  .lead { color:var(--muted); margin:0 0 16px; max-width:820px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin:12px 0; }
+  .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .step { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .step.cur { border:2px solid var(--primary); }
+  a.step { color:inherit; text-decoration:none; } a.step:hover { border-color:var(--primary); }
+  section.step-section { border-top:1px solid var(--line); margin-top:32px; }
+  .tag { display:inline-block; font-size:12px; padding:1px 8px; border-radius:6px; background:#FFE8CC; color:#A33F00; font-weight:600; }
+  .tag.ok { background:#EADDFF; color:#21005D; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  ul.states { list-style:none; padding:0; margin:0; }
+  ul.states li { padding:3px 0; border-bottom:1px dashed #E7E0EC; font-size:14px; }
+  ul.states code { font-size:12.5px; color:var(--primary); }
+  ul.states span { color:var(--muted); }
+  .diagram { width:100%; height:auto; background:#fff; border:1px solid var(--line); border-radius:12px; }
+  .diagram .node text { font-size:12px; text-anchor:middle; fill:#1D1B20; }
+  .diagram .node:hover rect { stroke-width:2.5; }
+  .diagram .elab { font-size:10px; fill:#6B6F76; }
+  .legend span { display:inline-block; margin-right:14px; font-size:13px; }
+  .legend i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:4px; vertical-align:-1px; border:1px solid; }
+  table { border-collapse:collapse; width:100%; font-size:14px; } td, th { border-bottom:1px solid #E7E0EC; padding:6px 8px; text-align:left; vertical-align:top; }
+  @media (max-width: 800px) { .steps, .grid2 { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+<h1>2food · Đặt ship đồ ăn (F001)</h1>
+<p class="lead">Prototype bấm được của flow đặt đồ ăn, device frame iPhone 18 Pro Max (440 × 956). Mở file bằng double-click, không cần mạng. Bấm vào một state bên dưới để mở đúng màn ở đúng state trong prototype viewer; ở đó, bảng bên trái cho nhảy giữa các state và scenario, nút <b>Xem nguồn</b> hiện một chấm số ở góc mỗi phần tử có nguồn; rê chuột hoặc bấm chấm để xem mã nghiệp vụ (SRS, PRD) và nguyên văn ở panel bên phải. Chấm cam, viền đứt cam là phần prototype tự thêm hoặc giả định tạm, chưa có trong tài liệu.</p>
+
+<!-- Mỗi bước một thẻ ở đây và một <section class="step-section" id="<step-slug>"> bên dưới.
+     Dựng xong một bước: đổi thẻ thành <a class="step" href="#<step-slug>">, thêm section của bước. -->
+<h2>Các bước của flow</h2>
+<div class="steps">
+  <a class="step" href="#discovery"><b>Bước 1 · Khám phá quán &amp; món</b><br><span class="tag ok">Đã dựng</span><br><small>SCR-01 đến SCR-04 (spec chờ duyệt)</small></a>
+  <a class="step cur" href="#cart-checkout"><b>Bước 2 · Giỏ hàng &amp; đặt đơn</b><br><span class="tag ok">Đã dựng</span><br><small>SCR-05, SCR-06</small></a>
+  <a class="step" href="#order-tracking"><b>Bước 3 · Theo dõi đơn</b><br><span class="tag ok">Đã dựng</span><br><small>SCR-07 (spec chờ duyệt)</small></a>
+  <a class="step" href="#cancel-rate-report"><b>Bước 4 · Huỷ, đánh giá &amp; sự cố</b><br><span class="tag ok">Đã dựng</span><br><small>SCR-08, SCR-09, SCR-10 (spec chờ duyệt; luồng huỷ chưa gắn vào SCR-07)</small></a>
+</div>
+
+<section class="step-section" id="discovery" data-step="discovery">
+<h2>Bước 1 · Khám phá quán &amp; món: đi thế nào</h2>
+<div class="card">
+<ol>
+  <li>Mở app vào <b>Trang chủ</b> (SCR-01): địa chỉ giao, ô tìm, danh mục, dải Đặt lại, danh sách quán trong 10 km kèm sao, khoảng cách, thời gian, phí giao.</li>
+  <li>Chạm ô tìm hoặc danh mục để mở <b>Tìm kiếm</b> (SCR-02): gần đây, gợi ý, kết quả quán kèm món khớp, lọc, sắp xếp.</li>
+  <li>Chạm một quán để mở <b>Trang quán</b> (SCR-03): menu theo nhóm, "+" thêm nhanh món không tuỳ chọn, thanh giỏ.</li>
+  <li>Chạm món để mở <b>Tuỳ chọn món</b> (SCR-04): chọn nhóm bắt buộc, topping, ghi chú, số lượng; thêm vào giỏ rồi về SCR-03.</li>
+  <li>Chạm thanh giỏ để sang Giỏ hàng (Bước 2) với đúng giỏ vừa chọn.</li>
+</ol>
+<p><a href="screens/scr-01-home.html">Bắt đầu từ Trang chủ</a></p>
+</div>
+<div class="card">
+  <div>
+    <h3>SCR-01 Trang chủ</h3>
+    <ul class="states"><li><a href="screens/scr-01-home.html#state=scr-01/loading" data-state="scr-01/loading"><code>scr-01/loading</code></a> <span>Vừa mở app, đang định vị (ReverseGeocode) và gọi StoreFeed; hoặc vừa đổi địa chỉ</span></li>
+<li><a href="screens/scr-01-home.html#state=scr-01/ready" data-state="scr-01/ready"><code>scr-01/ready</code></a> <span>Trong vùng phục vụ, có quán, có đơn đã giao, giỏ trống, không có đơn đang giao</span></li>
+<li><a href="screens/scr-01-home.html#state=scr-01/no-reorder" data-state="scr-01/no-reorder"><code>scr-01/no-reorder</code></a> <span>Khách chưa có đơn đã giao</span></li>
+<li><a href="screens/scr-01-home.html#state=scr-01/with-cart" data-state="scr-01/with-cart"><code>scr-01/with-cart</code></a> <span>Giỏ có món</span></li>
+<li><a href="screens/scr-01-home.html#state=scr-01/active-order" data-state="scr-01/active-order"><code>scr-01/active-order</code></a> <span>Có 1 đơn chưa kết thúc</span></li>
+<li><a href="screens/scr-01-home.html#state=scr-01/active-orders-multi" data-state="scr-01/active-orders-multi"><code>scr-01/active-orders-multi</code></a> <span>Có ≥ 2 đơn chưa kết thúc</span></li>
+<li><a href="screens/scr-01-home.html#state=scr-01/loading-more" data-state="scr-01/loading-more"><code>scr-01/loading-more</code></a> <span>Cuộn tới cuối danh sách quán, đang tải trang tiếp</span></li>
+<li><a href="screens/scr-01-home.html#state=scr-01/out-of-area" data-state="scr-01/out-of-area"><code>scr-01/out-of-area</code></a> <span>Địa chỉ giao ngoài vùng phục vụ</span></li>
+<li><a href="screens/scr-01-home.html#state=scr-01/no-stores" data-state="scr-01/no-stores"><code>scr-01/no-stores</code></a> <span>Trong vùng phục vụ, không có quán nào trong 10 km</span></li>
+<li><a href="screens/scr-01-home.html#state=scr-01/location-denied" data-state="scr-01/location-denied"><code>scr-01/location-denied</code></a> <span>Khách từ chối quyền vị trí, chưa có địa chỉ</span></li>
+<li><a href="screens/scr-01-home.html#state=scr-01/load-error" data-state="scr-01/load-error"><code>scr-01/load-error</code></a> <span>ReverseGeocode hoặc StoreFeed lỗi sau 1 lần retry</span></li>
+<li><a href="screens/scr-01-home.html#state=scr-01/switch-cart-dialog" data-state="scr-01/switch-cart-dialog"><code>scr-01/switch-cart-dialog</code></a> <span>Chạm &quot;Đặt lại&quot; ở #4 khi giỏ đang có món của quán khác</span></li></ul>
+    <h3>SCR-02 Tìm kiếm</h3>
+    <ul class="states"><li><a href="screens/scr-02-search.html#state=scr-02/recent" data-state="scr-02/recent"><code>scr-02/recent</code></a> <span>Vừa mở từ SCR-01#2, khách đã từng tìm</span></li>
+<li><a href="screens/scr-02-search.html#state=scr-02/no-history" data-state="scr-02/no-history"><code>scr-02/no-history</code></a> <span>Vừa mở, khách chưa tìm lần nào</span></li>
+<li><a href="screens/scr-02-search.html#state=scr-02/suggestions" data-state="scr-02/suggestions"><code>scr-02/suggestions</code></a> <span>Gõ ≥ 2 ký tự, sau 300 ms</span></li>
+<li><a href="screens/scr-02-search.html#state=scr-02/searching" data-state="scr-02/searching"><code>scr-02/searching</code></a> <span>Chọn gợi ý, chạm chip gần đây, hoặc nhấn tìm; đang gọi Search</span></li>
+<li><a href="screens/scr-02-search.html#state=scr-02/results" data-state="scr-02/results"><code>scr-02/results</code></a> <span>Search trả về ≥ 1 quán</span></li>
+<li><a href="screens/scr-02-search.html#state=scr-02/filtered" data-state="scr-02/filtered"><code>scr-02/filtered</code></a> <span>Bật ≥ 1 chip lọc, còn kết quả</span></li>
+<li><a href="screens/scr-02-search.html#state=scr-02/sort-menu" data-state="scr-02/sort-menu"><code>scr-02/sort-menu</code></a> <span>Chạm Sắp xếp #4</span></li>
+<li><a href="screens/scr-02-search.html#state=scr-02/no-results" data-state="scr-02/no-results"><code>scr-02/no-results</code></a> <span>Search trả về 0 quán, hoặc lọc còn 0 quán</span></li>
+<li><a href="screens/scr-02-search.html#state=scr-02/category" data-state="scr-02/category"><code>scr-02/category</code></a> <span>Chạm một danh mục ở SCR-01#3 hoặc ở scr-02/no-results</span></li>
+<li><a href="screens/scr-02-search.html#state=scr-02/load-error" data-state="scr-02/load-error"><code>scr-02/load-error</code></a> <span>Search lỗi sau 1 lần retry</span></li></ul>
+    <h3>SCR-03 Trang quán</h3>
+    <ul class="states"><li><a href="screens/scr-03-store.html#state=scr-03/loading" data-state="scr-03/loading"><code>scr-03/loading</code></a> <span>Vừa mở, đang gọi StoreMenu</span></li>
+<li><a href="screens/scr-03-store.html#state=scr-03/open" data-state="scr-03/open"><code>scr-03/open</code></a> <span>Quán DANG_MO, giỏ trống</span></li>
+<li><a href="screens/scr-03-store.html#state=scr-03/scrolled" data-state="scr-03/scrolled"><code>scr-03/scrolled</code></a> <span>Cuộn qua header</span></li>
+<li><a href="screens/scr-03-store.html#state=scr-03/closing-soon" data-state="scr-03/closing-soon"><code>scr-03/closing-soon</code></a> <span>Quán SAP_DONG</span></li>
+<li><a href="screens/scr-03-store.html#state=scr-03/closed" data-state="scr-03/closed"><code>scr-03/closed</code></a> <span>Quán DONG_CUA, hoặc CartAdd báo quán vừa đóng</span></li>
+<li><a href="screens/scr-03-store.html#state=scr-03/paused" data-state="scr-03/paused"><code>scr-03/paused</code></a> <span>Quán TAM_NGUNG</span></li>
+<li><a href="screens/scr-03-store.html#state=scr-03/with-cart" data-state="scr-03/with-cart"><code>scr-03/with-cart</code></a> <span>Giỏ có món của quán này</span></li>
+<li><a href="screens/scr-03-store.html#state=scr-03/switch-cart-dialog" data-state="scr-03/switch-cart-dialog"><code>scr-03/switch-cart-dialog</code></a> <span>Chạm &quot;+&quot; (món không tuỳ chọn) khi giỏ có món của quán khác</span></li>
+<li><a href="screens/scr-03-store.html#state=scr-03/item-just-sold-out" data-state="scr-03/item-just-sold-out"><code>scr-03/item-just-sold-out</code></a> <span>Chạm &quot;+&quot; khi món vừa hết</span></li>
+<li><a href="screens/scr-03-store.html#state=scr-03/menu-search" data-state="scr-03/menu-search"><code>scr-03/menu-search</code></a> <span>Chạm #4, gõ tên món</span></li>
+<li><a href="screens/scr-03-store.html#state=scr-03/menu-search-empty" data-state="scr-03/menu-search-empty"><code>scr-03/menu-search-empty</code></a> <span>Tìm trong quán không món nào khớp</span></li>
+<li><a href="screens/scr-03-store.html#state=scr-03/out-of-range" data-state="scr-03/out-of-range"><code>scr-03/out-of-range</code></a> <span>Mở từ link chia sẻ, quán cách địa chỉ giao &gt; 10 km</span></li>
+<li><a href="screens/scr-03-store.html#state=scr-03/load-error" data-state="scr-03/load-error"><code>scr-03/load-error</code></a> <span>StoreMenu lỗi sau 1 lần retry</span></li>
+<li><a href="screens/scr-03-store.html#state=scr-03/add-error" data-state="scr-03/add-error"><code>scr-03/add-error</code></a> <span>Chạm &quot;+&quot; (món không tuỳ chọn), CartAdd lỗi sau 1 lần retry</span></li></ul>
+    <h3>SCR-04 Tuỳ chọn món</h3>
+    <ul class="states"><li><a href="screens/scr-04-item-options.html#state=scr-04/missing-choice" data-state="scr-04/missing-choice"><code>scr-04/missing-choice</code></a> <span>Món có nhóm bắt buộc chưa chọn</span></li>
+<li><a href="screens/scr-04-item-options.html#state=scr-04/ready" data-state="scr-04/ready"><code>scr-04/ready</code></a> <span>Đủ nhóm bắt buộc, hoặc món không có nhóm bắt buộc</span></li>
+<li><a href="screens/scr-04-item-options.html#state=scr-04/max-reached" data-state="scr-04/max-reached"><code>scr-04/max-reached</code></a> <span>Nhóm chọn nhiều đã chọn đủ max</span></li>
+<li><a href="screens/scr-04-item-options.html#state=scr-04/option-sold-out" data-state="scr-04/option-sold-out"><code>scr-04/option-sold-out</code></a> <span>Món có lựa chọn hết</span></li>
+<li><a href="screens/scr-04-item-options.html#state=scr-04/adding" data-state="scr-04/adding"><code>scr-04/adding</code></a> <span>Bấm nút ở SAN_SANG, đang gọi CartAdd</span></li>
+<li><a href="screens/scr-04-item-options.html#state=scr-04/blocked-store-closed" data-state="scr-04/blocked-store-closed"><code>scr-04/blocked-store-closed</code></a> <span>Mở SCR-04 từ quán DONG_CUA, TAM_NGUNG</span></li>
+<li><a href="screens/scr-04-item-options.html#state=scr-04/store-just-closed" data-state="scr-04/store-just-closed"><code>scr-04/store-just-closed</code></a> <span>CartAdd báo quán vừa đóng, tạm ngưng</span></li>
+<li><a href="screens/scr-04-item-options.html#state=scr-04/blocked-sold-out" data-state="scr-04/blocked-sold-out"><code>scr-04/blocked-sold-out</code></a> <span>CartAdd báo món vừa hết</span></li>
+<li><a href="screens/scr-04-item-options.html#state=scr-04/switch-cart-dialog" data-state="scr-04/switch-cart-dialog"><code>scr-04/switch-cart-dialog</code></a> <span>Bấm nút ở SAN_SANG khi giỏ có món của quán khác</span></li>
+<li><a href="screens/scr-04-item-options.html#state=scr-04/add-error" data-state="scr-04/add-error"><code>scr-04/add-error</code></a> <span>CartAdd lỗi sau 1 lần retry</span></li>
+<li><a href="screens/scr-04-item-options.html#state=scr-04/edit-from-cart" data-state="scr-04/edit-from-cart"><code>scr-04/edit-from-cart</code></a> <span>Mở từ dòng món SCR-05#5</span></li></ul>
+  </div>
+</div>
+<h3>Tài liệu của Bước 1</h3>
+<div class="card"><table>
+<tr><th>Tài liệu</th><th>Dùng khi</th></tr>
+<tr><td><a href="specs/discovery.md">Spec Bước 1</a></td><td>Phạm vi, state, phần tử, transition, logic, dữ liệu mẫu, giả định (chờ duyệt)</td></tr>
+<tr><td><a href="tests/discovery.test.js">Test logic Bước 1</a></td><td>Ngưỡng, công thức phí, thời gian, giá món so với spec (script chạy bằng Node)</td></tr>
+<tr><td><a href="../review/_generated/discovery-coverage.md">Coverage</a></td><td>Mã nào thể hiện ở đâu, state đủ chưa, phần tử tự thêm (do script sinh)</td></tr>
+</table></div>
+</section>
+
+<section class="step-section" id="cart-checkout" data-step="cart-checkout">
+<h2>Bước 2 · Giỏ hàng &amp; đặt đơn: đi thế nào</h2>
+<div class="card">
+<ol>
+  <li>Từ thanh giỏ ở Trang chủ hoặc Trang quán, khách mở <b>Giỏ hàng &amp; xác nhận đơn</b> (SCR-05). App kiểm tra giỏ: món hết, giá đổi, quán đóng, vượt giới hạn.</li>
+  <li>Khách sửa số lượng, ghi chú, dụng cụ ăn uống; xem phí và chạm ⓘ để hiểu từng khoản; đổi người nhận; chọn thanh toán.</li>
+  <li>Chạm "Giao đến" để mở <b>Địa chỉ giao</b> (SCR-06): chọn địa chỉ đã lưu hoặc tìm mới, kéo bản đồ chỉnh ghim, nhập chi tiết, lưu địa chỉ. Xác nhận xong, giỏ tính lại phí và giờ giao.</li>
+  <li>Bấm "Đặt đơn · {tổng} ₫": thành công thì sang Theo dõi đơn (Bước 3); lỗi thì hiện thông báo theo từng trường hợp.</li>
+</ol>
+</div>
+<p class="legend"><span><i style="background:#EADDFF;border-color:#6750A4"></i>State chính</span><span><i style="background:#F3EDF7;border-color:#6750A4"></i>State SCR-05</span><span><i style="background:#E3F2E8;border-color:#146C2E"></i>SCR-06</span><span><i style="background:#E8DEF8;border-color:#625B71"></i>Sheet, snackbar</span><span><i style="background:#F9DEDC;border-color:#B3261E"></i>Lỗi, không đặt được</span><span><i style="background:#FFF4E6;border-color:#E8590C"></i>Stub (chưa làm)</span></p>
+<svg viewBox="0 0 1180 440" class="diagram" role="img" aria-label="Sơ đồ đường đi giữa các màn và state của Bước 2">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#79747E"/></marker></defs>
+<line x1="150" y1="66" x2="190" y2="72" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="173" y="66" class="elab">T1</text>
+<line x1="150" y1="98" x2="190" y2="92" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="173" y="92" class="elab">T1</text>
+<line x1="150" y1="267" x2="190" y2="267" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="173" y="264" class="elab">T2</text>
+<line x1="291" y1="99" x2="449" y2="200" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="373" y="146" class="elab">T3</text>
+<line x1="340" y1="69" x2="400" y2="50" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="373" y="56" class="elab">T4</text>
+<line x1="340" y1="84" x2="400" y2="85" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="373" y="81" class="elab">T5–T7</text>
+<line x1="333" y1="99" x2="417" y2="120" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="378" y="106" class="elab">T8</text>
+<line x1="265" y1="99" x2="265" y2="150" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="268" y="122" class="elab">T9</text>
+<line x1="265" y1="150" x2="265" y2="99" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="268" y="122" class="elab">T10</text>
+<line x1="475" y1="234" x2="475" y2="300" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="478" y="264" class="elab">T11</text>
+<line x1="475" y1="234" x2="475" y2="345" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<line x1="544" y1="234" x2="616" y2="250" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="583" y="239" class="elab">T21</text>
+<line x1="513" y1="234" x2="647" y2="295" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="583" y="262" class="elab">T23</text>
+<line x1="500" y1="234" x2="660" y2="340" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="583" y="284" class="elab">T27</text>
+<line x1="494" y1="234" x2="666" y2="385" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="583" y="306" class="elab">T16</text>
+<line x1="500" y1="154" x2="670" y2="340" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="588" y="244" class="elab">T27</text>
+<line x1="521" y1="120" x2="659" y2="54" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="593" y="84" class="elab">T31</text>
+<line x1="496" y1="200" x2="674" y2="54" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="588" y="124" class="elab">T31</text>
+<line x1="695" y1="54" x2="695" y2="75" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="698" y="62" class="elab">T33</text>
+<line x1="695" y1="109" x2="695" y2="130" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="698" y="116" class="elab">T38</text>
+<line x1="695" y1="130" x2="695" y2="109" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="698" y="116" class="elab">T40</text>
+<line x1="693" y1="109" x2="687" y2="185" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="693" y="144" class="elab">T39</text>
+<line x1="610" y1="207" x2="550" y2="212" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="583" y="206" class="elab">T42</text>
+<line x1="550" y1="217" x2="830" y2="217" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="693" y="214" class="elab">T43</text>
+<line x1="516" y1="54" x2="864" y2="200" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="693" y="124" class="elab">T43</text>
+<line x1="334" y1="250" x2="406" y2="234" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<line x1="980" y1="217" x2="1020" y2="217" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="1003" y="214" class="elab">T44</text>
+<line x1="905" y1="200" x2="905" y2="74" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="908" y="134" class="elab">T46</text>
+<line x1="830" y1="62" x2="570" y2="81" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="703" y="69" class="elab">T47</text>
+<line x1="864" y1="200" x2="516" y2="54" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="693" y="124" class="elab">T48</text>
+<line x1="905" y1="200" x2="905" y2="124" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="908" y="159" class="elab">T51</text>
+<line x1="839" y1="124" x2="541" y2="200" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="693" y="159" class="elab">T52</text>
+<line x1="905" y1="234" x2="905" y2="290" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="908" y="259" class="elab">T49</text>
+<line x1="905" y1="234" x2="905" y2="340" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="908" y="284" class="elab">T54</text>
+<line x1="905" y1="234" x2="905" y2="390" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="908" y="309" class="elab">T55</text>
+<line x1="905" y1="390" x2="905" y2="234" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="908" y="309" class="elab">T56</text>
+<a href="screens/scr-01-home.html#state=scr-01/with-cart"><g class="node"><rect x="20" y="40" width="130" height="34" rx="8" fill="#FFF4E6" stroke="#E8590C"/><text x="85" y="61">Trang chủ</text></g></a>
+<a href="screens/scr-03-store.html#state=scr-03/with-cart"><g class="node"><rect x="20" y="90" width="130" height="34" rx="8" fill="#FFF4E6" stroke="#E8590C"/><text x="85" y="111">Trang quán</text></g></a>
+<a href="screens/scr-10-order-history.html#state=stub/scr-10"><g class="node"><rect x="20" y="250" width="130" height="34" rx="8" fill="#FFF4E6" stroke="#E8590C"/><text x="85" y="271">Lịch sử đơn (stub)</text></g></a>
+<a href="screens/scr-05-cart-checkout.html#state=scr-05/checking"><g class="node"><rect x="190" y="65" width="150" height="34" rx="8" fill="#F3EDF7" stroke="#6750A4"/><text x="265" y="86">Đang kiểm tra giỏ</text></g></a>
+<a href="screens/scr-05-cart-checkout.html#state=scr-05/reorder-entry"><g class="node"><rect x="190" y="250" width="150" height="34" rx="8" fill="#F3EDF7" stroke="#6750A4"/><text x="265" y="271">Vào từ Đặt lại</text></g></a>
+<a href="screens/scr-05-cart-checkout.html#state=scr-05/load-error"><g class="node"><rect x="190" y="150" width="150" height="34" rx="8" fill="#F3EDF7" stroke="#6750A4"/><text x="265" y="171">Lỗi tải (Thử lại)</text></g></a>
+<a href="screens/scr-05-cart-checkout.html#state=scr-05/ready"><g class="node"><rect x="400" y="200" width="150" height="34" rx="8" fill="#EADDFF" stroke="#6750A4"/><text x="475" y="221">Sẵn sàng đặt</text></g></a>
+<a href="screens/scr-05-cart-checkout.html#state=scr-05/items-changed"><g class="node"><rect x="400" y="20" width="150" height="34" rx="8" fill="#F3EDF7" stroke="#6750A4"/><text x="475" y="41">Món hết, giá đổi</text></g></a>
+<a href="screens/scr-05-cart-checkout.html#state=scr-05/blocked-store-closed"><g class="node"><rect x="400" y="70" width="170" height="34" rx="8" fill="#F9DEDC" stroke="#B3261E"/><text x="485" y="91">Không đặt được (3 loại)</text></g></a>
+<a href="screens/scr-05-cart-checkout.html#state=scr-05/missing-address"><g class="node"><rect x="400" y="120" width="170" height="34" rx="8" fill="#F3EDF7" stroke="#6750A4"/><text x="485" y="141">Thiếu địa chỉ / thanh toán</text></g></a>
+<a href="screens/scr-05-cart-checkout.html#state=scr-05/small-order"><g class="node"><rect x="400" y="300" width="150" height="34" rx="8" fill="#F3EDF7" stroke="#6750A4"/><text x="475" y="321">Phí đơn nhỏ</text></g></a>
+<a href="screens/scr-05-cart-checkout.html#state=scr-05/fees-full"><g class="node"><rect x="400" y="345" width="150" height="34" rx="8" fill="#F3EDF7" stroke="#6750A4"/><text x="475" y="366">Đủ các dòng phí</text></g></a>
+<a href="screens/scr-05-cart-checkout.html#state=scr-05/fee-info-sheet"><g class="node"><rect x="610" y="250" width="150" height="34" rx="8" fill="#E8DEF8" stroke="#625B71"/><text x="685" y="271">Sheet giải thích phí</text></g></a>
+<a href="screens/scr-05-cart-checkout.html#state=scr-05/receiver-sheet"><g class="node"><rect x="610" y="295" width="150" height="34" rx="8" fill="#E8DEF8" stroke="#625B71"/><text x="685" y="316">Sheet người nhận</text></g></a>
+<a href="screens/scr-05-cart-checkout.html#state=scr-05/payment-sheet"><g class="node"><rect x="610" y="340" width="150" height="34" rx="8" fill="#E8DEF8" stroke="#625B71"/><text x="685" y="361">Sheet thanh toán</text></g></a>
+<a href="screens/scr-05-cart-checkout.html#state=scr-05/item-removed-undo"><g class="node"><rect x="610" y="385" width="150" height="34" rx="8" fill="#E8DEF8" stroke="#625B71"/><text x="685" y="406">Xoá món + Hoàn tác</text></g></a>
+<a href="screens/scr-06-delivery-address.html#state=scr-06/saved-list"><g class="node"><rect x="610" y="20" width="170" height="34" rx="8" fill="#E3F2E8" stroke="#146C2E"/><text x="695" y="41">SCR-06 Địa chỉ đã lưu</text></g></a>
+<a href="screens/scr-06-delivery-address.html#state=scr-06/pin-form"><g class="node"><rect x="610" y="75" width="170" height="34" rx="8" fill="#E3F2E8" stroke="#146C2E"/><text x="695" y="96">SCR-06 Form ghim</text></g></a>
+<a href="screens/scr-06-delivery-address.html#state=scr-06/too-far"><g class="node"><rect x="610" y="130" width="170" height="34" rx="8" fill="#E3F2E8" stroke="#146C2E"/><text x="695" y="151">SCR-06 Quá 10 km</text></g></a>
+<a href="screens/scr-05-cart-checkout.html#state=scr-05/requoting"><g class="node"><rect x="610" y="185" width="150" height="34" rx="8" fill="#F3EDF7" stroke="#6750A4"/><text x="685" y="206">Tính lại phí</text></g></a>
+<a href="screens/scr-05-cart-checkout.html#state=scr-05/placing"><g class="node"><rect x="830" y="200" width="150" height="34" rx="8" fill="#EADDFF" stroke="#6750A4"/><text x="905" y="221">Đang đặt đơn</text></g></a>
+<a href="screens/scr-07-order-tracking.html#state=scr-07/awaiting-store"><g class="node"><rect x="1020" y="200" width="140" height="34" rx="8" fill="#EADDFF" stroke="#6750A4"/><text x="1090" y="221">Theo dõi đơn</text></g></a>
+<a href="screens/scr-05-cart-checkout.html#state=scr-05/error-store-closed"><g class="node"><rect x="830" y="40" width="150" height="34" rx="8" fill="#F9DEDC" stroke="#B3261E"/><text x="905" y="61">Lỗi: quán vừa đóng</text></g></a>
+<a href="screens/scr-05-cart-checkout.html#state=scr-05/error-wallet"><g class="node"><rect x="830" y="90" width="150" height="34" rx="8" fill="#F9DEDC" stroke="#B3261E"/><text x="905" y="111">Lỗi ví</text></g></a>
+<a href="screens/scr-05-cart-checkout.html#state=scr-05/error-order-limit"><g class="node"><rect x="830" y="290" width="150" height="34" rx="8" fill="#F9DEDC" stroke="#B3261E"/><text x="905" y="311">Lỗi: đủ 3 đơn</text></g></a>
+<a href="screens/scr-05-cart-checkout.html#state=scr-05/error-refunded"><g class="node"><rect x="830" y="340" width="150" height="34" rx="8" fill="#F9DEDC" stroke="#B3261E"/><text x="905" y="361">Lỗi: đã hoàn ví</text></g></a>
+<a href="screens/scr-05-cart-checkout.html#state=scr-05/error-offline"><g class="node"><rect x="830" y="390" width="150" height="34" rx="8" fill="#F9DEDC" stroke="#B3261E"/><text x="905" y="411">Mất mạng</text></g></a>
+</svg>
+<p class="lead" style="margin-top:6px"><small>Nhãn T1…T56 là số hàng trong bảng Transitions của spec. Bấm vào ô để mở state đó.</small></p>
+
+<h3>Màn và state của Bước 2</h3>
+<div class="grid2">
+  <div class="card"><h3><a href="screens/scr-05-cart-checkout.html">SCR-05 Giỏ hàng &amp; xác nhận đơn</a> · 26 state</h3><ul class="states">
+<li><a href="screens/scr-05-cart-checkout.html#state=scr-05/checking" data-state="scr-05/checking"><code>scr-05/checking</code></a> <span>Vừa mở giỏ, đang kiểm tra giỏ: skeleton, nút Đặt đơn khoá</span></li>
+<li><a href="screens/scr-05-cart-checkout.html#state=scr-05/ready" data-state="scr-05/ready"><code>scr-05/ready</code></a> <span>Giỏ hợp lệ, đủ địa chỉ và thanh toán: nút &quot;Đặt đơn · {tổng} ₫&quot;</span></li>
+<li><a href="screens/scr-05-cart-checkout.html#state=scr-05/missing-address" data-state="scr-05/missing-address"><code>scr-05/missing-address</code></a> <span>Chưa có địa chỉ: nút &quot;Chọn địa chỉ giao&quot;</span></li>
+<li><a href="screens/scr-05-cart-checkout.html#state=scr-05/missing-payment" data-state="scr-05/missing-payment"><code>scr-05/missing-payment</code></a> <span>Chưa chọn thanh toán: nút &quot;Chọn thanh toán&quot;</span></li>
+<li><a href="screens/scr-05-cart-checkout.html#state=scr-05/items-changed" data-state="scr-05/items-changed"><code>scr-05/items-changed</code></a> <span>Có món hết, giá đổi: banner báo tổng mới</span></li>
+<li><a href="screens/scr-05-cart-checkout.html#state=scr-05/blocked-store-closed" data-state="scr-05/blocked-store-closed"><code>scr-05/blocked-store-closed</code></a> <span>Quán đóng, tạm ngưng: banner, nút khoá kèm lý do</span></li>
+<li><a href="screens/scr-05-cart-checkout.html#state=scr-05/blocked-empty" data-state="scr-05/blocked-empty"><code>scr-05/blocked-empty</code></a> <span>Mọi món đều hết: nút khoá</span></li>
+<li><a href="screens/scr-05-cart-checkout.html#state=scr-05/blocked-over-limit" data-state="scr-05/blocked-over-limit"><code>scr-05/blocked-over-limit</code></a> <span>Vượt 30 món hoặc 3.000.000 ₫: báo lỗi, nút khoá</span></li>
+<li><a href="screens/scr-05-cart-checkout.html#state=scr-05/small-order" data-state="scr-05/small-order"><code>scr-05/small-order</code></a> <span>Tạm tính dưới 40.000 ₫: phí đơn nhỏ và gợi ý thêm món</span></li>
+<li><a href="screens/scr-05-cart-checkout.html#state=scr-05/fees-full" data-state="scr-05/fees-full"><code>scr-05/fees-full</code></a> <span>Có phụ phí và phần quán giảm phí giao</span></li>
+<li><a href="screens/scr-05-cart-checkout.html#state=scr-05/fee-info-sheet" data-state="scr-05/fee-info-sheet"><code>scr-05/fee-info-sheet</code></a> <span>Chạm ⓘ: bottom sheet giải thích phí</span></li>
+<li><a href="screens/scr-05-cart-checkout.html#state=scr-05/receiver-sheet" data-state="scr-05/receiver-sheet"><code>scr-05/receiver-sheet</code></a> <span>Đổi người nhận: bottom sheet tên, số điện thoại</span></li>
+<li><a href="screens/scr-05-cart-checkout.html#state=scr-05/receiver-invalid" data-state="scr-05/receiver-invalid"><code>scr-05/receiver-invalid</code></a> <span>Số điện thoại sai: báo lỗi dưới ô</span></li>
+<li><a href="screens/scr-05-cart-checkout.html#state=scr-05/payment-sheet" data-state="scr-05/payment-sheet"><code>scr-05/payment-sheet</code></a> <span>Chọn thanh toán: Tiền mặt, Ví liên kết</span></li>
+<li><a href="screens/scr-05-cart-checkout.html#state=scr-05/cash-over-limit" data-state="scr-05/cash-over-limit"><code>scr-05/cash-over-limit</code></a> <span>Tổng trên 1.000.000 ₫: ẩn Tiền mặt, nêu lý do</span></li>
+<li><a href="screens/scr-05-cart-checkout.html#state=scr-05/cash-locked" data-state="scr-05/cash-locked"><code>scr-05/cash-locked</code></a> <span>Tài khoản bị khoá tiền mặt: ẩn Tiền mặt, nêu lý do</span></li>
+<li><a href="screens/scr-05-cart-checkout.html#state=scr-05/requoting" data-state="scr-05/requoting"><code>scr-05/requoting</code></a> <span>Vừa đổi địa chỉ: đang tính lại phí và giờ giao</span></li>
+<li><a href="screens/scr-05-cart-checkout.html#state=scr-05/load-error" data-state="scr-05/load-error"><code>scr-05/load-error</code></a> <span>Kiểm tra giỏ lỗi: báo lỗi kết nối, nút Thử lại</span></li>
+<li><a href="screens/scr-05-cart-checkout.html#state=scr-05/item-removed-undo" data-state="scr-05/item-removed-undo"><code>scr-05/item-removed-undo</code></a> <span>Giảm số lượng về 0: xoá món, có Hoàn tác</span></li>
+<li><a href="screens/scr-05-cart-checkout.html#state=scr-05/reorder-entry" data-state="scr-05/reorder-entry"><code>scr-05/reorder-entry</code></a> <span>Vào từ &quot;Đặt lại&quot;: báo món đã hết bị bỏ</span></li>
+<li><a href="screens/scr-05-cart-checkout.html#state=scr-05/placing" data-state="scr-05/placing"><code>scr-05/placing</code></a> <span>Đang đặt đơn: nút loading, không bấm lại được</span></li>
+<li><a href="screens/scr-05-cart-checkout.html#state=scr-05/error-store-closed" data-state="scr-05/error-store-closed"><code>scr-05/error-store-closed</code></a> <span>Đặt lỗi: quán vừa đóng</span></li>
+<li><a href="screens/scr-05-cart-checkout.html#state=scr-05/error-wallet" data-state="scr-05/error-wallet"><code>scr-05/error-wallet</code></a> <span>Đặt lỗi: ví không đủ, lỗi ví</span></li>
+<li><a href="screens/scr-05-cart-checkout.html#state=scr-05/error-order-limit" data-state="scr-05/error-order-limit"><code>scr-05/error-order-limit</code></a> <span>Đặt lỗi: đã có 3 đơn chưa giao xong</span></li>
+<li><a href="screens/scr-05-cart-checkout.html#state=scr-05/error-refunded" data-state="scr-05/error-refunded"><code>scr-05/error-refunded</code></a> <span>Đặt lỗi sau khi trừ ví: đã hoàn ví</span></li>
+<li><a href="screens/scr-05-cart-checkout.html#state=scr-05/error-offline" data-state="scr-05/error-offline"><code>scr-05/error-offline</code></a> <span>Mất mạng khi đặt: giữ loading, chờ gửi lại</span></li>
+</ul></div>
+  <div class="card"><h3><a href="screens/scr-06-delivery-address.html">SCR-06 Địa chỉ giao</a> · 9 state</h3><ul class="states">
+<li><a href="screens/scr-06-delivery-address.html#state=scr-06/saved-list" data-state="scr-06/saved-list"><code>scr-06/saved-list</code></a> <span>Danh sách địa chỉ đã lưu, ô tìm</span></li>
+<li><a href="screens/scr-06-delivery-address.html#state=scr-06/suggestions" data-state="scr-06/suggestions"><code>scr-06/suggestions</code></a> <span>Gõ từ 2 ký tự: gợi ý địa chỉ (không dấu)</span></li>
+<li><a href="screens/scr-06-delivery-address.html#state=scr-06/no-results" data-state="scr-06/no-results"><code>scr-06/no-results</code></a> <span>Không có gợi ý nào</span></li>
+<li><a href="screens/scr-06-delivery-address.html#state=scr-06/pin-form" data-state="scr-06/pin-form"><code>scr-06/pin-form</code></a> <span>Bản đồ ghim giữa, chi tiết, ghi chú tài xế</span></li>
+<li><a href="screens/scr-06-delivery-address.html#state=scr-06/save-address" data-state="scr-06/save-address"><code>scr-06/save-address</code></a> <span>Tick &quot;Lưu địa chỉ&quot;: chọn tên Nhà, Công ty, Khác</span></li>
+<li><a href="screens/scr-06-delivery-address.html#state=scr-06/saved-limit" data-state="scr-06/saved-limit"><code>scr-06/saved-limit</code></a> <span>Đã đủ 10 địa chỉ: không lưu thêm được</span></li>
+<li><a href="screens/scr-06-delivery-address.html#state=scr-06/edit-saved" data-state="scr-06/edit-saved"><code>scr-06/edit-saved</code></a> <span>Sửa một địa chỉ đã lưu</span></li>
+<li><a href="screens/scr-06-delivery-address.html#state=scr-06/confirming" data-state="scr-06/confirming"><code>scr-06/confirming</code></a> <span>Đang kiểm tra bán kính</span></li>
+<li><a href="screens/scr-06-delivery-address.html#state=scr-06/too-far" data-state="scr-06/too-far"><code>scr-06/too-far</code></a> <span>Địa chỉ cách quán trên 10 km: báo lỗi</span></li>
+</ul>
+    <h3>Stub (màn của bước khác, chưa làm)</h3>
+    <ul class="states"><li><a href="screens/scr-10-order-history.html#state=stub/scr-10" data-state="stub/scr-10"><code>stub/scr-10</code></a> <span>SCR-10 Lịch sử đơn: nút Đặt lại</span></li>
+<li><a href="screens/wallet-topup.html#state=stub/wallet-topup" data-state="stub/wallet-topup"><code>stub/wallet-topup</code></a> <span>Nạp tiền vào ví: ngoài phạm vi</span></li></ul>
+  </div>
+</div>
+
+<h3>Tài liệu của Bước 2</h3>
+<div class="card"><table>
+<tr><th>Tài liệu</th><th>Dùng khi</th></tr>
+<tr><td><a href="specs/cart-checkout.md">Spec Bước 2</a></td><td>Phạm vi, state, phần tử, transition, logic, dữ liệu mẫu, giả định</td></tr>
+<tr><td><a href="tests/cart-checkout.test.js">Test logic Bước 2</a></td><td>Ngưỡng, công thức tiền so với spec (script chạy bằng Node)</td></tr>
+<tr><td><a href="../research/cart-checkout/index.html">Research giỏ hàng &amp; đặt đơn (ảnh)</a> · <a href="../research/cart-checkout/README.md">phân tích</a></td><td>App thật làm thế nào, ý đã áp vào prototype</td></tr>
+<tr><td><a href="../research/component-list-cart-checkout.md">Component list</a></td><td>Component của design system dùng cho SCR-05, SCR-06</td></tr>
+<tr><td><a href="../review/_generated/cart-checkout-coverage.md">Coverage</a></td><td>Mã nào thể hiện ở đâu, state đủ chưa, phần tử tự thêm (do script sinh)</td></tr>
+</table></div>
+</section>
+
+<section class="step-section" id="order-tracking" data-step="order-tracking">
+<h2>Bước 3 · Theo dõi đơn: đi thế nào</h2>
+<div class="card">
+<ol>
+  <li>Đặt đơn thành công, khách vào <b>Theo dõi đơn</b> (SCR-07) ở "Chờ quán xác nhận": đếm ngược 3 phút, còn huỷ được.</li>
+  <li>Quán nhận đơn: đang chuẩn bị, giờ giao dự kiến dạng khoảng 10 phút. Quán có thể gia hạn, báo hết món (khách chọn Bỏ món hoặc Huỷ đơn), hoặc từ chối.</li>
+  <li>Tìm tài xế, có tài xế: bản đồ, card tài xế với Gọi, Nhắn tin. Tài xế lấy món thì đang giao; tới gần 150 m thì "Tài xế đã tới".</li>
+  <li>Giao xong: nút Đánh giá. Nhánh khác: giao không thành công, không có tài xế, đơn đã huỷ (Đặt lại).</li>
+  <li>Sự kiện của quán, tài xế, máy chủ bấm ở bảng "Sự kiện máy chủ" bên trái khung máy.</li>
+</ol>
+</div>
+<p class="legend"><span><i style="background:#EADDFF;border-color:#6750A4"></i>Luồng chính</span><span><i style="background:#F3EDF7;border-color:#6750A4"></i>Nhánh</span><span><i style="background:#F9DEDC;border-color:#B3261E"></i>Huỷ, thất bại</span></p>
+<svg viewBox="0 0 1180 200" class="diagram" role="img" aria-label="Sơ đồ state chính của Bước 3">
+<defs><marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#79747E"/></marker></defs>
+<line x1="150" y1="37" x2="180" y2="37" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr3)"/>
+<line x1="330" y1="37" x2="360" y2="37" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr3)"/>
+<line x1="510" y1="37" x2="540" y2="37" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr3)"/>
+<line x1="690" y1="37" x2="720" y2="37" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr3)"/>
+<line x1="870" y1="37" x2="900" y2="37" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr3)"/>
+<line x1="1050" y1="37" x2="1060" y2="37" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr3)"/>
+<line x1="75" y1="54" x2="75" y2="100" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr3)"/>
+<line x1="255" y1="54" x2="255" y2="100" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr3)"/>
+<line x1="435" y1="54" x2="435" y2="100" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr3)"/>
+<line x1="975" y1="54" x2="975" y2="100" stroke="#79747E" stroke-width="1.3" marker-end="url(#arr3)"/>
+<a href="screens/scr-07-order-tracking.html#state=scr-07/awaiting-store"><g class="node"><rect x="0" y="20" width="150" height="34" rx="8" fill="#EADDFF" stroke="#6750A4"/><text x="75" y="41">Chờ quán xác nhận</text></g></a>
+<a href="screens/scr-07-order-tracking.html#state=scr-07/preparing"><g class="node"><rect x="180" y="20" width="150" height="34" rx="8" fill="#EADDFF" stroke="#6750A4"/><text x="255" y="41">Quán đang chuẩn bị</text></g></a>
+<a href="screens/scr-07-order-tracking.html#state=scr-07/finding-driver"><g class="node"><rect x="360" y="20" width="150" height="34" rx="8" fill="#EADDFF" stroke="#6750A4"/><text x="435" y="41">Đang tìm tài xế</text></g></a>
+<a href="screens/scr-07-order-tracking.html#state=scr-07/driver-to-store"><g class="node"><rect x="540" y="20" width="150" height="34" rx="8" fill="#EADDFF" stroke="#6750A4"/><text x="615" y="41">Tài xế tới quán</text></g></a>
+<a href="screens/scr-07-order-tracking.html#state=scr-07/delivering"><g class="node"><rect x="720" y="20" width="150" height="34" rx="8" fill="#EADDFF" stroke="#6750A4"/><text x="795" y="41">Đang giao</text></g></a>
+<a href="screens/scr-07-order-tracking.html#state=scr-07/driver-arrived"><g class="node"><rect x="900" y="20" width="150" height="34" rx="8" fill="#EADDFF" stroke="#6750A4"/><text x="975" y="41">Tài xế đã tới</text></g></a>
+<a href="screens/scr-07-order-tracking.html#state=scr-07/delivered"><g class="node"><rect x="1060" y="20" width="110" height="34" rx="8" fill="#EADDFF" stroke="#6750A4"/><text x="1115" y="41">Đã giao</text></g></a>
+<a href="screens/scr-07-order-tracking.html#state=scr-07/store-rejected"><g class="node"><rect x="0" y="100" width="150" height="34" rx="8" fill="#F9DEDC" stroke="#B3261E"/><text x="75" y="121">Quán từ chối</text></g></a>
+<a href="screens/scr-07-order-tracking.html#state=scr-07/item-out"><g class="node"><rect x="180" y="100" width="150" height="34" rx="8" fill="#F3EDF7" stroke="#6750A4"/><text x="255" y="121">Hết món</text></g></a>
+<a href="screens/scr-07-order-tracking.html#state=scr-07/no-driver"><g class="node"><rect x="360" y="100" width="150" height="34" rx="8" fill="#F9DEDC" stroke="#B3261E"/><text x="435" y="121">Không có tài xế</text></g></a>
+<a href="screens/scr-07-order-tracking.html#state=scr-07/delivery-failed"><g class="node"><rect x="900" y="100" width="150" height="34" rx="8" fill="#F9DEDC" stroke="#B3261E"/><text x="975" y="121">Giao không thành công</text></g></a>
+<a href="screens/scr-07-order-tracking.html#state=scr-07/cancelled"><g class="node"><rect x="0" y="155" width="510" height="34" rx="8" fill="#F9DEDC" stroke="#B3261E"/><text x="255" y="176">Đơn đã huỷ (Đặt lại)</text></g></a>
+</svg>
+<p class="lead" style="margin-top:6px"><small>Sơ đồ chỉ vẽ luồng chính và nhánh lớn; đủ 49 transition ở mục Transitions của spec. Bấm vào ô để mở state đó.</small></p>
+
+<h3>Màn và state của Bước 3</h3>
+<div class="card"><h3><a href="screens/scr-07-order-tracking.html">SCR-07 Theo dõi đơn</a> · 26 state</h3><ul class="states">
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/awaiting-store" data-state="scr-07/awaiting-store"><code>scr-07/awaiting-store</code></a> <span>Vừa đặt: chờ quán xác nhận, đếm ngược 3 phút, link Huỷ đơn</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/preparing" data-state="scr-07/preparing"><code>scr-07/preparing</code></a> <span>Quán nhận đơn: đang chuẩn bị, giờ giao dự kiến, Cần hỗ trợ</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/eta-extended" data-state="scr-07/eta-extended"><code>scr-07/eta-extended</code></a> <span>Quán gia hạn +5 hoặc +10 phút: giờ mới, push</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/item-out" data-state="scr-07/item-out"><code>scr-07/item-out</code></a> <span>Quán báo hết một món: popup Bỏ món / Huỷ đơn</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/item-decision-error" data-state="scr-07/item-decision-error"><code>scr-07/item-decision-error</code></a> <span>Gửi lựa chọn món hết bị lỗi: popup giữ nguyên, báo lỗi</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/item-removed" data-state="scr-07/item-removed"><code>scr-07/item-removed</code></a> <span>Đã bỏ món: tổng mới, tiền hoàn nếu trả ví</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/finding-driver" data-state="scr-07/finding-driver"><code>scr-07/finding-driver</code></a> <span>Đang tìm tài xế, đã tìm bao nhiêu phút</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/driver-to-store" data-state="scr-07/driver-to-store"><code>scr-07/driver-to-store</code></a> <span>Có tài xế: đang tới quán, bản đồ, card tài xế</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/driver-changed" data-state="scr-07/driver-changed"><code>scr-07/driver-changed</code></a> <span>Đổi tài xế: toast, card tài xế mới</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/delivering" data-state="scr-07/delivering"><code>scr-07/delivering</code></a> <span>Đang giao tới bạn (trả ví)</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/delivering-cash" data-state="scr-07/delivering-cash"><code>scr-07/delivering-cash</code></a> <span>Đang giao, đơn tiền mặt: nhắc chuẩn bị tiền</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/eta-delayed" data-state="scr-07/eta-delayed"><code>scr-07/eta-delayed</code></a> <span>Giờ tới trễ hơn 5 phút: giờ mới, push</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/location-stale" data-state="scr-07/location-stale"><code>scr-07/location-stale</code></a> <span>Vị trí tài xế ngừng cập nhật quá 15 giây</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/driver-arrived" data-state="scr-07/driver-arrived"><code>scr-07/driver-arrived</code></a> <span>Tài xế đã tới: đồng hồ chờ, nút Gọi lớn</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/chat-sheet" data-state="scr-07/chat-sheet"><code>scr-07/chat-sheet</code></a> <span>Nhắn tin cho tài xế: tin nhắn nhanh, ô nhập 200 ký tự</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/chat-send-error" data-state="scr-07/chat-send-error"><code>scr-07/chat-send-error</code></a> <span>Gửi tin lỗi: chạm để gửi lại</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/calling" data-state="scr-07/calling"><code>scr-07/calling</code></a> <span>Đang gọi qua số trung gian</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/call-error" data-state="scr-07/call-error"><code>scr-07/call-error</code></a> <span>Gọi lỗi: gợi ý nhắn tin</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/delivered" data-state="scr-07/delivered"><code>scr-07/delivered</code></a> <span>Đã giao: nút Đánh giá</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/delivered-photo" data-state="scr-07/delivered-photo"><code>scr-07/delivered-photo</code></a> <span>Đã giao không tận tay: ảnh xác nhận</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/delivery-failed" data-state="scr-07/delivery-failed"><code>scr-07/delivery-failed</code></a> <span>Giao không thành công: Cần hỗ trợ, Báo sự cố</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/store-rejected" data-state="scr-07/store-rejected"><code>scr-07/store-rejected</code></a> <span>Quán từ chối hoặc không phản hồi: popup, hoàn tiền nếu trả ví</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/no-driver" data-state="scr-07/no-driver"><code>scr-07/no-driver</code></a> <span>Quá 25 phút không có tài xế: popup, Đặt lại</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/cancelled" data-state="scr-07/cancelled"><code>scr-07/cancelled</code></a> <span>Đơn đã huỷ: lý do, tiền hoàn, Đặt lại</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/reconnecting" data-state="scr-07/reconnecting"><code>scr-07/reconnecting</code></a> <span>Mất kết nối: banner Đang kết nối lại</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/detail-expanded" data-state="scr-07/detail-expanded"><code>scr-07/detail-expanded</code></a> <span>Mở Chi tiết đơn: món, tổng, thanh toán, địa chỉ</span></li>
+</ul>
+<p><small>Màn đích của bước khác: Đánh giá (SCR-08), Báo sự cố (SCR-09), Cần hỗ trợ, luồng Huỷ đơn: do Bước 4 dựng.</small></p></div>
+
+<h3>Tài liệu của Bước 3</h3>
+<div class="card"><table>
+<tr><th>Tài liệu</th><th>Dùng khi</th></tr>
+<tr><td><a href="specs/order-tracking.md">Spec Bước 3</a> (chờ duyệt)</td><td>Phạm vi, state, phần tử, transition, logic, dữ liệu mẫu, giả định</td></tr>
+<tr><td><a href="tests/order-tracking.test.js">Test logic Bước 3</a></td><td>Ngưỡng thời gian, tiền khi bỏ món, hoàn tiền so với spec</td></tr>
+<tr><td><a href="../research/order-tracking/index.html">Research theo dõi đơn (ảnh)</a> · <a href="../research/order-tracking/README.md">phân tích</a></td><td>App thật làm thế nào, ý đã áp vào prototype</td></tr>
+<tr><td><a href="../research/component-list-order-tracking.md">Component list</a></td><td>Component của design system dùng cho SCR-07</td></tr>
+<tr><td><a href="../review/_generated/order-tracking-coverage.md">Coverage</a></td><td>Mã nào thể hiện ở đâu, state đủ chưa, phần tử tự thêm (do script sinh)</td></tr>
+</table></div>
+</section>
+
+<section class="step-section" id="cancel-rate-report" data-step="cancel-rate-report">
+<h2>Bước 4 · Huỷ, đánh giá &amp; sự cố: đi thế nào</h2>
+<div class="card">
+<ol>
+  <li>Ở "Chờ quán xác nhận", khách chạm <b>Huỷ đơn</b> trên SCR-07: chọn 1 trong 6 lý do, xác nhận; trả ví thì hoàn đủ tiền. Quán vừa nhận đơn thì không huỷ được, có nút Cần hỗ trợ.</li>
+  <li>Đơn đã giao: <b>Đánh giá &amp; tip</b> (SCR-08) chấm sao quán, nhãn (bắt buộc khi 1–2 sao), bình luận, ảnh, sao tài xế, tip từ ví trong 24 giờ.</li>
+  <li>Trong 2 giờ sau giao: <b>Báo sự cố</b> (SCR-09) chọn loại, món, số lượng, chụp ảnh; thấy trước số tiền hoàn; tự hoàn vào ví hoặc chờ duyệt.</li>
+  <li><b>Lịch sử đơn</b> (SCR-10): 3 tab, chi tiết đơn với nút theo hạn (Đánh giá, Tip, Báo sự cố, Đặt lại). Đặt lại mở Giỏ hàng của Bước 2.</li>
+</ol>
+</div>
+
+<h3>Màn và state của Bước 4</h3>
+<div class="card"><h3><a href="screens/scr-08-rate-tip.html">SCR-08 Đánh giá &amp; tip</a> · 19 state</h3><ul class="states">
+<li><a href="screens/scr-08-rate-tip.html#state=scr-08/empty" data-state="scr-08/empty"><code>scr-08/empty</code></a> <span>Mới mở: sao quán, sao tài xế trống, khối tip</span></li>
+<li><a href="screens/scr-08-rate-tip.html#state=scr-08/rated-high" data-state="scr-08/rated-high"><code>scr-08/rated-high</code></a> <span>4–5 sao: nhãn khen, không bắt buộc</span></li>
+<li><a href="screens/scr-08-rate-tip.html#state=scr-08/rated-low" data-state="scr-08/rated-low"><code>scr-08/rated-low</code></a> <span>1–3 sao: nhãn chê, bắt buộc khi 1–2 sao</span></li>
+<li><a href="screens/scr-08-rate-tip.html#state=scr-08/tags-required" data-state="scr-08/tags-required"><code>scr-08/tags-required</code></a> <span>1–2 sao chưa chọn nhãn: lỗi &quot;Chọn ít nhất 1 lý do&quot;</span></li>
+<li><a href="screens/scr-08-rate-tip.html#state=scr-08/issue-suggestion" data-state="scr-08/issue-suggestion"><code>scr-08/issue-suggestion</code></a> <span>Nhãn Thiếu món, Sai món… trong 2 giờ: gợi ý Báo sự cố</span></li>
+<li><a href="screens/scr-08-rate-tip.html#state=scr-08/photo-source-sheet" data-state="scr-08/photo-source-sheet"><code>scr-08/photo-source-sheet</code></a> <span>Chọn nguồn ảnh: chụp, thư viện</span></li>
+<li><a href="screens/scr-08-rate-tip.html#state=scr-08/photo-too-large" data-state="scr-08/photo-too-large"><code>scr-08/photo-too-large</code></a> <span>Ảnh trên 10 MB: không thêm, báo lỗi</span></li>
+<li><a href="screens/scr-08-rate-tip.html#state=scr-08/driver-rated" data-state="scr-08/driver-rated"><code>scr-08/driver-rated</code></a> <span>Chấm sao tài xế: nhãn theo số sao</span></li>
+<li><a href="screens/scr-08-rate-tip.html#state=scr-08/tip-selected" data-state="scr-08/tip-selected"><code>scr-08/tip-selected</code></a> <span>Chọn mức tip, thấy số dư ví</span></li>
+<li><a href="screens/scr-08-rate-tip.html#state=scr-08/tip-other" data-state="scr-08/tip-other"><code>scr-08/tip-other</code></a> <span>Số khác: ô nhập số tiền</span></li>
+<li><a href="screens/scr-08-rate-tip.html#state=scr-08/tip-invalid" data-state="scr-08/tip-invalid"><code>scr-08/tip-invalid</code></a> <span>Tip ngoài 1.000–200.000 ₫: báo lỗi</span></li>
+<li><a href="screens/scr-08-rate-tip.html#state=scr-08/tip-hidden" data-state="scr-08/tip-hidden"><code>scr-08/tip-hidden</code></a> <span>Quá 24 giờ hoặc chưa liên kết ví: ẩn tip</span></li>
+<li><a href="screens/scr-08-rate-tip.html#state=scr-08/tip-only" data-state="scr-08/tip-only"><code>scr-08/tip-only</code></a> <span>Đã đánh giá, mở từ nút Tip: chỉ khối tip</span></li>
+<li><a href="screens/scr-08-rate-tip.html#state=scr-08/submitting" data-state="scr-08/submitting"><code>scr-08/submitting</code></a> <span>Đang gửi</span></li>
+<li><a href="screens/scr-08-rate-tip.html#state=scr-08/submitted" data-state="scr-08/submitted"><code>scr-08/submitted</code></a> <span>Gửi xong: cảm ơn, về màn trước</span></li>
+<li><a href="screens/scr-08-rate-tip.html#state=scr-08/tip-sent" data-state="scr-08/tip-sent"><code>scr-08/tip-sent</code></a> <span>Chỉ tip: đã gửi tip</span></li>
+<li><a href="screens/scr-08-rate-tip.html#state=scr-08/tip-failed" data-state="scr-08/tip-failed"><code>scr-08/tip-failed</code></a> <span>Đánh giá đã lưu, tip lỗi (ví không đủ)</span></li>
+<li><a href="screens/scr-08-rate-tip.html#state=scr-08/expired" data-state="scr-08/expired"><code>scr-08/expired</code></a> <span>Quá 7 ngày: không đánh giá được</span></li>
+<li><a href="screens/scr-08-rate-tip.html#state=scr-08/offline" data-state="scr-08/offline"><code>scr-08/offline</code></a> <span>Mất mạng: giữ dữ liệu, gửi lại được</span></li>
+</ul></div>
+<div class="card"><h3><a href="screens/scr-09-report-issue.html">SCR-09 Báo sự cố</a> · 14 state</h3><ul class="states">
+<li><a href="screens/scr-09-report-issue.html#state=scr-09/type-select" data-state="scr-09/type-select"><code>scr-09/type-select</code></a> <span>Chọn 1 trong 5 loại sự cố</span></li>
+<li><a href="screens/scr-09-report-issue.html#state=scr-09/item-issue" data-state="scr-09/item-issue"><code>scr-09/item-issue</code></a> <span>Loại về món: chọn món, số lượng, ảnh, thấy số tiền hoàn</span></li>
+<li><a href="screens/scr-09-report-issue.html#state=scr-09/not-received" data-state="scr-09/not-received"><code>scr-09/not-received</code></a> <span>Không nhận được đơn: tổng đơn, chờ hỗ trợ xem xét</span></li>
+<li><a href="screens/scr-09-report-issue.html#state=scr-09/failed-delivery" data-state="scr-09/failed-delivery"><code>scr-09/failed-delivery</code></a> <span>Đơn giao không thành công: chỉ loại Không nhận được đơn</span></li>
+<li><a href="screens/scr-09-report-issue.html#state=scr-09/prefilled" data-state="scr-09/prefilled"><code>scr-09/prefilled</code></a> <span>Mở từ gợi ý ở SCR-08: loại chọn sẵn</span></li>
+<li><a href="screens/scr-09-report-issue.html#state=scr-09/photo-source-sheet" data-state="scr-09/photo-source-sheet"><code>scr-09/photo-source-sheet</code></a> <span>Chọn nguồn ảnh: chụp, thư viện</span></li>
+<li><a href="screens/scr-09-report-issue.html#state=scr-09/missing-type" data-state="scr-09/missing-type"><code>scr-09/missing-type</code></a> <span>Gửi khi chưa chọn loại</span></li>
+<li><a href="screens/scr-09-report-issue.html#state=scr-09/missing-items" data-state="scr-09/missing-items"><code>scr-09/missing-items</code></a> <span>Gửi khi chưa chọn món</span></li>
+<li><a href="screens/scr-09-report-issue.html#state=scr-09/missing-photo" data-state="scr-09/missing-photo"><code>scr-09/missing-photo</code></a> <span>Gửi khi chưa có ảnh</span></li>
+<li><a href="screens/scr-09-report-issue.html#state=scr-09/submitting" data-state="scr-09/submitting"><code>scr-09/submitting</code></a> <span>Đang gửi</span></li>
+<li><a href="screens/scr-09-report-issue.html#state=scr-09/upload-error" data-state="scr-09/upload-error"><code>scr-09/upload-error</code></a> <span>Mất mạng: giữ dữ liệu, gửi lại được</span></li>
+<li><a href="screens/scr-09-report-issue.html#state=scr-09/result-refunded" data-state="scr-09/result-refunded"><code>scr-09/result-refunded</code></a> <span>Tự động hoàn vào ví</span></li>
+<li><a href="screens/scr-09-report-issue.html#state=scr-09/result-pending" data-state="scr-09/result-pending"><code>scr-09/result-pending</code></a> <span>Chờ duyệt, phản hồi trong 24 giờ</span></li>
+<li><a href="screens/scr-09-report-issue.html#state=scr-09/expired" data-state="scr-09/expired"><code>scr-09/expired</code></a> <span>Quá 2 giờ: không báo được</span></li>
+</ul></div>
+<div class="card"><h3><a href="screens/scr-10-order-history.html">SCR-10 Lịch sử đơn &amp; chi tiết</a> · 16 state</h3><ul class="states">
+<li><a href="screens/scr-10-order-history.html#state=scr-10/tab-active" data-state="scr-10/tab-active"><code>scr-10/tab-active</code></a> <span>Tab Đang giao: chạm thẻ mở Theo dõi đơn</span></li>
+<li><a href="screens/scr-10-order-history.html#state=scr-10/tab-delivered" data-state="scr-10/tab-delivered"><code>scr-10/tab-delivered</code></a> <span>Tab Đã giao (gồm giao không thành công), 6 tháng</span></li>
+<li><a href="screens/scr-10-order-history.html#state=scr-10/tab-cancelled" data-state="scr-10/tab-cancelled"><code>scr-10/tab-cancelled</code></a> <span>Tab Đã huỷ</span></li>
+<li><a href="screens/scr-10-order-history.html#state=scr-10/tab-empty" data-state="scr-10/tab-empty"><code>scr-10/tab-empty</code></a> <span>Tab không có đơn</span></li>
+<li><a href="screens/scr-10-order-history.html#state=scr-10/detail-delivered" data-state="scr-10/detail-delivered"><code>scr-10/detail-delivered</code></a> <span>Chi tiết đơn vừa giao: Đánh giá, Tip, Báo sự cố, Đặt lại</span></li>
+<li><a href="screens/scr-10-order-history.html#state=scr-10/detail-reviewed" data-state="scr-10/detail-reviewed"><code>scr-10/detail-reviewed</code></a> <span>Đã đánh giá: hiện đánh giá đã gửi</span></li>
+<li><a href="screens/scr-10-order-history.html#state=scr-10/detail-failed" data-state="scr-10/detail-failed"><code>scr-10/detail-failed</code></a> <span>Giao không thành công: Báo sự cố, Đặt lại</span></li>
+<li><a href="screens/scr-10-order-history.html#state=scr-10/detail-cancelled" data-state="scr-10/detail-cancelled"><code>scr-10/detail-cancelled</code></a> <span>Đơn đã huỷ: lý do, tiền hoàn, Đặt lại</span></li>
+<li><a href="screens/scr-10-order-history.html#state=scr-10/detail-issue-sent" data-state="scr-10/detail-issue-sent"><code>scr-10/detail-issue-sent</code></a> <span>Yêu cầu sự cố đã gửi</span></li>
+<li><a href="screens/scr-10-order-history.html#state=scr-10/detail-issue-pending" data-state="scr-10/detail-issue-pending"><code>scr-10/detail-issue-pending</code></a> <span>Yêu cầu sự cố đang chờ duyệt</span></li>
+<li><a href="screens/scr-10-order-history.html#state=scr-10/detail-issue-refunded" data-state="scr-10/detail-issue-refunded"><code>scr-10/detail-issue-refunded</code></a> <span>Yêu cầu sự cố đã hoàn tiền</span></li>
+<li><a href="screens/scr-10-order-history.html#state=scr-10/detail-issue-rejected" data-state="scr-10/detail-issue-rejected"><code>scr-10/detail-issue-rejected</code></a> <span>Yêu cầu sự cố bị từ chối: lý do</span></li>
+<li><a href="screens/scr-10-order-history.html#state=scr-10/issue-expired" data-state="scr-10/issue-expired"><code>scr-10/issue-expired</code></a> <span>Bấm Báo sự cố khi vừa quá 2 giờ: báo hết hạn</span></li>
+<li><a href="screens/scr-10-order-history.html#state=scr-10/reorder-replace-cart" data-state="scr-10/reorder-replace-cart"><code>scr-10/reorder-replace-cart</code></a> <span>Đặt lại khi giỏ có món quán khác: hỏi thay giỏ</span></li>
+<li><a href="screens/scr-10-order-history.html#state=scr-10/reorder-all-out" data-state="scr-10/reorder-all-out"><code>scr-10/reorder-all-out</code></a> <span>Đặt lại khi mọi món đã hết</span></li>
+<li><a href="screens/scr-10-order-history.html#state=scr-10/offline" data-state="scr-10/offline"><code>scr-10/offline</code></a> <span>Mất mạng: nút Thử lại</span></li>
+</ul></div>
+<div class="card"><h3>SCR-07 · luồng huỷ đơn · 6 state (chưa gắn vào SCR-07)</h3><ul class="states">
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/cancel-sheet" data-state="scr-07/cancel-sheet"><code>scr-07/cancel-sheet</code></a> <span>Sheet chọn lý do huỷ, số tiền sẽ hoàn khi trả ví</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/cancel-reason-other" data-state="scr-07/cancel-reason-other"><code>scr-07/cancel-reason-other</code></a> <span>Chọn Khác: ô nhập 100 ký tự</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/cancel-submitting" data-state="scr-07/cancel-submitting"><code>scr-07/cancel-submitting</code></a> <span>Đang huỷ</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/cancel-done" data-state="scr-07/cancel-done"><code>scr-07/cancel-done</code></a> <span>Đã huỷ: báo số tiền hoàn về ví</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/cancel-too-late" data-state="scr-07/cancel-too-late"><code>scr-07/cancel-too-late</code></a> <span>Quán vừa nhận đơn: không huỷ được, Cần hỗ trợ</span></li>
+<li><a href="screens/scr-07-order-tracking.html#state=scr-07/cancel-offline" data-state="scr-07/cancel-offline"><code>scr-07/cancel-offline</code></a> <span>Mất mạng: giữ lý do, bấm lại được</span></li>
+</ul><p><small>Luồng huỷ ở <code>assets/cancel-flow.js</code>; mở được trên SCR-07 khi màn đó nạp file này và khai báo 6 state.</small></p></div>
+<div class="card"><h3>Stub (màn ngoài phạm vi)</h3><ul class="states">
+<li><a href="screens/support.html#state=stub/support" data-state="stub/support"><code>stub/support</code></a> <span>Kênh hỗ trợ: đích của Cần hỗ trợ</span></li>
+</ul></div>
+
+<h3>Tài liệu của Bước 4</h3>
+<div class="card"><table>
+<tr><th>Tài liệu</th><th>Dùng khi</th></tr>
+<tr><td><a href="specs/cancel-rate-report.md">Spec Bước 4</a> (chờ duyệt)</td><td>Phạm vi, state, phần tử, transition, logic, dữ liệu mẫu, giả định</td></tr>
+<tr><td><a href="tests/cancel-rate-report.test.js">Test logic Bước 4</a></td><td>Hạn hành động, nhãn, tip, số tiền hoàn, tự động duyệt, đặt lại so với spec</td></tr>
+<tr><td><a href="../research/cancel-rate-report/index.html">Research huỷ, đánh giá &amp; sự cố (ảnh)</a> · <a href="../research/cancel-rate-report/README.md">phân tích</a></td><td>App thật làm thế nào, ý đã áp vào prototype</td></tr>
+<tr><td><a href="../research/component-list-cancel-rate-report.md">Component list</a></td><td>Component của design system dùng cho SCR-08, SCR-09, SCR-10, sheet huỷ</td></tr>
+<tr><td><a href="../review/_generated/cancel-rate-report-coverage.md">Coverage</a></td><td>Mã nào thể hiện ở đâu, state đủ chưa, phần tử tự thêm (do script sinh)</td></tr>
+</table></div>
+</section>
+
+<h2>Tài liệu chung của prototype</h2>
+<div class="card"><table>
+<tr><th>Tài liệu</th><th>Dùng khi</th></tr>
+<tr><td><a href="../../../_shared/prototype-conventions.md">Quy ước prototype</a></td><td>Cách gắn nguồn, State ID, chế độ Xem nguồn, script kiểm tra</td></tr>
+<tr><td><a href="../../../../decisions/open-questions/F001-food-ordering.md">Open Questions</a></td><td>Câu hỏi chưa chốt; giả định tạm trong prototype trỏ về đây</td></tr>
+</table></div>
+</main>
+<script src="../../../_shared/prototype-os/index-links.js"></script>
+</body>
+</html>

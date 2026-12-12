@@ -1,0 +1,101 @@
+/* Theme của sản phẩm 2food. Mỗi vai màu của core (--ds-theme-<vai>-<bậc>) trỏ vào một họ Primitive.
+   Đổi màu sản phẩm: đổi tên họ ở khối tương ứng. Không ghi mã màu; không khai Light/Dark ở đây (Semantic của core lo).
+   Bảng vai và họ đang chọn: README.md cùng thư mục. */
+:root {
+  /* brand → orange: Màu thương hiệu: primary */
+  --ds-theme-brand-50: var(--ds-primitive-orange-50);
+  --ds-theme-brand-100: var(--ds-primitive-orange-100);
+  --ds-theme-brand-200: var(--ds-primitive-orange-200);
+  --ds-theme-brand-300: var(--ds-primitive-orange-300);
+  --ds-theme-brand-400: var(--ds-primitive-orange-400);
+  --ds-theme-brand-500: var(--ds-primitive-orange-500);
+  --ds-theme-brand-600: var(--ds-primitive-orange-600);
+  --ds-theme-brand-700: var(--ds-primitive-orange-700);
+  --ds-theme-brand-800: var(--ds-primitive-orange-800);
+  --ds-theme-brand-900: var(--ds-primitive-orange-900);
+  --ds-theme-brand-950: var(--ds-primitive-orange-950);
+  /* secondary → orange: Bề mặt tô nhẹ, mục đã chọn */
+  --ds-theme-secondary-50: var(--ds-primitive-orange-50);
+  --ds-theme-secondary-100: var(--ds-primitive-orange-100);
+  --ds-theme-secondary-200: var(--ds-primitive-orange-200);
+  --ds-theme-secondary-300: var(--ds-primitive-orange-300);
+  --ds-theme-secondary-400: var(--ds-primitive-orange-400);
+  --ds-theme-secondary-500: var(--ds-primitive-orange-500);
+  --ds-theme-secondary-600: var(--ds-primitive-orange-600);
+  --ds-theme-secondary-700: var(--ds-primitive-orange-700);
+  --ds-theme-secondary-800: var(--ds-primitive-orange-800);
+  --ds-theme-secondary-900: var(--ds-primitive-orange-900);
+  --ds-theme-secondary-950: var(--ds-primitive-orange-950);
+  /* accent → amber: Điểm nhấn phụ, cảnh báo */
+  --ds-theme-accent-50: var(--ds-primitive-amber-50);
+  --ds-theme-accent-100: var(--ds-primitive-amber-100);
+  --ds-theme-accent-200: var(--ds-primitive-amber-200);
+  --ds-theme-accent-300: var(--ds-primitive-amber-300);
+  --ds-theme-accent-400: var(--ds-primitive-amber-400);
+  --ds-theme-accent-500: var(--ds-primitive-amber-500);
+  --ds-theme-accent-600: var(--ds-primitive-amber-600);
+  --ds-theme-accent-700: var(--ds-primitive-amber-700);
+  --ds-theme-accent-800: var(--ds-primitive-amber-800);
+  --ds-theme-accent-900: var(--ds-primitive-amber-900);
+  --ds-theme-accent-950: var(--ds-primitive-amber-950);
+  /* neutral → stone: Nền, chữ */
+  --ds-theme-neutral-50: var(--ds-primitive-stone-50);
+  --ds-theme-neutral-100: var(--ds-primitive-stone-100);
+  --ds-theme-neutral-200: var(--ds-primitive-stone-200);
+  --ds-theme-neutral-300: var(--ds-primitive-stone-300);
+  --ds-theme-neutral-400: var(--ds-primitive-stone-400);
+  --ds-theme-neutral-500: var(--ds-primitive-stone-500);
+  --ds-theme-neutral-600: var(--ds-primitive-stone-600);
+  --ds-theme-neutral-700: var(--ds-primitive-stone-700);
+  --ds-theme-neutral-800: var(--ds-primitive-stone-800);
+  --ds-theme-neutral-900: var(--ds-primitive-stone-900);
+  --ds-theme-neutral-950: var(--ds-primitive-stone-950);
+  /* neutral-variant → stone: Viền, chữ phụ */
+  --ds-theme-neutral-variant-50: var(--ds-primitive-stone-50);
+  --ds-theme-neutral-variant-100: var(--ds-primitive-stone-100);
+  --ds-theme-neutral-variant-200: var(--ds-primitive-stone-200);
+  --ds-theme-neutral-variant-300: var(--ds-primitive-stone-300);
+  --ds-theme-neutral-variant-400: var(--ds-primitive-stone-400);
+  --ds-theme-neutral-variant-500: var(--ds-primitive-stone-500);
+  --ds-theme-neutral-variant-600: var(--ds-primitive-stone-600);
+  --ds-theme-neutral-variant-700: var(--ds-primitive-stone-700);
+  --ds-theme-neutral-variant-800: var(--ds-primitive-stone-800);
+  --ds-theme-neutral-variant-900: var(--ds-primitive-stone-900);
+  --ds-theme-neutral-variant-950: var(--ds-primitive-stone-950);
+  /* danger → red: Lỗi */
+  --ds-theme-danger-50: var(--ds-primitive-red-50);
+  --ds-theme-danger-100: var(--ds-primitive-red-100);
+  --ds-theme-danger-200: var(--ds-primitive-red-200);
+  --ds-theme-danger-300: var(--ds-primitive-red-300);
+  --ds-theme-danger-400: var(--ds-primitive-red-400);
+  --ds-theme-danger-500: var(--ds-primitive-red-500);
+  --ds-theme-danger-600: var(--ds-primitive-red-600);
+  --ds-theme-danger-700: var(--ds-primitive-red-700);
+  --ds-theme-danger-800: var(--ds-primitive-red-800);
+  --ds-theme-danger-900: var(--ds-primitive-red-900);
+  --ds-theme-danger-950: var(--ds-primitive-red-950);
+  /* success → green: Thành công */
+  --ds-theme-success-50: var(--ds-primitive-green-50);
+  --ds-theme-success-100: var(--ds-primitive-green-100);
+  --ds-theme-success-200: var(--ds-primitive-green-200);
+  --ds-theme-success-300: var(--ds-primitive-green-300);
+  --ds-theme-success-400: var(--ds-primitive-green-400);
+  --ds-theme-success-500: var(--ds-primitive-green-500);
+  --ds-theme-success-600: var(--ds-primitive-green-600);
+  --ds-theme-success-700: var(--ds-primitive-green-700);
+  --ds-theme-success-800: var(--ds-primitive-green-800);
+  --ds-theme-success-900: var(--ds-primitive-green-900);
+  --ds-theme-success-950: var(--ds-primitive-green-950);
+  /* rating → amber: Sao đánh giá */
+  --ds-theme-rating-50: var(--ds-primitive-amber-50);
+  --ds-theme-rating-100: var(--ds-primitive-amber-100);
+  --ds-theme-rating-200: var(--ds-primitive-amber-200);
+  --ds-theme-rating-300: var(--ds-primitive-amber-300);
+  --ds-theme-rating-400: var(--ds-primitive-amber-400);
+  --ds-theme-rating-500: var(--ds-primitive-amber-500);
+  --ds-theme-rating-600: var(--ds-primitive-amber-600);
+  --ds-theme-rating-700: var(--ds-primitive-amber-700);
+  --ds-theme-rating-800: var(--ds-primitive-amber-800);
+  --ds-theme-rating-900: var(--ds-primitive-amber-900);
+  --ds-theme-rating-950: var(--ds-primitive-amber-950);
+}

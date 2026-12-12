@@ -1,0 +1,24 @@
+/* Bottom action bar (custom) · design system core · spec: spec.md
+   Thanh dính đáy chứa hành động chính của màn. Ghép từ Button (../button/button.css).
+   Chỉ dùng token --ds-* khai trong ../tokens/tokens.css.
+   --ds-size-safe-area-bottom: prototype gán theo khung máy. */
+.ds-bottom-action-bar {
+  flex: none; box-sizing: border-box; width: 100%;
+  display: flex; flex-direction: column; gap: var(--ds-space-sm);
+  padding: var(--ds-space-md) var(--ds-space-lg) calc(var(--ds-space-md) + var(--ds-size-safe-area-bottom, 0px));
+  background: var(--ds-color-surface-container); color: var(--ds-color-on-surface);
+}
+.ds-bottom-action-bar--fixed { position: absolute; left: 0; right: 0; bottom: 0; }
+
+/* Dòng chữ dưới nút: lý do nút bị khoá hoặc ghi chú */
+.ds-bottom-action-bar__reason {
+  margin: 0; text-align: center; color: var(--ds-color-error);
+  font: var(--ds-type-body-small); letter-spacing: var(--ds-type-body-small-tracking);
+}
+
+/* actions: 1–2 nút trên một hàng */
+.ds-bottom-action-bar--actions { flex-direction: row; flex-wrap: wrap; }
+.ds-bottom-action-bar--actions > .ds-button { flex: 1 1 40%; height: var(--ds-size-touch-target); }
+
+/* floating: thanh trong suốt, nội dung nổi trên màn (ví dụ một nút lớn) */
+.ds-bottom-action-bar--floating { background: transparent; padding-top: 0; }

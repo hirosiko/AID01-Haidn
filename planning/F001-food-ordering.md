@@ -1,0 +1,31 @@
+# Screen inventory: F001-food-ordering
+
+> **Đọc file này khi** cần biết màn nào còn thiếu, cần state nào, hoặc vừa dựng xong một màn. Nguồn: SRS `../doc/ba/srs/F001-food-ordering.md` mục 4, 5, 7, 9. Cột Prototype: ☐ chưa dựng, ☑ đã dựng kèm link tới màn trong `../design/features/F001-food-ordering/prototype/`.
+
+Mỗi state trong bảng đều có trong SRS; cột Nguồn ghi mục hoặc mã để kiểm lại. Mỗi mã BR, MSG, UC của SRS phải xuất hiện ở một màn hoặc ở mục "Không gắn với màn nào"; kiểm bằng `python3 scripts/build-code-index.py`.
+
+| Màn | Bước | Trạng thái và trường hợp cần có | Nguồn (SRS) | Prototype |
+|---|---|---|---|---|
+| SCR-01 Trang chủ | 1 | Địa chỉ giao mặc định · thẻ quán (thời gian dự kiến dạng khoảng, phí giao ước tính, "Quán mới" khi < 10 lượt) · chỉ quán trong 10 km · có/không có đơn đang giao (banner; nhiều đơn → "{n} đơn đang giao") · có/không có giỏ (thanh giỏ) · dải Đặt lại (5 đơn đã giao gần nhất) · tải thêm khi cuộn · ngoài vùng phục vụ (MSG-01, không hiện quán) · không có quán trong 10 km (empty state) · từ chối quyền vị trí → chọn địa chỉ thủ công · lỗi mạng (MSG-06) | Mục 7 SCR-01; UC-01 (A4, E1, E2, E4); BR-01, BR-02, BR-03, BR-05, BR-06, BR-34; MSG-01, MSG-06 | ☐ |
+| SCR-02 Tìm kiếm | 1 | Gợi ý khi gõ (sau 2 ký tự) · tìm gần đây (5 từ khoá) · lọc, sắp xếp · không có kết quả (MSG-02) · quán đóng xếp cuối | Mục 7 SCR-02; UC-01 (E3); BR-04, BR-06, BR-07; MSG-02 | ☐ |
+| SCR-03 Trang quán | 1 | Banner `SAP_DONG` / `DONG_CUA` / `TAM_NGUNG` · món Hết món (chạm không mở tuỳ chọn) · món không có tuỳ chọn ("+" thêm thẳng) · món đã trong giỏ ("−" "+") · thanh giỏ có/không · giỏ có quán khác (MSG-04) · quán vừa đóng (MSG-03) | Mục 7 SCR-03; UC-02 (sơ đồ nhánh "Món hết", A1, A2, A4, E1); BR-04, BR-08, BR-09; MSG-03, MSG-04 | ☐ |
+| SCR-04 Tuỳ chọn món | 1 | Nút thêm: `THIEU_LUA_CHON` · `SAN_SANG` · `KHONG_DAT_DUOC` · `DA_THEM` · vượt max lựa chọn (lựa chọn khác disabled) · lựa chọn hết ("Hết") · số lượng 1–20 · món vừa hết khi bấm thêm (MSG-05) · lỗi mạng (MSG-06) | Mục 4.1; mục 7 SCR-04; UC-02 (A3, E2, E3); BR-10; MSG-05, MSG-06 | ☐ |
+| SCR-05 Giỏ hàng & xác nhận | 2 | Nút đặt: `DANG_KIEM_TRA` · `SAN_SANG` · `THIEU_THONG_TIN` · `KHONG_DAT_DUOC` · `DANG_DAT` · món Hết món / Giá đã thay đổi (MSG-07) · người nhận đổi được · ghi chú cho quán, dụng cụ ăn uống · bảng phí và giải thích (ⓘ) · phí đơn nhỏ (gợi ý thêm món) · giờ giao dự kiến theo địa chỉ cuối · tiền mặt / ví · tiền mặt không khả dụng (MSG-10, MSG-35) · vượt giới hạn đơn (MSG-09) · lỗi đặt đơn: quán vừa đóng (MSG-11), ví lỗi (MSG-12), đủ 3 đơn (MSG-13), tạo đơn lỗi sau khi trừ ví (MSG-15), mất mạng (MSG-16) | Mục 4.2; mục 7 SCR-05; UC-03, UC-04; BR-11, BR-13, BR-14, BR-15, BR-16, BR-17, BR-18, BR-19, BR-20, BR-21, BR-22, BR-43; MSG-07, MSG-09, MSG-10, MSG-11, MSG-12, MSG-13, MSG-15, MSG-16, MSG-35 | ☑ [SCR-05](../design/features/F001-food-ordering/prototype/screens/scr-05-cart-checkout.html) |
+| SCR-06 Địa chỉ giao | 2 | Gợi ý địa chỉ (sau 2 ký tự) · địa chỉ đã lưu (≤ 10; sửa, xoá) · kéo ghim · lưu địa chỉ với tên · quán không giao tới địa chỉ (> 10 km, MSG-08) | Mục 7 SCR-06; UC-03 (A1, E2); BR-12; MSG-08 | ☑ [SCR-06](../design/features/F001-food-ordering/prototype/screens/scr-06-delivery-address.html) |
+| SCR-07 Theo dõi đơn | 3 | Vừa đặt xong (MSG-14) · 10 dòng hiển thị theo bảng 4.3: chờ quán (đếm ngược 3 phút) · đang chuẩn bị (MSG-17) · món hết (MSG-19) · tìm tài xế · tài xế tới quán · đang giao · tài xế đã tới (150 m) · đã giao · giao thất bại · đã huỷ · đơn bị huỷ không do khách (quán từ chối, hết món, không có tài xế), hoàn ví (MSG-29) · bản đồ chậm cập nhật > 15 giây · nhắc tiền mặt · ảnh giao · mất mạng ("Đang kết nối lại…") · gọi tài xế lỗi (toast) | Mục 4.3; mục 7 SCR-07; UC-04 (bước 4), UC-05, UC-06; BR-23, BR-24, BR-25, BR-26, BR-27, BR-28, BR-29, BR-30, BR-31, BR-32, BR-33; MSG-14, MSG-17, MSG-18, MSG-19, MSG-20, MSG-21, MSG-22, MSG-23, MSG-24, MSG-25, MSG-26, MSG-29; mục 8.4 (Map lỗi → thông báo) | ☑ [SCR-07](../design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html) |
+| SCR-07 · Huỷ đơn | 4 | Link Huỷ đơn (#10) chỉ khi `CHO_QUAN_XAC_NHAN` · bottom sheet lý do huỷ bắt buộc (6 lý do, "Khác" ≤ 100 ký tự) và số tiền sẽ hoàn nếu trả ví · huỷ xong (MSG-27), SCR-07 hiện "Đã huỷ" và nút Đặt lại · quán vừa nhận đơn → không huỷ được (MSG-28, nút Cần hỗ trợ) · lỗi mạng (MSG-36) | Mục 4.4; mục 7 SCR-07 #10; UC-07; BR-35, BR-36, BR-37; MSG-27, MSG-28, MSG-36 | ☐ |
+| SCR-08 Đánh giá & tip | 4 | Chưa chọn sao (nút Gửi disabled) · ≤ 2 sao bắt buộc chọn nhãn (lỗi inline "Chọn ít nhất 1 lý do") · gợi ý báo sự cố · tip và số dư ví · tip lỗi (MSG-31) · quá 7 ngày (MSG-32) · gửi xong (MSG-30) | Mục 7 SCR-08; UC-08 (E1–E3); BR-38, BR-39, BR-45; MSG-30, MSG-31, MSG-32 |☑ [SCR-08](../design/features/F001-food-ordering/prototype/screens/scr-08-rate-tip.html) |
+| SCR-09 Báo sự cố | 4 | Theo loại sự cố · "Không nhận được đơn" không cần món và ảnh · số tiền hoàn · thiếu ảnh (lỗi inline) · kết quả MSG-33 / MSG-34 · quá 2 giờ hoặc đã có yêu cầu (MSG-32) · lỗi tải ảnh (MSG-36) · mở từ gợi ý ở đánh giá (điền sẵn loại) · sự cố `DA_GUI` → `DA_HOAN_TIEN` / `CHO_DUYET` → `TU_CHOI` | Mục 4.4; mục 7 SCR-09; UC-09; BR-40, BR-41, BR-42, BR-45; MSG-32, MSG-33, MSG-34, MSG-36 |☑ [SCR-09](../design/features/F001-food-ordering/prototype/screens/scr-09-report-issue.html) |
+| SCR-10 Lịch sử & chi tiết | 4 | Tab Đang giao / Đã giao / Đã huỷ · chi tiết đơn có/không có yêu cầu sự cố (trạng thái `DA_GUI` / `CHO_DUYET` / `DA_HOAN_TIEN` / `TU_CHOI`, số tiền) · có/không có ảnh giao · đánh giá đã gửi · hành động theo trạng thái đơn (bảng 4.4) · Đặt lại → SCR-05 (món hết bị bỏ, MSG-05) | Mục 4.4; mục 6; mục 7 SCR-10 (#3, #4); BR-44; MSG-05 |☑ [SCR-10](../design/features/F001-food-ordering/prototype/screens/scr-10-order-history.html) |
+
+## Không gắn với màn nào
+
+Rule chạy phía server hoặc nội bộ, không có thành phần UI riêng; vẫn cần biết khi test.
+
+| Mã | Lý do |
+|---|---|
+| BR-46 | Ai chịu tiền bồi hoàn (quán hay nền tảng): xử lý nội bộ, khách không thấy |
+
+## Open Issues
+
+Chỗ thiếu, mâu thuẫn ảnh hưởng tới state của màn (SCR-01, SCR-06, SCR-08, SCR-10): xem [../decisions/open-questions/F001-food-ordering.md](../decisions/open-questions/F001-food-ordering.md).

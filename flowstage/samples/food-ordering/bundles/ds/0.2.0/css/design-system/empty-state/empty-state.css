@@ -1,0 +1,23 @@
+/* Empty state (custom) · design system 2food · spec: spec.md
+   Minh hoạ/icon + tiêu đề + mô tả + nút. Chỉ dùng token --ds-* khai trong ../tokens/tokens.css. */
+.ds-empty-state {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: var(--ds-space-sm); box-sizing: border-box;
+  padding: var(--ds-space-4xl) var(--ds-space-3xl);
+  color: var(--ds-color-on-surface-variant);
+}
+.ds-empty-state__media {
+  display: flex; align-items: center; justify-content: center;
+  width: var(--ds-empty-state-media-size); height: var(--ds-empty-state-media-size); margin-bottom: var(--ds-space-sm);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-color-surface-container-high); color: var(--ds-color-on-surface-variant);
+}
+.ds-empty-state__media svg { width: var(--ds-empty-state-icon-size); height: var(--ds-empty-state-icon-size); fill: currentColor; }
+.ds-empty-state__media img { width: 100%; height: 100%; object-fit: contain; }
+.ds-empty-state--illustration .ds-empty-state__media { width: var(--ds-empty-state-illustration-width); height: var(--ds-empty-state-illustration-height); border-radius: var(--ds-radius-none); background: transparent; }
+.ds-empty-state--illustration .ds-empty-state__media svg { width: 100%; height: 100%; }
+.ds-empty-state__title { margin: 0; font: var(--ds-type-title-medium); letter-spacing: var(--ds-type-title-medium-tracking); color: var(--ds-color-on-surface); }
+.ds-empty-state__text { margin: 0; max-width: var(--ds-empty-state-text-max-width); font: var(--ds-type-body-medium); letter-spacing: var(--ds-type-body-medium-tracking); }
+.ds-empty-state__action { margin-top: var(--ds-space-sm); }
+.ds-empty-state--error .ds-empty-state__media { background: var(--ds-color-error-container); color: var(--ds-color-on-error-container); }
+.ds-empty-state--compact { padding: var(--ds-space-2xl) var(--ds-space-lg); }

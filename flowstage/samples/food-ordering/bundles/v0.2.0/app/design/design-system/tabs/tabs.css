@@ -1,0 +1,39 @@
+/* Tabs · design system 2food · spec: spec.md
+   Chỉ dùng token --ds-* khai trong ../tokens/tokens.css.
+   Class: .ds-tabs (primary, chia đều) · .ds-tabs--scrollable; phần con .ds-tabs__tab, .ds-tabs__label, .ds-tabs__icon.
+   Tab đang chọn: aria-selected="true" hoặc .is-selected. State ép tĩnh: .is-hover .is-focus .is-pressed .is-disabled */
+.ds-tabs {
+  display: flex; box-sizing: border-box; flex: none; margin: 0; padding: 0;
+  background: var(--ds-color-surface);
+  box-shadow: inset 0 calc(-1 * var(--ds-divider-thickness)) 0 var(--ds-color-surface-variant);
+}
+.ds-tabs__tab {
+  position: relative; isolation: isolate; flex: 1 1 0; min-width: 0;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-sm);
+  height: var(--ds-tabs-height); padding: 0 var(--ds-space-lg); margin: 0; border: 0;
+  background: transparent; color: var(--ds-color-on-surface-variant); cursor: pointer; white-space: nowrap;
+  font: var(--ds-type-title-small); letter-spacing: var(--ds-type-title-small-tracking);
+}
+.ds-tabs__tab::before { content: ""; position: absolute; inset: 0; z-index: -1; background: currentColor; opacity: 0; pointer-events: none; transition: opacity var(--ds-motion-duration-short-2) var(--ds-motion-easing-standard); }
+.ds-tabs__tab:hover::before, .ds-tabs__tab.is-hover::before { opacity: var(--ds-state-hover-opacity); }
+.ds-tabs__tab:focus-visible::before, .ds-tabs__tab.is-focus::before { opacity: var(--ds-state-focus-opacity); }
+.ds-tabs__tab:active::before, .ds-tabs__tab.is-pressed::before { opacity: var(--ds-state-pressed-opacity); }
+.ds-tabs__tab:focus-visible, .ds-tabs__tab.is-focus { outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring-color); outline-offset: calc(-1 * var(--ds-focus-ring-width)); }
+.ds-tabs__label { position: relative; display: inline-flex; align-items: center; gap: var(--ds-space-sm); height: 100%; }
+.ds-tabs__icon { width: var(--ds-size-icon); height: var(--ds-size-icon); fill: currentColor; flex: none; }
+.ds-tabs__tab[aria-selected="true"], .ds-tabs__tab.is-selected { color: var(--ds-color-primary); }
+/* Active indicator: rộng theo nhãn, bo 2 góc trên */
+.ds-tabs__tab[aria-selected="true"] .ds-tabs__label::after, .ds-tabs__tab.is-selected .ds-tabs__label::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--ds-tabs-indicator-height);
+  border-radius: var(--ds-tabs-indicator-height) var(--ds-tabs-indicator-height) var(--ds-radius-none) var(--ds-radius-none);
+  background: var(--ds-color-primary);
+}
+.ds-tabs__tab:disabled, .ds-tabs__tab[aria-disabled="true"], .ds-tabs__tab.is-disabled {
+  cursor: default; color: color-mix(in srgb, var(--ds-color-on-surface) calc(var(--ds-state-disabled-content-opacity) * 100%), transparent);
+}
+.ds-tabs__tab:disabled::before, .ds-tabs__tab[aria-disabled="true"]::before, .ds-tabs__tab.is-disabled::before { opacity: 0; }
+
+/* Scrollable: tab rộng theo nhãn, cuộn ngang, ẩn scrollbar */
+.ds-tabs--scrollable { overflow-x: auto; scrollbar-width: none; padding: 0 var(--ds-space-lg); }
+.ds-tabs--scrollable::-webkit-scrollbar { display: none; }
+.ds-tabs--scrollable .ds-tabs__tab { flex: 0 0 auto; }

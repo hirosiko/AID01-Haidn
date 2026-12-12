@@ -1,0 +1,20 @@
+/* Tag (custom) · design system 2food · spec: spec.md
+   Nhãn trạng thái không bấm được. Chỉ dùng token --ds-* khai trong ../tokens/tokens.css. */
+.ds-tag {
+  display: inline-flex; align-items: center; gap: var(--ds-space-xs); box-sizing: border-box;
+  height: var(--ds-type-label-medium-line-height); padding: 0 var(--ds-space-sm);
+  border-radius: var(--ds-radius-xs); vertical-align: middle; white-space: nowrap;
+  background: var(--ds-color-surface-container-high); color: var(--ds-color-on-surface-variant);
+  font: var(--ds-type-label-medium); letter-spacing: var(--ds-type-label-medium-tracking);
+}
+.ds-tag__icon { width: var(--ds-type-label-medium-size); height: var(--ds-type-label-medium-size); fill: currentColor; flex: none; }
+.ds-tag--info { background: var(--ds-color-primary-container); color: var(--ds-color-on-primary-container); }
+.ds-tag--success { background: var(--ds-color-success-container); color: var(--ds-color-on-success-container); }
+.ds-tag--warning { background: var(--ds-color-tertiary-container); color: var(--ds-color-on-tertiary-container); }
+.ds-tag--error { background: var(--ds-color-error-container); color: var(--ds-color-on-error-container); }
+/* Cỡ nhỏ: trong dòng chữ của dòng món */
+.ds-tag--sm {
+  height: var(--ds-type-label-small-line-height); padding: 0 var(--ds-space-xs);
+  font: var(--ds-type-label-small); letter-spacing: var(--ds-type-label-small-tracking);
+}
+.ds-tag--sm .ds-tag__icon { width: var(--ds-type-label-small-size); height: var(--ds-type-label-small-size); }

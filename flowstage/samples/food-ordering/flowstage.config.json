@@ -1,0 +1,41 @@
+{
+  "devices": [
+    {
+      "id": "phone",
+      "name": "Phone",
+      "frame": "phone",
+      "sizes": [
+        {
+          "name": "iPhone 16 Pro Max",
+          "width": 440,
+          "height": 956
+        },
+        {
+          "name": "iPhone 16 Pro",
+          "width": 402,
+          "height": 874
+        },
+        {
+          "name": "Android Compact",
+          "width": 412,
+          "height": 917
+        }
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "F001",
+      "name": "Đặt ship đồ ăn",
+      "versions": [
+        {
+          "id": "v0.2.0",
+          "bundle": "bundles/v0.2.0"
+        }
+      ]
+    }
+  ],
+  "ds": {
+    "bundle": "bundles/ds/0.2.0"
+  }
+}

@@ -1,0 +1,43 @@
+/* Radio button · design system 2food · spec: spec.md
+   Chỉ dùng token --ds-* khai trong ../tokens/tokens.css.
+   Hai cách dựng: <input type="radio" class="ds-radio-button"> hoặc <span role="radio" aria-checked class="ds-radio-button"> trong list item.
+   State ép tĩnh: .is-hover .is-focus .is-pressed .is-disabled .is-selected (đã chọn) */
+.ds-radio-button {
+  appearance: none; -webkit-appearance: none;
+  position: relative; isolation: isolate; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  box-sizing: border-box; width: var(--ds-radio-size); height: var(--ds-radio-size);
+  margin: calc((var(--ds-selection-state-layer-size) - var(--ds-radio-size)) / 2); padding: 0;
+  border: var(--ds-radio-outline-width) solid var(--ds-color-on-surface-variant); border-radius: var(--ds-radius-full);
+  background: transparent; cursor: pointer;
+}
+.ds-radio-button::before {
+  content: ""; position: absolute; top: 50%; left: 50%; z-index: -1;
+  width: var(--ds-selection-state-layer-size); height: var(--ds-selection-state-layer-size);
+  transform: translate(-50%, -50%); border-radius: var(--ds-radius-full);
+  background: var(--ds-color-on-surface); opacity: 0; pointer-events: none;
+  transition: opacity var(--ds-motion-duration-short-2) var(--ds-motion-easing-standard);
+}
+.ds-radio-button:hover::before, .ds-radio-button.is-hover::before { opacity: var(--ds-state-hover-opacity); }
+.ds-radio-button:focus-visible::before, .ds-radio-button.is-focus::before { opacity: var(--ds-state-focus-opacity); }
+.ds-radio-button:active::before, .ds-radio-button.is-pressed::before { opacity: var(--ds-state-pressed-opacity); }
+.ds-radio-button:focus-visible, .ds-radio-button.is-focus { outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring-color); outline-offset: calc(var(--ds-focus-ring-offset) + var(--ds-space-xs)); }
+/* Chấm giữa khi đã chọn */
+.ds-radio-button::after {
+  content: ""; width: var(--ds-radio-dot-size); height: var(--ds-radio-dot-size); border-radius: var(--ds-radius-full);
+  background: var(--ds-color-primary); transform: scale(0);
+  transition: transform var(--ds-motion-duration-short-3) var(--ds-motion-easing-standard);
+}
+.ds-radio-button:checked, .ds-radio-button[aria-checked="true"], .ds-radio-button.is-selected { border-color: var(--ds-color-primary); }
+.ds-radio-button:checked::before, .ds-radio-button[aria-checked="true"]::before, .ds-radio-button.is-selected::before { background: var(--ds-color-primary); }
+.ds-radio-button:checked::after, .ds-radio-button[aria-checked="true"]::after, .ds-radio-button.is-selected::after { transform: scale(1); }
+
+/* Disabled */
+.ds-radio-button:disabled, .ds-radio-button[aria-disabled="true"], .ds-radio-button.is-disabled {
+  cursor: default;
+  border-color: color-mix(in srgb, var(--ds-color-on-surface) calc(var(--ds-state-disabled-content-opacity) * 100%), transparent);
+}
+.ds-radio-button:disabled::after, .ds-radio-button[aria-disabled="true"]::after, .ds-radio-button.is-disabled::after {
+  background: color-mix(in srgb, var(--ds-color-on-surface) calc(var(--ds-state-disabled-content-opacity) * 100%), transparent);
+}
+.ds-radio-button:disabled::before, .ds-radio-button[aria-disabled="true"]::before, .ds-radio-button.is-disabled::before { opacity: 0; }

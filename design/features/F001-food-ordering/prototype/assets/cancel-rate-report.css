@@ -1,0 +1,63 @@
+/* Style riêng của bước Huỷ, đánh giá & sự cố (SCR-08, SCR-09, SCR-10, luồng huỷ trên SCR-07).
+   Nạp sau assets/app.css; chỉ dùng token --ds-* của design system, không định nghĩa lại component chung. */
+
+/* Lề của hàng sao trên màn đánh giá (component: .ds-rating) */
+.rating-inset { display: flex; padding: 4px 12px 8px; }
+
+.group-title { font: var(--ds-type-title-medium); padding: 16px 16px 0; }
+.group-sub { font: var(--ds-type-body-medium); color: var(--ds-color-on-surface-variant); padding: 0 16px; }
+.counter { font: var(--ds-type-body-small); color: var(--ds-color-on-surface-variant); text-align: right; padding: 2px 16px 0; }
+
+/* Lưới ảnh: 3 ô, ô thêm mở sheet nguồn ảnh */
+.photo-grid { display: flex; gap: 8px; padding: 8px 16px; }
+.photo-cell { width: 88px; height: 88px; border-radius: var(--ds-radius-sm); position: relative; overflow: hidden; flex: none; }
+.photo-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-cell .del { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: var(--ds-radius-full); border: 0; background: color-mix(in srgb, var(--ds-color-scrim) 60%, transparent); color: var(--ds-color-on-primary); font-size: var(--ds-type-body-large-size); line-height: 24px; padding: 0; cursor: pointer; }
+.photo-add { width: 88px; height: 88px; border-radius: var(--ds-radius-sm); border: 1px dashed var(--ds-color-outline); background: transparent; color: var(--ds-color-primary); font-size: var(--ds-type-headline-medium-size); cursor: pointer; flex: none; }
+.photo-slot { width: 88px; height: 88px; border-radius: var(--ds-radius-sm); border: 1px dashed var(--ds-color-outline-variant); flex: none; }
+
+/* Số tiền nổi bật trong banner (component: .ds-banner) */
+.ds-banner__text .amount { font: var(--ds-type-title-medium); }
+
+/* Tip: Filter chips chọn một + ô số */
+.ds-chip.tip { min-width: 88px; justify-content: center; }
+.amount-field { display: flex; align-items: center; gap: 8px; }
+.amount-field input { flex: 1; }
+
+/* Checklist món + stepper */
+.issue-line { display: flex; align-items: center; gap: 12px; padding: 8px 16px; }
+.issue-line .info { flex: 1; min-width: 0; }
+.issue-line .name { font: var(--ds-type-body-large); }
+.issue-line .meta { font: var(--ds-type-body-medium); color: var(--ds-color-on-surface-variant); }
+
+/* Thẻ đơn: Card (outlined) */
+.ds-card.order-card { margin: 8px 16px; padding: 12px 16px; display: flex; gap: 12px; width: calc(100% - 32px); }
+.order-card .avatar { width: 48px; height: 48px; }
+/* Ảnh món nhỏ trong danh sách món (SCR-09 món bị ảnh hưởng, SCR-10 chi tiết đơn) */
+.avatar.dish-thumb { width: 40px; height: 40px; font: var(--ds-type-title-small); }
+.kv.dish { align-items: center; }
+.kv.dish .grow { flex: 1; }
+.order-card .body { flex: 1; min-width: 0; }
+.order-card .t1 { font: var(--ds-type-title-medium); display: flex; justify-content: space-between; gap: 8px; }
+.order-card .t2 { font: var(--ds-type-body-medium); color: var(--ds-color-on-surface-variant); }
+/* Khoảng cách của tag trạng thái trong thẻ đơn (component: .ds-tag) */
+.status-tag { margin-top: 4px; }
+
+/* Chi tiết đơn */
+.kv { display: flex; justify-content: space-between; gap: 12px; padding: 6px 16px; font: var(--ds-type-body-large); }
+.kv .k { color: var(--ds-color-on-surface-variant); }
+.kv.total { font: var(--ds-type-title-medium); }
+/* Media của empty state là emoji (component: .ds-empty-state); bộ icon chưa có biểu tượng hoá đơn */
+.empty-emoji { font-size: var(--ds-type-headline-medium-size); }
+.delivery-photo { margin: 4px 16px 8px; width: 120px; height: 120px; border-radius: var(--ds-radius-sm); display: block; }
+
+/* Nội dung full-screen dialog (kết quả báo sự cố); khung là .ds-dialog--fullscreen */
+.ds-dialog--fullscreen .fs-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px; text-align: center; gap: 16px; }
+.ds-dialog--fullscreen .fs-ic { width: 72px; height: 72px; border-radius: var(--ds-radius-full); display: flex; align-items: center; justify-content: center; font-size: var(--ds-type-display-small-size); background: var(--ds-color-success-container); color: var(--ds-color-success); }
+.ds-dialog--fullscreen .fs-ic.wait { background: var(--ds-color-primary-container); color: var(--ds-color-primary); }
+.ds-dialog--fullscreen .fs-text { font: var(--ds-type-title-large); }
+
+/* Lớp của luồng huỷ: nằm trong frame, trên nội dung SCR-07, dưới lớp Xem nguồn */
+.cf-layer { position: absolute; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; border-radius: inherit; }
+.cf-layer > * { pointer-events: auto; }
+.cf-layer .ds-text-field { --ds-text-field-container-color: var(--ds-color-surface-container-low); }

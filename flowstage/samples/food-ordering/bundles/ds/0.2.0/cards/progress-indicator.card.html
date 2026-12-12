@@ -1,0 +1,39 @@
+<!-- @dsCard group="Component base · I–P" viewport="1160x376" name="Progress indicator" subtitle="beta · 12 ví dụ" -->
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><link rel="stylesheet" href="../css/design-system/tokens/tokens.css"><link rel="stylesheet" href="../css/design-system/progress-indicator/progress-indicator.css"><style>
+html,body{margin:0}*{box-sizing:border-box}
+body{padding:28px;display:flow-root;background:var(--ds-color-surface);color:var(--ds-color-on-surface);font:var(--ds-type-body-medium)}
+.lbl,section[data-row]::before,[data-example]::after{font:500 11px/14px ui-monospace,Menlo,monospace;color:var(--ds-color-on-surface-variant);letter-spacing:0}
+section[data-row]{display:flex;flex-wrap:wrap;gap:20px 24px;align-items:flex-start;padding:14px 0 14px 132px;position:relative;border-top:1px solid var(--ds-color-outline-variant)}
+section[data-row]:first-of-type{border-top:0}
+section[data-row]::before{content:attr(data-row);position:absolute;left:0;top:18px;width:120px;font-weight:700;color:var(--ds-color-on-surface)}
+[data-example]{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+[data-example]::after{content:attr(data-label)}
+[data-example][style*="width"]{align-items:stretch}[data-example]>*{max-width:100%}
+[data-stage]{position:relative;overflow:hidden;background:var(--ds-color-surface-container);border-radius:12px;align-self:stretch}
+.sw-grid{display:grid;gap:10px}.sw{border-radius:8px;border:1px solid var(--ds-color-outline-variant);overflow:hidden}
+.sw i{display:block;height:44px}.sw b{display:block;padding:6px 8px;font:500 11px/14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.sw span{display:block;padding:0 8px 6px;font:400 10px/13px ui-monospace,Menlo,monospace;color:var(--ds-color-on-surface-variant)}
+.scale{display:grid;grid-template-columns:120px 1fr;gap:8px 12px;align-items:center;margin-bottom:8px}
+.scale>div{display:flex;border-radius:6px;overflow:hidden;border:1px solid var(--ds-color-outline-variant)}
+.scale>div>i{flex:1;height:40px;display:flex;align-items:flex-end;justify-content:center;font:400 9px/12px ui-monospace,Menlo,monospace;padding-bottom:2px;font-style:normal}
+.rowt{display:grid;grid-template-columns:200px 1fr;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--ds-color-outline-variant)}
+.rowt:first-child{border-top:0}
+</style></head><body><section data-row="linear">
+  <div data-example data-ds="progress-indicator/linear/value-0" data-label="value-0" data-props="variant=linear indeterminate=false value=0" style="width:360px"><div class="ds-progress-indicator ds-progress-indicator--linear" role="progressbar" aria-label="Tiến trình đơn" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" style="--ds-progress-value: 0"><span class="ds-progress-indicator__indicator"></span></div></div>
+  <div data-example data-ds="progress-indicator/linear/value-25" data-label="value-25" data-props="variant=linear indeterminate=false value=0.25" style="width:360px"><div class="ds-progress-indicator ds-progress-indicator--linear" role="progressbar" aria-label="Tiến trình đơn: quán đã xác nhận" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0.25" style="--ds-progress-value: .25"><span class="ds-progress-indicator__indicator"></span></div></div>
+  <div data-example data-ds="progress-indicator/linear/value-60" data-label="value-60" data-props="variant=linear indeterminate=false value=0.6" style="width:360px"><div class="ds-progress-indicator ds-progress-indicator--linear" role="progressbar" aria-label="Tiến trình đơn: tài xế đang giao" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0.6" style="--ds-progress-value: .6"><span class="ds-progress-indicator__indicator"></span></div></div>
+  <div data-example data-ds="progress-indicator/linear/value-100" data-label="value-100" data-props="variant=linear indeterminate=false value=1" style="width:360px"><div class="ds-progress-indicator ds-progress-indicator--linear" role="progressbar" aria-label="Tiến trình đơn: đã giao" aria-valuemin="0" aria-valuemax="1" aria-valuenow="1" style="--ds-progress-value: 1"><span class="ds-progress-indicator__indicator"></span></div></div>
+  <div data-example data-ds="progress-indicator/linear/indeterminate" data-label="indeterminate" data-props="variant=linear indeterminate=true" style="width:360px"><div class="ds-progress-indicator ds-progress-indicator--linear is-indeterminate" role="progressbar" aria-label="Đang kiểm tra giỏ"><span class="ds-progress-indicator__indicator"></span></div></div>
+</section>
+<section data-row="circular">
+  <div data-example data-ds="progress-indicator/circular/value-0" data-label="value-0" data-props="variant=circular indeterminate=false value=0 size=default"><div class="ds-progress-indicator ds-progress-indicator--circular" role="progressbar" aria-label="Đang tải ảnh lên" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" style="--ds-progress-value: 0"></div></div>
+  <div data-example data-ds="progress-indicator/circular/value-25" data-label="value-25" data-props="variant=circular indeterminate=false value=0.25 size=default"><div class="ds-progress-indicator ds-progress-indicator--circular" role="progressbar" aria-label="Đang tải ảnh lên" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0.25" style="--ds-progress-value: .25"></div></div>
+  <div data-example data-ds="progress-indicator/circular/value-60" data-label="value-60" data-props="variant=circular indeterminate=false value=0.6 size=default"><div class="ds-progress-indicator ds-progress-indicator--circular" role="progressbar" aria-label="Đang tải ảnh lên" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0.6" style="--ds-progress-value: .6"></div></div>
+  <div data-example data-ds="progress-indicator/circular/value-100" data-label="value-100" data-props="variant=circular indeterminate=false value=1 size=default"><div class="ds-progress-indicator ds-progress-indicator--circular" role="progressbar" aria-label="Đang tải ảnh lên" aria-valuemin="0" aria-valuemax="1" aria-valuenow="1" style="--ds-progress-value: 1"></div></div>
+  <div data-example data-ds="progress-indicator/circular/indeterminate" data-label="indeterminate" data-props="variant=circular indeterminate=true size=default"><div class="ds-progress-indicator ds-progress-indicator--circular is-indeterminate" role="progressbar" aria-label="Đang tải"></div></div>
+</section>
+<section data-row="circular-small">
+  <div data-example data-ds="progress-indicator/circular-small/value-60" data-label="value-60" data-props="variant=circular indeterminate=false value=0.6 size=small"><div class="ds-progress-indicator ds-progress-indicator--circular ds-progress-indicator--small" role="progressbar" aria-label="Đang tải ảnh lên" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0.6" style="--ds-progress-value: .6"></div></div>
+  <div data-example data-ds="progress-indicator/circular-small/indeterminate" data-label="indeterminate" data-props="variant=circular indeterminate=true size=small"><div class="ds-progress-indicator ds-progress-indicator--circular ds-progress-indicator--small is-indeterminate" role="progressbar" aria-label="Đang tải ảnh lên"></div></div>
+</section>
+</body></html>

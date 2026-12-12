@@ -1,0 +1,12 @@
+/* Divider · design system 2food · spec: spec.md
+   Chỉ dùng token --ds-* khai trong ../tokens/tokens.css.
+   Class: .ds-divider + .ds-divider--<inset|middle-inset|vertical>. Dùng <hr class="ds-divider"> hoặc role="separator". */
+.ds-divider {
+  display: block; box-sizing: border-box; flex: none;
+  height: var(--ds-divider-thickness); margin: 0; padding: 0; border: 0;
+  background: var(--ds-color-outline-variant);
+}
+.ds-divider--inset { margin-left: var(--ds-list-item-padding-x); }
+.ds-divider--middle-inset { margin-left: var(--ds-list-item-padding-x); margin-right: var(--ds-list-item-padding-x); }
+/* Vertical: giãn theo hàng khi cha là flex; cha không phải flex thì cao tối thiểu bằng một icon */
+.ds-divider--vertical { width: var(--ds-divider-thickness); height: auto; min-height: var(--ds-size-icon); align-self: stretch; }

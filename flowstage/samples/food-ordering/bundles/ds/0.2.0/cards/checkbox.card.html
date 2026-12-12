@@ -1,0 +1,55 @@
+<!-- @dsCard group="Component base · C–E" viewport="1280x419" name="Checkbox" subtitle="beta · 26 ví dụ" -->
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><link rel="stylesheet" href="../css/design-system/tokens/tokens.css"><link rel="stylesheet" href="../css/design-system/checkbox/checkbox.css"><style>
+html,body{margin:0}*{box-sizing:border-box}
+body{padding:28px;display:flow-root;background:var(--ds-color-surface);color:var(--ds-color-on-surface);font:var(--ds-type-body-medium)}
+.lbl,section[data-row]::before,[data-example]::after{font:500 11px/14px ui-monospace,Menlo,monospace;color:var(--ds-color-on-surface-variant);letter-spacing:0}
+section[data-row]{display:flex;flex-wrap:wrap;gap:20px 24px;align-items:flex-start;padding:14px 0 14px 132px;position:relative;border-top:1px solid var(--ds-color-outline-variant)}
+section[data-row]:first-of-type{border-top:0}
+section[data-row]::before{content:attr(data-row);position:absolute;left:0;top:18px;width:120px;font-weight:700;color:var(--ds-color-on-surface)}
+[data-example]{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+[data-example]::after{content:attr(data-label)}
+[data-example][style*="width"]{align-items:stretch}[data-example]>*{max-width:100%}
+[data-stage]{position:relative;overflow:hidden;background:var(--ds-color-surface-container);border-radius:12px;align-self:stretch}
+.sw-grid{display:grid;gap:10px}.sw{border-radius:8px;border:1px solid var(--ds-color-outline-variant);overflow:hidden}
+.sw i{display:block;height:44px}.sw b{display:block;padding:6px 8px;font:500 11px/14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.sw span{display:block;padding:0 8px 6px;font:400 10px/13px ui-monospace,Menlo,monospace;color:var(--ds-color-on-surface-variant)}
+.scale{display:grid;grid-template-columns:120px 1fr;gap:8px 12px;align-items:center;margin-bottom:8px}
+.scale>div{display:flex;border-radius:6px;overflow:hidden;border:1px solid var(--ds-color-outline-variant)}
+.scale>div>i{flex:1;height:40px;display:flex;align-items:flex-end;justify-content:center;font:400 9px/12px ui-monospace,Menlo,monospace;padding-bottom:2px;font-style:normal}
+.rowt{display:grid;grid-template-columns:200px 1fr;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--ds-color-outline-variant)}
+.rowt:first-child{border-top:0}
+</style></head><body><section data-row="unchecked">
+  <div data-example data-ds="checkbox/unchecked/default" data-label="default" data-props="checked=false state=default"><input type="checkbox" class="ds-checkbox" aria-label="Thêm trứng ốp la"></div>
+  <div data-example data-ds="checkbox/unchecked/hover" data-label="hover" data-props="checked=false state=hover"><input type="checkbox" class="ds-checkbox is-hover" aria-label="Thêm trứng ốp la"></div>
+  <div data-example data-ds="checkbox/unchecked/focus" data-label="focus" data-props="checked=false state=focus"><input type="checkbox" class="ds-checkbox is-focus" aria-label="Thêm trứng ốp la"></div>
+  <div data-example data-ds="checkbox/unchecked/pressed" data-label="pressed" data-props="checked=false state=pressed"><input type="checkbox" class="ds-checkbox is-pressed" aria-label="Thêm trứng ốp la"></div>
+  <div data-example data-ds="checkbox/unchecked/error" data-label="error" data-props="checked=false status=error"><input type="checkbox" class="ds-checkbox is-error" aria-invalid="true" aria-label="Thêm trứng ốp la"></div>
+  <div data-example data-ds="checkbox/unchecked/disabled" data-label="disabled" data-props="checked=false disabled=true"><input type="checkbox" class="ds-checkbox is-disabled" disabled aria-label="Thêm trứng ốp la"></div>
+</section>
+<section data-row="checked">
+  <div data-example data-ds="checkbox/checked/default" data-label="default" data-props="checked=true state=default"><input type="checkbox" class="ds-checkbox" checked aria-label="Thêm chả cua"></div>
+  <div data-example data-ds="checkbox/checked/hover" data-label="hover" data-props="checked=true state=hover"><input type="checkbox" class="ds-checkbox is-hover" checked aria-label="Thêm chả cua"></div>
+  <div data-example data-ds="checkbox/checked/focus" data-label="focus" data-props="checked=true state=focus"><input type="checkbox" class="ds-checkbox is-focus" checked aria-label="Thêm chả cua"></div>
+  <div data-example data-ds="checkbox/checked/pressed" data-label="pressed" data-props="checked=true state=pressed"><input type="checkbox" class="ds-checkbox is-pressed" checked aria-label="Thêm chả cua"></div>
+  <div data-example data-ds="checkbox/checked/error" data-label="error" data-props="checked=true status=error"><input type="checkbox" class="ds-checkbox is-error" checked aria-invalid="true" aria-label="Thêm chả cua"></div>
+  <div data-example data-ds="checkbox/checked/disabled" data-label="disabled" data-props="checked=true disabled=true"><input type="checkbox" class="ds-checkbox is-disabled" checked disabled aria-label="Thêm chả cua"></div>
+</section>
+<section data-row="mixed">
+  <div data-example data-ds="checkbox/mixed/default" data-label="default" data-props="checked=mixed state=default"><input type="checkbox" class="ds-checkbox is-indeterminate" aria-checked="mixed" aria-label="Chọn tất cả món trong đơn"></div>
+  <div data-example data-ds="checkbox/mixed/hover" data-label="hover" data-props="checked=mixed state=hover"><input type="checkbox" class="ds-checkbox is-indeterminate is-hover" aria-checked="mixed" aria-label="Chọn tất cả món trong đơn"></div>
+  <div data-example data-ds="checkbox/mixed/focus" data-label="focus" data-props="checked=mixed state=focus"><input type="checkbox" class="ds-checkbox is-indeterminate is-focus" aria-checked="mixed" aria-label="Chọn tất cả món trong đơn"></div>
+  <div data-example data-ds="checkbox/mixed/pressed" data-label="pressed" data-props="checked=mixed state=pressed"><input type="checkbox" class="ds-checkbox is-indeterminate is-pressed" aria-checked="mixed" aria-label="Chọn tất cả món trong đơn"></div>
+  <div data-example data-ds="checkbox/mixed/error" data-label="error" data-props="checked=mixed status=error"><input type="checkbox" class="ds-checkbox is-indeterminate is-error" aria-checked="mixed" aria-invalid="true" aria-label="Chọn tất cả món trong đơn"></div>
+  <div data-example data-ds="checkbox/mixed/disabled" data-label="disabled" data-props="checked=mixed disabled=true"><input type="checkbox" class="ds-checkbox is-indeterminate is-disabled" aria-checked="mixed" disabled aria-label="Chọn tất cả món trong đơn"></div>
+</section>
+<section data-row="custom">
+  <div data-example data-ds="checkbox/custom/unchecked" data-label="unchecked" data-props="tag=custom checked=false"><button type="button" role="checkbox" aria-checked="false" class="ds-checkbox" aria-label="Bánh mì thịt nướng"></button></div>
+  <div data-example data-ds="checkbox/custom/checked" data-label="checked" data-props="tag=custom checked=true"><button type="button" role="checkbox" aria-checked="true" class="ds-checkbox" aria-label="Bánh mì thịt nướng"></button></div>
+  <div data-example data-ds="checkbox/custom/mixed" data-label="mixed" data-props="tag=custom checked=mixed"><button type="button" role="checkbox" aria-checked="mixed" class="ds-checkbox" aria-label="Chọn tất cả món trong đơn"></button></div>
+  <div data-example data-ds="checkbox/custom/error" data-label="error" data-props="tag=custom checked=false status=error"><button type="button" role="checkbox" aria-checked="false" aria-invalid="true" class="ds-checkbox" aria-label="Bánh mì thịt nướng"></button></div>
+  <div data-example data-ds="checkbox/custom/disabled" data-label="disabled" data-props="tag=custom checked=false disabled=true"><button type="button" role="checkbox" aria-checked="false" aria-disabled="true" class="ds-checkbox" aria-label="Bánh mì thịt nướng"></button></div>
+  <div data-example data-ds="checkbox/custom/mixed-error" data-label="mixed-error" data-props="tag=custom checked=mixed status=error"><button type="button" role="checkbox" aria-checked="mixed" aria-invalid="true" class="ds-checkbox" aria-label="Chọn tất cả món trong đơn"></button></div>
+  <div data-example data-ds="checkbox/custom/mixed-disabled" data-label="mixed-disabled" data-props="tag=custom checked=mixed disabled=true"><button type="button" role="checkbox" aria-checked="mixed" aria-disabled="true" class="ds-checkbox" aria-label="Chọn tất cả món trong đơn"></button></div>
+  <div data-example data-ds="checkbox/custom/checked-disabled" data-label="checked-disabled" data-props="tag=custom checked=true disabled=true"><button type="button" role="checkbox" aria-checked="true" aria-disabled="true" class="ds-checkbox" aria-label="Bánh mì thịt nướng"></button></div>
+</section>
+</body></html>

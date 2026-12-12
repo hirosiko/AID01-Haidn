@@ -1,0 +1,50 @@
+/* Bottom sheet · design system 2food · spec: spec.md
+   Chỉ dùng token --ds-* khai trong ../tokens/tokens.css.
+   Định vị absolute trong vùng chứa có position: relative (khung điện thoại của prototype), không fixed.
+   Class: .ds-bottom-sheet__scrim · .ds-bottom-sheet (modal) · .ds-bottom-sheet--full-height; phần con __handle, __headline, __content, __actions.
+   State ép tĩnh của handle: .is-hover .is-focus .is-disabled */
+.ds-bottom-sheet__scrim {
+  position: absolute; inset: 0; z-index: 20;
+  background: color-mix(in srgb, var(--ds-color-scrim) calc(var(--ds-scrim-opacity) * 100%), transparent);
+  animation: ds-bottom-sheet-fade var(--ds-motion-duration-short-4) var(--ds-motion-easing-standard);
+}
+.ds-bottom-sheet {
+  position: absolute; z-index: 21; left: 0; right: 0; bottom: 0; margin: 0 auto;
+  box-sizing: border-box; max-width: var(--ds-bottom-sheet-max-width); max-height: 85%; overflow-y: auto;
+  padding-bottom: calc(var(--ds-space-lg) + var(--ds-size-safe-area-bottom, 0px));
+  border-radius: var(--ds-bottom-sheet-radius) var(--ds-bottom-sheet-radius) var(--ds-radius-none) var(--ds-radius-none);
+  background: var(--ds-color-surface-container-low); color: var(--ds-color-on-surface);
+  box-shadow: var(--ds-elevation-1);
+  --ds-text-field-container-color: var(--ds-color-surface-container-low); /* nền dưới nhãn Text field theo nền sheet */
+  animation: ds-bottom-sheet-up var(--ds-motion-duration-medium-2) var(--ds-motion-easing-emphasized-decelerate);
+}
+.ds-bottom-sheet--full-height { top: var(--ds-size-safe-area-top, 0px); max-height: none; }
+.ds-bottom-sheet__handle {
+  position: relative; display: block; box-sizing: content-box;
+  width: var(--ds-bottom-sheet-handle-width); height: var(--ds-bottom-sheet-handle-height);
+  padding: var(--ds-space-xl) var(--ds-space-lg) var(--ds-space-sm); margin: 0 auto; border: 0;
+  background: transparent; cursor: pointer;
+}
+.ds-bottom-sheet__handle::after {
+  content: ""; display: block; width: 100%; height: 100%; border-radius: var(--ds-radius-full);
+  background: color-mix(in srgb, var(--ds-color-on-surface-variant) 40%, transparent);
+}
+.ds-bottom-sheet__handle:hover::after, .ds-bottom-sheet__handle.is-hover::after { background: var(--ds-color-on-surface-variant); }
+.ds-bottom-sheet__handle:focus-visible, .ds-bottom-sheet__handle.is-focus { outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring-color); outline-offset: calc(-1 * var(--ds-space-xs)); border-radius: var(--ds-radius-sm); }
+.ds-bottom-sheet__handle:disabled, .ds-bottom-sheet__handle.is-disabled { cursor: default; }
+.ds-bottom-sheet__handle:disabled::after, .ds-bottom-sheet__handle.is-disabled::after {
+  background: color-mix(in srgb, var(--ds-color-on-surface) calc(var(--ds-state-disabled-container-opacity) * 100%), transparent);
+}
+.ds-bottom-sheet__headline { margin: 0; padding: var(--ds-space-xs) var(--ds-space-2xl) var(--ds-space-sm); font: var(--ds-type-title-large); letter-spacing: var(--ds-type-title-large-tracking); }
+.ds-bottom-sheet__content { padding: 0 var(--ds-space-2xl) var(--ds-space-sm); font: var(--ds-type-body-large); letter-spacing: var(--ds-type-body-large-tracking); color: var(--ds-color-on-surface-variant); }
+/* Không có handle: tiêu đề tự chừa khoảng trên */
+.ds-bottom-sheet > .ds-bottom-sheet__headline:first-child { padding-top: var(--ds-space-2xl); }
+/* Khối content liền nhau và Text field trong content */
+.ds-bottom-sheet__content + .ds-bottom-sheet__content { padding-top: var(--ds-space-sm); }
+.ds-bottom-sheet__content > .ds-text-field:first-child { margin-top: var(--ds-space-sm); }
+.ds-bottom-sheet__content > .ds-text-field + .ds-text-field { margin-top: var(--ds-space-lg); }
+.ds-bottom-sheet__actions { display: flex; flex-direction: column; gap: var(--ds-space-sm); padding: var(--ds-space-lg) var(--ds-space-lg) 0; }
+
+@keyframes ds-bottom-sheet-fade { from { opacity: 0; } }
+@keyframes ds-bottom-sheet-up { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .ds-bottom-sheet, .ds-bottom-sheet__scrim { animation: none; } }

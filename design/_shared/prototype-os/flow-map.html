@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen flow · Prototype OS</title>
+<link rel="stylesheet" href="../os-ui/os-ui.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="stylesheet" href="flow-map.css">
+</head>
+<body class="os-canvas">
+<div class="fm">
+  <header class="pv-top os-panel">
+    <p class="pv-brand">Prototype OS <span class="pv-version">v0.6.0</span></p>
+    <p class="pv-feature" id="fm-feature"></p>
+    <p class="fm-title"><i data-icon="tree-structure"></i>Screen flow <span class="pv-count" id="fm-count"></span></p>
+    <p class="fm-legend">
+      <span><i class="fm-line main"></i>Main flow</span>
+      <span><i class="fm-line other"></i>Other transitions</span>
+    </p>
+    <p class="pv-top-links">
+      <button class="os-btn os-btn--xs" id="fm-all" type="button" aria-pressed="false">Show all transitions</button>
+      <a class="os-btn os-btn--ghost os-btn--sm" id="fm-wire" href="#"><i data-icon="path"></i>Wireflow</a>
+      <a class="os-btn os-btn--ghost os-btn--sm" id="fm-index" href="#"><i data-icon="list-bullets"></i>Flow index</a>
+    </p>
+  </header>
+  <main class="fm-scroll" id="fm-scroll">
+    <div class="fm-board" id="fm-board"></div>
+    <p class="pv-empty" id="fm-empty" hidden></p>
+  </main>
+  <aside class="fm-info os-panel" id="fm-info" hidden></aside>
+</div>
+<script src="../os-ui/os-icons.js"></script>
+<script src="flow-map.js"></script>
+</body>
+</html>

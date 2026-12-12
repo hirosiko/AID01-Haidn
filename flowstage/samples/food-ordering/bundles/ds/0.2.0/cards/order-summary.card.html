@@ -1,0 +1,33 @@
+<!-- @dsCard group="Snowflake" viewport="1200x553" name="Order summary" subtitle="beta · 8 ví dụ" -->
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><link rel="stylesheet" href="../css/design-system/tokens/tokens.css"><link rel="stylesheet" href="../css/snowflake/order-summary/order-summary.css"><link rel="stylesheet" href="../css/design-system/button/button.css"><link rel="stylesheet" href="../css/design-system/skeleton/skeleton.css"><link rel="stylesheet" href="../css/design-system/bottom-action-bar/bottom-action-bar.css"><style>
+html,body{margin:0}*{box-sizing:border-box}
+body{padding:28px;display:flow-root;background:var(--ds-color-surface);color:var(--ds-color-on-surface);font:var(--ds-type-body-medium)}
+.lbl,section[data-row]::before,[data-example]::after{font:500 11px/14px ui-monospace,Menlo,monospace;color:var(--ds-color-on-surface-variant);letter-spacing:0}
+section[data-row]{display:flex;flex-wrap:wrap;gap:20px 24px;align-items:flex-start;padding:14px 0 14px 132px;position:relative;border-top:1px solid var(--ds-color-outline-variant)}
+section[data-row]:first-of-type{border-top:0}
+section[data-row]::before{content:attr(data-row);position:absolute;left:0;top:18px;width:120px;font-weight:700;color:var(--ds-color-on-surface)}
+[data-example]{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+[data-example]::after{content:attr(data-label)}
+[data-example][style*="width"]{align-items:stretch}[data-example]>*{max-width:100%}
+[data-stage]{position:relative;overflow:hidden;background:var(--ds-color-surface-container);border-radius:12px;align-self:stretch}
+.sw-grid{display:grid;gap:10px}.sw{border-radius:8px;border:1px solid var(--ds-color-outline-variant);overflow:hidden}
+.sw i{display:block;height:44px}.sw b{display:block;padding:6px 8px;font:500 11px/14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.sw span{display:block;padding:0 8px 6px;font:400 10px/13px ui-monospace,Menlo,monospace;color:var(--ds-color-on-surface-variant)}
+.scale{display:grid;grid-template-columns:120px 1fr;gap:8px 12px;align-items:center;margin-bottom:8px}
+.scale>div{display:flex;border-radius:6px;overflow:hidden;border:1px solid var(--ds-color-outline-variant)}
+.scale>div>i{flex:1;height:40px;display:flex;align-items:flex-end;justify-content:center;font:400 9px/12px ui-monospace,Menlo,monospace;padding-bottom:2px;font-style:normal}
+.rowt{display:grid;grid-template-columns:200px 1fr;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--ds-color-outline-variant)}
+.rowt:first-child{border-top:0}
+</style></head><body><section data-row="total">
+  <div data-example data-ds="order-summary/total/default" data-label="default" data-props="totalLoading=false" style="width:360px"><div class="ds-bottom-action-bar"><div class="ds-order-summary__total"><span class="ds-order-summary__total-label">Tổng</span><span class="ds-order-summary__total-value">135.000đ</span></div><button class="ds-button ds-button--filled ds-button--block" type="button">Đặt đơn · 135.000đ</button></div></div>
+  <div data-example data-ds="order-summary/total/loading" data-label="loading" data-props="totalLoading=true" style="width:360px"><div class="ds-bottom-action-bar"><div class="ds-order-summary__total is-loading"><span class="ds-order-summary__total-label">Tổng</span><span class="ds-skeleton ds-skeleton--line ds-skeleton--line-short"></span><span class="ds-order-summary__total-value">135.000đ</span></div><button class="ds-button ds-button--filled ds-button--block is-disabled" type="button" disabled>Đặt đơn</button></div></div>
+</section>
+<section data-row="cart">
+  <div data-example data-ds="order-summary/cart/default" data-label="default" data-props="hasIcon=false state=default" style="width:360px"><div class="ds-bottom-action-bar ds-bottom-action-bar--floating"><button class="ds-order-summary__cart" type="button"><span class="ds-order-summary__cart-label"><span class="ds-order-summary__count">3</span>Cơm Tấm Ba Ghiền</span><span class="ds-order-summary__cart-value">135.000đ</span></button></div></div>
+  <div data-example data-ds="order-summary/cart/with-icon" data-label="with-icon" data-props="hasIcon=true state=default" style="width:360px"><div class="ds-bottom-action-bar ds-bottom-action-bar--floating"><button class="ds-order-summary__cart" type="button"><span class="ds-order-summary__cart-label"><span class="ds-order-summary__count">3</span>Cơm Tấm Ba Ghiền</span><span class="ds-order-summary__cart-value">135.000đ</span><svg class="ds-order-summary__cart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button></div></div>
+  <div data-example data-ds="order-summary/cart/hover" data-label="hover" data-props="hasIcon=false state=hover" style="width:360px"><div class="ds-bottom-action-bar ds-bottom-action-bar--floating"><button class="ds-order-summary__cart is-hover" type="button"><span class="ds-order-summary__cart-label"><span class="ds-order-summary__count">3</span>Cơm Tấm Ba Ghiền</span><span class="ds-order-summary__cart-value">135.000đ</span></button></div></div>
+  <div data-example data-ds="order-summary/cart/focus" data-label="focus" data-props="hasIcon=false state=focus" style="width:360px"><div class="ds-bottom-action-bar ds-bottom-action-bar--floating"><button class="ds-order-summary__cart is-focus" type="button"><span class="ds-order-summary__cart-label"><span class="ds-order-summary__count">3</span>Cơm Tấm Ba Ghiền</span><span class="ds-order-summary__cart-value">135.000đ</span></button></div></div>
+  <div data-example data-ds="order-summary/cart/pressed" data-label="pressed" data-props="hasIcon=false state=pressed" style="width:360px"><div class="ds-bottom-action-bar ds-bottom-action-bar--floating"><button class="ds-order-summary__cart is-pressed" type="button"><span class="ds-order-summary__cart-label"><span class="ds-order-summary__count">3</span>Cơm Tấm Ba Ghiền</span><span class="ds-order-summary__cart-value">135.000đ</span></button></div></div>
+  <div data-example data-ds="order-summary/cart/two-digit-count" data-label="two-digit-count" data-props="hasIcon=false state=default" style="width:360px"><div class="ds-bottom-action-bar ds-bottom-action-bar--floating"><button class="ds-order-summary__cart" type="button"><span class="ds-order-summary__cart-label"><span class="ds-order-summary__count">12</span>Bún Chả Hà Nội 1982</span><span class="ds-order-summary__cart-value">540.000đ</span></button></div></div>
+</section>
+</body></html>

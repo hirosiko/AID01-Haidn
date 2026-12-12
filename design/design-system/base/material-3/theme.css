@@ -1,0 +1,327 @@
+/* Nền hiện tại: Material Design 3. Màu lấy từ vai màu của theme sản phẩm (--ds-theme-<vai>-<bậc>), theme trỏ về Primitive (../../tokens/primitive.css).
+   File này gán giá trị cho MỌI token --ds-* khai ở ../../tokens/tokens.css.
+   Token nguồn --md-* chỉ được dùng trong thư mục base/material-3/; component và prototype chỉ dùng --ds-*.
+   Light ở :root; Dark ở khối [data-theme="dark"] cuối file, chỉ khai lại màu. Quy luật bậc: ../../ds-profile.md mục Light and Dark.
+   Ánh xạ component trung lập → component M3 và nguồn số liệu: README.md cùng thư mục. */
+:root {
+  /* ---------- Token nguồn M3 (md.sys.color), mode Light ---------- */
+  --md-sys-color-primary: var(--ds-theme-brand-700);
+  --md-sys-color-on-primary: var(--ds-primitive-white);
+  --md-sys-color-primary-container: var(--ds-theme-brand-100);
+  --md-sys-color-on-primary-container: var(--ds-theme-brand-900);
+  --md-sys-color-secondary: var(--ds-theme-secondary-700);
+  --md-sys-color-on-secondary: var(--ds-primitive-white);
+  --md-sys-color-secondary-container: var(--ds-theme-secondary-100);
+  --md-sys-color-on-secondary-container: var(--ds-theme-secondary-900);
+  --md-sys-color-tertiary: var(--ds-theme-accent-700);
+  --md-sys-color-on-tertiary: var(--ds-primitive-white);
+  --md-sys-color-tertiary-container: var(--ds-theme-accent-100);
+  --md-sys-color-on-tertiary-container: var(--ds-theme-accent-900);
+  --md-sys-color-error: var(--ds-theme-danger-700);
+  --md-sys-color-on-error: var(--ds-primitive-white);
+  --md-sys-color-error-container: var(--ds-theme-danger-100);
+  --md-sys-color-on-error-container: var(--ds-theme-danger-900);
+  --md-sys-color-surface: var(--ds-theme-neutral-50);
+  --md-sys-color-surface-dim: var(--ds-theme-neutral-300);
+  --md-sys-color-surface-bright: var(--ds-theme-neutral-50);
+  --md-sys-color-on-surface: var(--ds-theme-neutral-900);
+  --md-sys-color-surface-variant: var(--ds-theme-neutral-variant-200);
+  --md-sys-color-on-surface-variant: var(--ds-theme-neutral-variant-600);
+  --md-sys-color-surface-container-lowest: var(--ds-primitive-white);
+  --md-sys-color-surface-container-low: var(--ds-theme-neutral-100);
+  --md-sys-color-surface-container: var(--ds-theme-neutral-100);
+  --md-sys-color-surface-container-high: var(--ds-theme-neutral-200);
+  --md-sys-color-surface-container-highest: var(--ds-theme-neutral-200);
+  --md-sys-color-outline: var(--ds-theme-neutral-variant-500);
+  --md-sys-color-outline-variant: var(--ds-theme-neutral-variant-300);
+  --md-sys-color-inverse-surface: var(--ds-theme-neutral-900);
+  --md-sys-color-inverse-on-surface: var(--ds-theme-neutral-100);
+  --md-sys-color-inverse-primary: var(--ds-theme-brand-300);
+  --md-sys-color-scrim: var(--ds-primitive-black);
+  --md-sys-color-shadow: var(--ds-primitive-black);
+  --md-ref-typeface-brand: Roboto, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --md-ref-typeface-plain: Roboto, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  /* ---------- Color ---------- */
+  --ds-color-primary: var(--md-sys-color-primary);
+  --ds-color-on-primary: var(--md-sys-color-on-primary);
+  --ds-color-primary-container: var(--md-sys-color-primary-container);
+  --ds-color-on-primary-container: var(--md-sys-color-on-primary-container);
+  --ds-color-secondary: var(--md-sys-color-secondary);
+  --ds-color-on-secondary: var(--md-sys-color-on-secondary);
+  --ds-color-secondary-container: var(--md-sys-color-secondary-container);
+  --ds-color-on-secondary-container: var(--md-sys-color-on-secondary-container);
+  --ds-color-tertiary: var(--md-sys-color-tertiary);
+  --ds-color-on-tertiary: var(--md-sys-color-on-tertiary);
+  --ds-color-tertiary-container: var(--md-sys-color-tertiary-container);
+  --ds-color-on-tertiary-container: var(--md-sys-color-on-tertiary-container);
+  --ds-color-error: var(--md-sys-color-error);
+  --ds-color-on-error: var(--md-sys-color-on-error);
+  --ds-color-error-container: var(--md-sys-color-error-container);
+  --ds-color-on-error-container: var(--md-sys-color-on-error-container);
+  /* Màu bổ sung của dự án (M3 không có role này; theo cách "custom color" của M3) */
+  --ds-color-success: var(--ds-theme-success-700);
+  --ds-color-on-success: var(--ds-primitive-white);
+  --ds-color-success-container: var(--ds-theme-success-100);
+  --ds-color-on-success-container: var(--ds-theme-success-900);
+  --ds-color-rating: var(--ds-theme-rating-400);
+  --ds-color-surface: var(--md-sys-color-surface);
+  --ds-color-surface-dim: var(--md-sys-color-surface-dim);
+  --ds-color-surface-bright: var(--md-sys-color-surface-bright);
+  --ds-color-on-surface: var(--md-sys-color-on-surface);
+  --ds-color-surface-variant: var(--md-sys-color-surface-variant);
+  --ds-color-on-surface-variant: var(--md-sys-color-on-surface-variant);
+  --ds-color-surface-container-lowest: var(--md-sys-color-surface-container-lowest);
+  --ds-color-surface-container-low: var(--md-sys-color-surface-container-low);
+  --ds-color-surface-container: var(--md-sys-color-surface-container);
+  --ds-color-surface-container-high: var(--md-sys-color-surface-container-high);
+  --ds-color-surface-container-highest: var(--md-sys-color-surface-container-highest);
+  --ds-color-outline: var(--md-sys-color-outline);
+  --ds-color-outline-variant: var(--md-sys-color-outline-variant);
+  --ds-color-inverse-surface: var(--md-sys-color-inverse-surface);
+  --ds-color-inverse-on-surface: var(--md-sys-color-inverse-on-surface);
+  --ds-color-inverse-primary: var(--md-sys-color-inverse-primary);
+  --ds-color-scrim: var(--md-sys-color-scrim);
+  --ds-color-shadow: var(--md-sys-color-shadow);
+
+  /* ---------- Typography (md.sys.typescale, baseline) ---------- */
+  --ds-font-brand: var(--md-ref-typeface-brand);
+  --ds-font-plain: var(--md-ref-typeface-plain);
+  --ds-type-display-large-font: var(--ds-font-brand);   --ds-type-display-large-weight: 400;   --ds-type-display-large-size: 57px;   --ds-type-display-large-line-height: 64px;   --ds-type-display-large-tracking: -0.25px;
+  --ds-type-display-medium-font: var(--ds-font-brand);  --ds-type-display-medium-weight: 400;  --ds-type-display-medium-size: 45px;  --ds-type-display-medium-line-height: 52px;  --ds-type-display-medium-tracking: 0px;
+  --ds-type-display-small-font: var(--ds-font-brand);   --ds-type-display-small-weight: 400;   --ds-type-display-small-size: 36px;   --ds-type-display-small-line-height: 44px;   --ds-type-display-small-tracking: 0px;
+  --ds-type-headline-large-font: var(--ds-font-brand);  --ds-type-headline-large-weight: 400;  --ds-type-headline-large-size: 32px;  --ds-type-headline-large-line-height: 40px;  --ds-type-headline-large-tracking: 0px;
+  --ds-type-headline-medium-font: var(--ds-font-brand); --ds-type-headline-medium-weight: 400; --ds-type-headline-medium-size: 28px; --ds-type-headline-medium-line-height: 36px; --ds-type-headline-medium-tracking: 0px;
+  --ds-type-headline-small-font: var(--ds-font-brand);  --ds-type-headline-small-weight: 400;  --ds-type-headline-small-size: 24px;  --ds-type-headline-small-line-height: 32px;  --ds-type-headline-small-tracking: 0px;
+  --ds-type-title-large-font: var(--ds-font-brand);     --ds-type-title-large-weight: 400;     --ds-type-title-large-size: 22px;     --ds-type-title-large-line-height: 28px;     --ds-type-title-large-tracking: 0px;
+  --ds-type-title-medium-font: var(--ds-font-plain);    --ds-type-title-medium-weight: 500;    --ds-type-title-medium-size: 16px;    --ds-type-title-medium-line-height: 24px;    --ds-type-title-medium-tracking: 0.15px;
+  --ds-type-title-small-font: var(--ds-font-plain);     --ds-type-title-small-weight: 500;     --ds-type-title-small-size: 14px;     --ds-type-title-small-line-height: 20px;     --ds-type-title-small-tracking: 0.1px;
+  --ds-type-body-large-font: var(--ds-font-plain);      --ds-type-body-large-weight: 400;      --ds-type-body-large-size: 16px;      --ds-type-body-large-line-height: 24px;      --ds-type-body-large-tracking: 0.5px;
+  --ds-type-body-medium-font: var(--ds-font-plain);     --ds-type-body-medium-weight: 400;     --ds-type-body-medium-size: 14px;     --ds-type-body-medium-line-height: 20px;     --ds-type-body-medium-tracking: 0.25px;
+  --ds-type-body-small-font: var(--ds-font-plain);      --ds-type-body-small-weight: 400;      --ds-type-body-small-size: 12px;      --ds-type-body-small-line-height: 16px;      --ds-type-body-small-tracking: 0.4px;
+  --ds-type-label-large-font: var(--ds-font-plain);     --ds-type-label-large-weight: 500;     --ds-type-label-large-size: 14px;     --ds-type-label-large-line-height: 20px;     --ds-type-label-large-tracking: 0.1px;
+  --ds-type-label-medium-font: var(--ds-font-plain);    --ds-type-label-medium-weight: 500;    --ds-type-label-medium-size: 12px;    --ds-type-label-medium-line-height: 16px;    --ds-type-label-medium-tracking: 0.5px;
+  --ds-type-label-small-font: var(--ds-font-plain);     --ds-type-label-small-weight: 500;     --ds-type-label-small-size: 11px;     --ds-type-label-small-line-height: 16px;     --ds-type-label-small-tracking: 0.5px;
+
+  /* ---------- Radius (md.sys.shape.corner) ---------- */
+  --ds-radius-none: 0px;
+  --ds-radius-xs: 4px;
+  --ds-radius-sm: 8px;
+  --ds-radius-md: 12px;
+  --ds-radius-lg: 16px;
+  --ds-radius-xl: 28px;
+  --ds-radius-full: 9999px;
+
+  /* ---------- Space (M3 không có token spacing: lưới 4dp) ---------- */
+  --ds-space-2xs: 2px;
+  --ds-space-xs: 4px;
+  --ds-space-sm: 8px;
+  --ds-space-md: 12px;
+  --ds-space-lg: 16px;
+  --ds-space-xl: 20px;
+  --ds-space-2xl: 24px;
+  --ds-space-3xl: 32px;
+  --ds-space-4xl: 48px;
+
+  /* ---------- Size ---------- */
+  --ds-size-touch-target: 48px;
+  --ds-size-icon: 24px;
+  --ds-size-icon-sm: 18px;
+  --ds-size-safe-area-top: 0px;
+  --ds-size-safe-area-bottom: 0px;
+  --ds-focus-ring-width: 3px;
+  --ds-focus-ring-offset: 2px;
+  --ds-focus-ring-color: var(--md-sys-color-secondary);
+
+  /* ---------- Elevation (md.sys.elevation level0–5) ---------- */
+  --ds-elevation-0: none;
+  --ds-elevation-1: 0 1px 2px rgba(0,0,0,.3), 0 1px 3px 1px rgba(0,0,0,.15);
+  --ds-elevation-2: 0 1px 2px rgba(0,0,0,.3), 0 2px 6px 2px rgba(0,0,0,.15);
+  --ds-elevation-3: 0 1px 3px rgba(0,0,0,.3), 0 4px 8px 3px rgba(0,0,0,.15);
+  --ds-elevation-4: 0 2px 3px rgba(0,0,0,.3), 0 6px 10px 4px rgba(0,0,0,.15);
+  --ds-elevation-5: 0 4px 4px rgba(0,0,0,.3), 0 8px 12px 6px rgba(0,0,0,.15);
+
+  /* ---------- State (md.sys.state) ---------- */
+  --ds-state-hover-opacity: 0.08;
+  --ds-state-focus-opacity: 0.1;
+  --ds-state-pressed-opacity: 0.1;
+  --ds-state-dragged-opacity: 0.16;
+  --ds-state-disabled-container-opacity: 0.12;
+  --ds-state-disabled-content-opacity: 0.38;
+  --ds-scrim-opacity: 0.32;
+
+  /* ---------- Motion (md.sys.motion) ---------- */
+  --ds-motion-duration-short-1: 50ms;
+  --ds-motion-duration-short-2: 100ms;
+  --ds-motion-duration-short-3: 150ms;
+  --ds-motion-duration-short-4: 200ms;
+  --ds-motion-duration-medium-1: 250ms;
+  --ds-motion-duration-medium-2: 300ms;
+  --ds-motion-duration-medium-3: 350ms;
+  --ds-motion-duration-medium-4: 400ms;
+  --ds-motion-duration-long-1: 450ms;
+  --ds-motion-duration-long-2: 500ms;
+  --ds-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ds-motion-easing-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);
+  --ds-motion-easing-standard-decelerate: cubic-bezier(0, 0, 0, 1);
+  --ds-motion-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ds-motion-easing-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --ds-motion-easing-linear: cubic-bezier(0, 0, 1, 1);
+
+  /* ---------- Component tokens (số đo M3 theo trang Specs của từng component) ---------- */
+  --ds-button-height: 40px;
+  --ds-button-padding-x: 24px;
+  --ds-button-padding-x-with-icon: 16px;
+  --ds-button-padding-x-text: 12px;
+  --ds-button-gap: 8px;
+  --ds-button-icon-size: 18px;
+  --ds-button-radius: var(--ds-radius-full);
+  --ds-button-outline-width: 1px;
+
+  --ds-icon-button-size: 40px;
+  --ds-icon-button-icon-size: 24px;
+  --ds-icon-button-radius: var(--ds-radius-full);
+  --ds-icon-button-outline-width: 1px;
+
+  --ds-card-radius: var(--ds-radius-md);
+  --ds-card-padding: 16px;
+  --ds-card-outline-width: 1px;
+
+  --ds-list-item-height-one-line: 56px;
+  --ds-list-item-height-two-line: 72px;
+  --ds-list-item-height-three-line: 88px;
+  --ds-list-item-padding-x: 16px;
+  --ds-list-item-padding-y: 8px;
+  --ds-list-item-gap: 16px;
+  --ds-list-item-avatar-size: 40px;
+  --ds-list-item-image-size: 56px;
+
+  --ds-text-field-radius: var(--ds-radius-xs);
+  --ds-text-field-padding-x: 16px;
+  --ds-text-field-padding-y: 14px;
+  --ds-text-field-outline-width: 1px;
+  --ds-text-field-outline-width-focus: 2px;
+  --ds-text-field-container-color: var(--ds-color-surface);
+
+  --ds-rating-star-size: 34px;
+  --ds-rating-star-size-sm: 28px;
+  --ds-skeleton-block-height: 72px;
+  --ds-skeleton-shimmer-duration: 1200ms;
+  --ds-card-media-aspect-ratio: 16 / 9;
+
+  --ds-dialog-result-icon-size: 72px;
+  --ds-progress-circular-stroke-small: 3px;
+  --ds-carousel-item-width-card: 160px;
+  --ds-carousel-item-width-category: 72px;
+  --ds-carousel-category-icon-size: 56px;
+  --ds-empty-state-media-size: 72px;
+  --ds-empty-state-icon-size: 40px;
+  --ds-empty-state-illustration-width: 160px;
+  --ds-empty-state-illustration-height: 120px;
+  --ds-empty-state-text-max-width: 280px;
+  --ds-search-bar-height: 56px;
+  --ds-search-bar-radius: var(--ds-radius-full);
+  --ds-search-view-header-height: 72px;
+
+  --ds-chip-height: 32px;
+  --ds-chip-radius: var(--ds-radius-sm);
+  --ds-chip-padding-x: 16px;
+  --ds-chip-padding-x-with-icon: 8px;
+  --ds-chip-icon-size: 18px;
+  --ds-chip-outline-width: 1px;
+
+  --ds-checkbox-size: 18px;
+  --ds-checkbox-radius: 2px;
+  --ds-checkbox-outline-width: 2px;
+  --ds-selection-state-layer-size: 40px;
+
+  --ds-radio-size: 20px;
+  --ds-radio-dot-size: 10px;
+  --ds-radio-outline-width: 2px;
+
+  --ds-switch-track-width: 52px;
+  --ds-switch-track-height: 32px;
+  --ds-switch-track-outline-width: 2px;
+  --ds-switch-handle-size: 16px;
+  --ds-switch-handle-size-selected: 24px;
+  --ds-switch-handle-size-pressed: 28px;
+
+  --ds-menu-radius: var(--ds-radius-xs);
+  --ds-menu-item-height: 48px;
+  --ds-menu-min-width: 112px;
+  --ds-menu-max-width: 280px;
+
+  --ds-dialog-radius: var(--ds-radius-xl);
+  --ds-dialog-padding: 24px;
+  --ds-dialog-min-width: 280px;
+  --ds-dialog-max-width: 560px;
+
+  --ds-bottom-sheet-radius: var(--ds-radius-xl);
+  --ds-bottom-sheet-handle-width: 32px;
+  --ds-bottom-sheet-handle-height: 4px;
+  --ds-bottom-sheet-max-width: 640px;
+
+  --ds-snackbar-radius: var(--ds-radius-xs);
+  --ds-snackbar-min-height: 48px;
+
+  --ds-top-app-bar-height: 64px;
+  --ds-top-app-bar-height-large: 152px;
+
+  --ds-tabs-height: 48px;
+  --ds-tabs-indicator-height: 3px;
+
+  --ds-progress-linear-height: 4px;
+  --ds-progress-circular-size: 48px;
+  --ds-progress-circular-stroke: 4px;
+
+  --ds-divider-thickness: 1px;
+
+  --ds-badge-size-small: 6px;
+  --ds-badge-size-large: 16px;
+
+  --ds-carousel-item-radius: var(--ds-radius-xl);
+  --ds-carousel-gap: 8px;
+}
+
+/* ---------- Mode Dark: chỉ đổi bậc Primitive mà token nguồn và màu bổ sung trỏ tới ---------- */
+[data-theme="dark"] {
+  --md-sys-color-primary: var(--ds-theme-brand-300);
+  --md-sys-color-on-primary: var(--ds-theme-brand-900);
+  --md-sys-color-primary-container: var(--ds-theme-brand-900);
+  --md-sys-color-on-primary-container: var(--ds-theme-brand-100);
+  --md-sys-color-secondary: var(--ds-theme-secondary-300);
+  --md-sys-color-on-secondary: var(--ds-theme-secondary-900);
+  --md-sys-color-secondary-container: var(--ds-theme-secondary-900);
+  --md-sys-color-on-secondary-container: var(--ds-theme-secondary-100);
+  --md-sys-color-tertiary: var(--ds-theme-accent-300);
+  --md-sys-color-on-tertiary: var(--ds-theme-accent-900);
+  --md-sys-color-tertiary-container: var(--ds-theme-accent-900);
+  --md-sys-color-on-tertiary-container: var(--ds-theme-accent-100);
+  --md-sys-color-error: var(--ds-theme-danger-300);
+  --md-sys-color-on-error: var(--ds-theme-danger-900);
+  --md-sys-color-error-container: var(--ds-theme-danger-900);
+  --md-sys-color-on-error-container: var(--ds-theme-danger-100);
+  --md-sys-color-surface: var(--ds-theme-neutral-950);
+  --md-sys-color-surface-dim: var(--ds-theme-neutral-950);
+  --md-sys-color-surface-bright: var(--ds-theme-neutral-800);
+  --md-sys-color-on-surface: var(--ds-theme-neutral-200);
+  --md-sys-color-surface-variant: var(--ds-theme-neutral-variant-700);
+  --md-sys-color-on-surface-variant: var(--ds-theme-neutral-variant-300);
+  --md-sys-color-surface-container-lowest: var(--ds-theme-neutral-950);
+  --md-sys-color-surface-container-low: var(--ds-theme-neutral-900);
+  --md-sys-color-surface-container: var(--ds-theme-neutral-900);
+  --md-sys-color-surface-container-high: var(--ds-theme-neutral-800);
+  --md-sys-color-surface-container-highest: var(--ds-theme-neutral-800);
+  --md-sys-color-outline: var(--ds-theme-neutral-variant-400);
+  --md-sys-color-outline-variant: var(--ds-theme-neutral-variant-700);
+  --md-sys-color-inverse-surface: var(--ds-theme-neutral-200);
+  --md-sys-color-inverse-on-surface: var(--ds-theme-neutral-900);
+  --md-sys-color-inverse-primary: var(--ds-theme-brand-700);
+  --md-sys-color-scrim: var(--ds-primitive-black);
+  --md-sys-color-shadow: var(--ds-primitive-black);
+  --ds-color-success: var(--ds-theme-success-300);
+  --ds-color-on-success: var(--ds-theme-success-900);
+  --ds-color-success-container: var(--ds-theme-success-900);
+  --ds-color-on-success-container: var(--ds-theme-success-100);
+  --ds-color-rating: var(--ds-theme-rating-300);
+}

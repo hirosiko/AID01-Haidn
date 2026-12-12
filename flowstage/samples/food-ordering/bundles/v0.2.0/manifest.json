@@ -1,0 +1,4774 @@
+{
+ "contract": 3,
+ "feature": {
+  "id": "F001",
+  "name": "Đặt ship đồ ăn"
+ },
+ "version": {
+  "id": "v0.2.0"
+ },
+ "screens": {
+  "scr-01": {
+   "name": "Trang chủ",
+   "code": "SCR-01"
+  },
+  "scr-02": {
+   "name": "Tìm kiếm",
+   "code": "SCR-02"
+  },
+  "scr-03": {
+   "name": "Trang quán",
+   "code": "SCR-03"
+  },
+  "scr-04": {
+   "name": "Tuỳ chọn món",
+   "code": "SCR-04"
+  },
+  "scr-05": {
+   "name": "Giỏ hàng & xác nhận đơn",
+   "code": "SCR-05"
+  },
+  "scr-06": {
+   "name": "Địa chỉ giao",
+   "code": "SCR-06"
+  },
+  "scr-07": {
+   "name": "Theo dõi đơn",
+   "code": "SCR-07"
+  },
+  "scr-08": {
+   "name": "Đánh giá & tip",
+   "code": "SCR-08"
+  },
+  "scr-09": {
+   "name": "Báo sự cố",
+   "code": "SCR-09"
+  },
+  "scr-10": {
+   "name": "Lịch sử đơn & chi tiết",
+   "code": "SCR-10"
+  },
+  "support": {
+   "name": "support.html",
+   "code": ""
+  },
+  "wallet-topup": {
+   "name": "wallet-topup.html",
+   "code": ""
+  }
+ },
+ "states": {
+  "scr-01/loading": {
+   "screen": "scr-01",
+   "name": "loading",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-01-home.html#state=scr-01/loading",
+   "expect": "Header #1 hiện skeleton; skeleton đúng hình dải Đặt lại và 3 thẻ quán; danh mục #3 vẫn hiện (Giả định, OQ-2)",
+   "sources": [
+    "UC-01#B1",
+    "UC-01#B2",
+    "BR-01",
+    "PRD:US1.1/AC01"
+   ]
+  },
+  "scr-01/ready": {
+   "screen": "scr-01",
+   "name": "ready",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-01-home.html#state=scr-01/ready",
+   "expect": "Đủ #1–#5; danh sách quán gồm quán SAP_DONG, quán \"Quán mới\", quán \"Miễn phí giao\"; quán DONG_CUA, TAM_NGUNG mờ, xếp cuối",
+   "sources": [
+    "UC-01#B3",
+    "BR-02",
+    "BR-04",
+    "BR-06",
+    "PRD:US1.2/AC01",
+    "PRD:US1.2/AC02",
+    "PRD:US1.2/AC03"
+   ]
+  },
+  "scr-01/no-reorder": {
+   "screen": "scr-01",
+   "name": "no-reorder",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-01-home.html#state=scr-01/no-reorder",
+   "expect": "Như scr-01/ready, ẩn dải Đặt lại #4 (Giả định, OQ có sẵn \"Dải Đặt lại khi chưa có đơn\")",
+   "sources": [
+    "SCR-01#4"
+   ]
+  },
+  "scr-01/with-cart": {
+   "screen": "scr-01",
+   "name": "with-cart",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-01-home.html#state=scr-01/with-cart",
+   "expect": "Như scr-01/ready + thanh giỏ #7 \"{quán} · {n} món · {tạm tính} ₫\" (Giả định câu chữ, OQ-7)",
+   "sources": [
+    "SCR-01#7"
+   ]
+  },
+  "scr-01/active-order": {
+   "screen": "scr-01",
+   "name": "active-order",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-01-home.html#state=scr-01/active-order",
+   "expect": "Banner #6 trên đầu danh sách: tiêu đề trạng thái + giờ dự kiến",
+   "sources": [
+    "SCR-01#6",
+    "BR-34"
+   ]
+  },
+  "scr-01/active-orders-multi": {
+   "screen": "scr-01",
+   "name": "active-orders-multi",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-01-home.html#state=scr-01/active-orders-multi",
+   "expect": "Banner #6 ghi \"{n} đơn đang giao\"",
+   "sources": [
+    "SCR-01#6",
+    "BR-34"
+   ]
+  },
+  "scr-01/loading-more": {
+   "screen": "scr-01",
+   "name": "loading-more",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-01-home.html#state=scr-01/loading-more",
+   "expect": "Skeleton 2 thẻ quán cuối danh sách",
+   "sources": [
+    "SCR-01#5"
+   ]
+  },
+  "scr-01/out-of-area": {
+   "screen": "scr-01",
+   "name": "out-of-area",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-01-home.html#state=scr-01/out-of-area",
+   "expect": "Header #1 vẫn hiện; thay #3–#5 bằng empty state MSG-01 với nút [Đổi địa chỉ]; không hiện quán",
+   "sources": [
+    "MSG-01",
+    "BR-01",
+    "UC-01#E1",
+    "PRD:US1.1/AC04"
+   ]
+  },
+  "scr-01/no-stores": {
+   "screen": "scr-01",
+   "name": "no-stores",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-01-home.html#state=scr-01/no-stores",
+   "expect": "Empty state \"Chưa có quán giao tới khu vực này\" (nguyên văn UC-01 E2) thay #4, #5; header #1 vẫn chạm để đổi được (Giả định: không thêm nút, OQ-2)",
+   "sources": [
+    "UC-01#E2",
+    "BR-02"
+   ]
+  },
+  "scr-01/location-denied": {
+   "screen": "scr-01",
+   "name": "location-denied",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-01-home.html#state=scr-01/location-denied",
+   "expect": "Header #1 trống; empty state câu tạm + nút câu tạm mở SCR-06 (Giả định, OQ-5)",
+   "sources": [
+    "UC-01#A4"
+   ]
+  },
+  "scr-01/load-error": {
+   "screen": "scr-01",
+   "name": "load-error",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-01-home.html#state=scr-01/load-error",
+   "expect": "Toast MSG-06; skeleton giữ nguyên; nút \"Thử lại\" (câu tạm) ở vùng danh sách (Giả định, OQ-2)",
+   "sources": [
+    "MSG-06",
+    "UC-01#E4"
+   ]
+  },
+  "scr-01/switch-cart-dialog": {
+   "screen": "scr-01",
+   "name": "switch-cart-dialog",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-01-home.html#state=scr-01/switch-cart-dialog",
+   "expect": "Dialog MSG-04 với [Tạo giỏ mới] [Giữ giỏ cũ] (Giả định, OQ-6)",
+   "sources": [
+    "BR-44",
+    "BR-09",
+    "MSG-04"
+   ]
+  },
+  "scr-02/recent": {
+   "screen": "scr-02",
+   "name": "recent",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-02-search.html#state=scr-02/recent",
+   "expect": "Ô tìm #1 có focus, trống; chips Tìm gần đây #2 (5 từ khoá)",
+   "sources": [
+    "SCR-02#1",
+    "SCR-02#2"
+   ]
+  },
+  "scr-02/no-history": {
+   "screen": "scr-02",
+   "name": "no-history",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-02-search.html#state=scr-02/no-history",
+   "expect": "Như scr-02/recent, ẩn #2 (Giả định, OQ có sẵn \"Tìm gần đây khi chưa tìm lần nào\")",
+   "sources": [
+    "SCR-02#2"
+   ]
+  },
+  "scr-02/suggestions": {
+   "screen": "scr-02",
+   "name": "suggestions",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-02-search.html#state=scr-02/suggestions",
+   "expect": "Danh sách gợi ý thay #2; phần khớp in đậm; dưới 2 ký tự không gợi ý",
+   "sources": [
+    "SCR-02#1",
+    "BR-07",
+    "UC-01#B4",
+    "PRD:US2.1/AC01"
+   ]
+  },
+  "scr-02/searching": {
+   "screen": "scr-02",
+   "name": "searching",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-02-search.html#state=scr-02/searching",
+   "expect": "Skeleton đúng hình 2 khối kết quả (Giả định, OQ-2)",
+   "sources": [
+    "UC-01#B5"
+   ]
+  },
+  "scr-02/results": {
+   "screen": "scr-02",
+   "name": "results",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-02-search.html#state=scr-02/results",
+   "expect": "Chips lọc #3, sắp xếp #4 (\"Phù hợp\"); kết quả #5 nhóm theo quán, mỗi quán thẻ quán + tối đa 3 món khớp; quán DONG_CUA, TAM_NGUNG xếp cuối",
+   "sources": [
+    "SCR-02#3",
+    "SCR-02#4",
+    "SCR-02#5",
+    "BR-07",
+    "BR-04",
+    "BR-06",
+    "UC-01#B5",
+    "PRD:US2.1/AC02"
+   ]
+  },
+  "scr-02/filtered": {
+   "screen": "scr-02",
+   "name": "filtered",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-02-search.html#state=scr-02/filtered",
+   "expect": "Chip đang bật ở trạng thái chọn; danh sách chỉ còn quán đạt mọi chip đang bật",
+   "sources": [
+    "SCR-02#3",
+    "BR-07",
+    "PRD:US2.1/AC03"
+   ]
+  },
+  "scr-02/sort-menu": {
+   "screen": "scr-02",
+   "name": "sort-menu",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-02-search.html#state=scr-02/sort-menu",
+   "expect": "Menu 4 lựa chọn, lựa chọn hiện tại có dấu chọn",
+   "sources": [
+    "SCR-02#4",
+    "BR-07",
+    "PRD:US2.1/AC03"
+   ]
+  },
+  "scr-02/no-results": {
+   "screen": "scr-02",
+   "name": "no-results",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-02-search.html#state=scr-02/no-results",
+   "expect": "Empty state MSG-02 với {từ khoá}; dưới là lưới danh mục như SCR-01#3 (Giả định: \"gợi ý danh mục\" = lưới danh mục, OQ-10); lọc ra 0 thì chips #3, #4 vẫn hiện để bỏ lọc (Giả định, OQ-10)",
+   "sources": [
+    "MSG-02",
+    "UC-01#E3"
+   ]
+  },
+  "scr-02/category": {
+   "screen": "scr-02",
+   "name": "category",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-02-search.html#state=scr-02/category",
+   "expect": "Như scr-02/results; ô tìm thay bằng tiêu đề tên danh mục; quán có món thuộc danh mục (Giả định: dùng bố cục SCR-02, OQ-4)",
+   "sources": [
+    "UC-01#A2"
+   ]
+  },
+  "scr-02/load-error": {
+   "screen": "scr-02",
+   "name": "load-error",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-02-search.html#state=scr-02/load-error",
+   "expect": "Toast MSG-06; skeleton giữ; nút \"Thử lại\" (câu tạm, Giả định, OQ-2)",
+   "sources": [
+    "MSG-06",
+    "UC-01#E4"
+   ]
+  },
+  "scr-03/loading": {
+   "screen": "scr-03",
+   "name": "loading",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-03-store.html#state=scr-03/loading",
+   "expect": "Skeleton ảnh bìa, dòng thông tin, 4 dòng món (Giả định, OQ-2)",
+   "sources": [
+    "UC-02#B1"
+   ]
+  },
+  "scr-03/open": {
+   "screen": "scr-03",
+   "name": "open",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-03-store.html#state=scr-03/open",
+   "expect": "Đủ #1–#6; ẩn thanh giỏ #7; món có nhãn Bán chạy, giá gạch ngang, món Hết món mờ",
+   "sources": [
+    "UC-02#B1",
+    "BR-08",
+    "PRD:US3.1/AC01",
+    "PRD:US3.1/AC02"
+   ]
+  },
+  "scr-03/scrolled": {
+   "screen": "scr-03",
+   "name": "scrolled",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-03-store.html#state=scr-03/scrolled",
+   "expect": "Header #1 thu gọn còn tên quán; thanh nhóm #5 dính dưới header, tab đổi theo nhóm đang xem",
+   "sources": [
+    "SCR-03#1",
+    "SCR-03#5"
+   ]
+  },
+  "scr-03/closing-soon": {
+   "screen": "scr-03",
+   "name": "closing-soon",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-03-store.html#state=scr-03/closing-soon",
+   "expect": "Banner #3 \"Đóng lúc {giờ}\"; vẫn thêm món được",
+   "sources": [
+    "SCR-03#3",
+    "BR-04"
+   ]
+  },
+  "scr-03/closed": {
+   "screen": "scr-03",
+   "name": "closed",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-03-store.html#state=scr-03/closed",
+   "expect": "Banner #3 MSG-03 với {giờ} (Giả định, OQ-1); nút \"+\" disabled; vẫn xem menu, chạm món mở SCR-04 (Giả định, OQ-8)",
+   "sources": [
+    "SCR-03#3",
+    "MSG-03",
+    "BR-04",
+    "UC-02#E1",
+    "PRD:US3.1/AC03"
+   ]
+  },
+  "scr-03/paused": {
+   "screen": "scr-03",
+   "name": "paused",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-03-store.html#state=scr-03/paused",
+   "expect": "Banner #3 câu tạm (Giả định, OQ-1); nút \"+\" disabled; vẫn xem menu",
+   "sources": [
+    "SCR-03#3",
+    "BR-04",
+    "PRD:US3.1/AC03"
+   ]
+  },
+  "scr-03/with-cart": {
+   "screen": "scr-03",
+   "name": "with-cart",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-03-store.html#state=scr-03/with-cart",
+   "expect": "Thanh giỏ #7 \"{n} món · {tạm tính} ₫ · Xem giỏ\"; món không tuỳ chọn đã trong giỏ hiện stepper; món có tuỳ chọn đã trong giỏ hiện số lượng (Giả định, OQ-7)",
+   "sources": [
+    "SCR-03#7",
+    "UC-02#A2",
+    "UC-02#B7",
+    "S4.1:DA_THEM"
+   ]
+  },
+  "scr-03/switch-cart-dialog": {
+   "screen": "scr-03",
+   "name": "switch-cart-dialog",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-03-store.html#state=scr-03/switch-cart-dialog",
+   "expect": "Dialog MSG-04 với {quán cũ}, {quán mới}; nền là menu quán mới, thanh giỏ của quán cũ (Giả định, OQ-7)",
+   "sources": [
+    "MSG-04",
+    "BR-09",
+    "UC-02#A4"
+   ]
+  },
+  "scr-03/item-just-sold-out": {
+   "screen": "scr-03",
+   "name": "item-just-sold-out",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-03-store.html#state=scr-03/item-just-sold-out",
+   "expect": "Toast MSG-05 (nhánh không phải Đặt lại); dòng món chuyển sang mờ, \"Hết món\"; giỏ không đổi",
+   "sources": [
+    "MSG-05",
+    "UC-02#E2",
+    "BR-08"
+   ]
+  },
+  "scr-03/menu-search": {
+   "screen": "scr-03",
+   "name": "menu-search",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-03-store.html#state=scr-03/menu-search",
+   "expect": "Ô tìm thay header; danh sách chỉ còn món có tên khớp (không phân biệt dấu, Giả định theo BR-07)",
+   "sources": [
+    "SCR-03#4"
+   ]
+  },
+  "scr-03/menu-search-empty": {
+   "screen": "scr-03",
+   "name": "menu-search-empty",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-03-store.html#state=scr-03/menu-search-empty",
+   "expect": "Câu tạm \"không có món\" (Giả định, OQ-9)",
+   "sources": [
+    "SCR-03#4"
+   ]
+  },
+  "scr-03/out-of-range": {
+   "screen": "scr-03",
+   "name": "out-of-range",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-03-store.html#state=scr-03/out-of-range",
+   "expect": "Empty state MSG-01 với [Đổi địa chỉ]; không hiện menu",
+   "sources": [
+    "MSG-01",
+    "BR-02"
+   ]
+  },
+  "scr-03/load-error": {
+   "screen": "scr-03",
+   "name": "load-error",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-03-store.html#state=scr-03/load-error",
+   "expect": "Toast MSG-06; skeleton giữ; nút \"Thử lại\" (câu tạm, Giả định, OQ-2)",
+   "sources": [
+    "MSG-06",
+    "UC-02#E3"
+   ]
+  },
+  "scr-03/add-error": {
+   "screen": "scr-03",
+   "name": "add-error",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-03-store.html#state=scr-03/add-error",
+   "expect": "Toast MSG-06; giỏ, thanh giỏ không đổi",
+   "sources": [
+    "MSG-06",
+    "UC-02#E3"
+   ]
+  },
+  "scr-04/missing-choice": {
+   "screen": "scr-04",
+   "name": "missing-choice",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-04-item-options.html#state=scr-04/missing-choice",
+   "expect": "Nhóm bắt buộc chưa chọn có nền nhấn; nút \"Chọn {tên nhóm}\" (tên nhóm bắt buộc đầu tiên còn thiếu, Giả định, OQ có sẵn \"Tên nhóm trên nút thêm khi thiếu nhiều nhóm bắt buộc\"); nút bấm được",
+   "sources": [
+    "S4.1:THIEU_LUA_CHON",
+    "UC-02#B3",
+    "PRD:US3.2/AC03"
+   ]
+  },
+  "scr-04/ready": {
+   "screen": "scr-04",
+   "name": "ready",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-04-item-options.html#state=scr-04/ready",
+   "expect": "Nút \"Thêm vào giỏ · {giá} ₫\", giá theo BR-10 cập nhật ngay khi đổi lựa chọn, số lượng",
+   "sources": [
+    "S4.1:SAN_SANG",
+    "UC-02#B4",
+    "UC-02#B5",
+    "BR-10",
+    "PRD:US3.2/AC02"
+   ]
+  },
+  "scr-04/max-reached": {
+   "screen": "scr-04",
+   "name": "max-reached",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-04-item-options.html#state=scr-04/max-reached",
+   "expect": "Lựa chọn chưa chọn trong nhóm đó disabled",
+   "sources": [
+    "SCR-04#3",
+    "BR-10"
+   ]
+  },
+  "scr-04/option-sold-out": {
+   "screen": "scr-04",
+   "name": "option-sold-out",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-04-item-options.html#state=scr-04/option-sold-out",
+   "expect": "Lựa chọn hết mờ, ghi \"Hết\", không chọn được",
+   "sources": [
+    "UC-02#A3",
+    "BR-10"
+   ]
+  },
+  "scr-04/adding": {
+   "screen": "scr-04",
+   "name": "adding",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-04-item-options.html#state=scr-04/adding",
+   "expect": "Nút loading, không bấm lại được (Giả định, OQ-2)",
+   "sources": [
+    "UC-02#B6",
+    "UC-02#B7"
+   ]
+  },
+  "scr-04/blocked-store-closed": {
+   "screen": "scr-04",
+   "name": "blocked-store-closed",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-04-item-options.html#state=scr-04/blocked-store-closed",
+   "expect": "Nhóm tuỳ chọn vẫn xem, chọn được; nút disabled \"Quán đang đóng cửa\"",
+   "sources": [
+    "S4.1:KHONG_DAT_DUOC",
+    "BR-04",
+    "PRD:US3.1/AC03"
+   ]
+  },
+  "scr-04/store-just-closed": {
+   "screen": "scr-04",
+   "name": "store-just-closed",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-04-item-options.html#state=scr-04/store-just-closed",
+   "expect": "Banner MSG-03 đầu SCR-04 (Giả định vị trí, OQ-1); nút disabled \"Quán đang đóng cửa\"",
+   "sources": [
+    "S4.1:KHONG_DAT_DUOC",
+    "MSG-03",
+    "UC-02#E1"
+   ]
+  },
+  "scr-04/blocked-sold-out": {
+   "screen": "scr-04",
+   "name": "blocked-sold-out",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-04-item-options.html#state=scr-04/blocked-sold-out",
+   "expect": "Toast MSG-05 (nhánh không phải Đặt lại); nút disabled \"Hết món\"",
+   "sources": [
+    "S4.1:KHONG_DAT_DUOC",
+    "MSG-05",
+    "UC-02#E2"
+   ]
+  },
+  "scr-04/switch-cart-dialog": {
+   "screen": "scr-04",
+   "name": "switch-cart-dialog",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-04-item-options.html#state=scr-04/switch-cart-dialog",
+   "expect": "Dialog MSG-04",
+   "sources": [
+    "MSG-04",
+    "BR-09",
+    "UC-02#A4",
+    "PRD:US3.2/AC04"
+   ]
+  },
+  "scr-04/add-error": {
+   "screen": "scr-04",
+   "name": "add-error",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-04-item-options.html#state=scr-04/add-error",
+   "expect": "Toast MSG-06; nút về SAN_SANG; lựa chọn giữ nguyên",
+   "sources": [
+    "MSG-06",
+    "UC-02#E3"
+   ]
+  },
+  "scr-04/edit-from-cart": {
+   "screen": "scr-04",
+   "name": "edit-from-cart",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-04-item-options.html#state=scr-04/edit-from-cart",
+   "expect": "Lựa chọn, số lượng, ghi chú điền sẵn theo dòng món; nút câu tạm \"Cập nhật · {giá} ₫\" (Giả định, OQ-11); nhóm bắt buộc bị bỏ chọn thì nút về THIEU_LUA_CHON",
+   "sources": [
+    "UC-03#A5",
+    "S4.1:THIEU_LUA_CHON"
+   ]
+  },
+  "scr-05/checking": {
+   "screen": "scr-05",
+   "name": "checking",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-05-cart-checkout.html#state=scr-05/checking",
+   "expect": "Skeleton đúng hình dòng món, bảng phí, Tổng; nút Đặt đơn disabled",
+   "sources": [
+    "S4.2:DANG_KIEM_TRA",
+    "BR-11",
+    "UC-03#B2"
+   ]
+  },
+  "scr-05/ready": {
+   "screen": "scr-05",
+   "name": "ready",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-05-cart-checkout.html#state=scr-05/ready",
+   "expect": "Đủ SCR-05#1–#13; nút \"Đặt đơn · {tổng} ₫\"",
+   "sources": [
+    "S4.2:SAN_SANG",
+    "UC-03#B7"
+   ]
+  },
+  "scr-05/missing-address": {
+   "screen": "scr-05",
+   "name": "missing-address",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-05-cart-checkout.html#state=scr-05/missing-address",
+   "expect": "SCR-05#1 trống; nút ghi \"Chọn địa chỉ giao\", vẫn bấm được, chạm mở SCR-06",
+   "sources": [
+    "S4.2:THIEU_THONG_TIN"
+   ]
+  },
+  "scr-05/missing-payment": {
+   "screen": "scr-05",
+   "name": "missing-payment",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-05-cart-checkout.html#state=scr-05/missing-payment",
+   "expect": "SCR-05#11 trống; nút ghi \"Chọn thanh toán\", chạm mở scr-05/payment-sheet",
+   "sources": [
+    "S4.2:THIEU_THONG_TIN",
+    "UC-03#B6"
+   ]
+  },
+  "scr-05/items-changed": {
+   "screen": "scr-05",
+   "name": "items-changed",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-05-cart-checkout.html#state=scr-05/items-changed",
+   "expect": "Banner MSG-07 đầu giỏ (kèm tổng mới); dòng món hết mờ, nhãn \"Hết món\", không tính vào tạm tính; dòng giá đổi có nhãn \"Giá đã thay đổi\" và giá mới; nút SAN_SANG với tổng mới",
+   "sources": [
+    "BR-11",
+    "MSG-07",
+    "UC-03#E1",
+    "UC-04#A2"
+   ]
+  },
+  "scr-05/blocked-store-closed": {
+   "screen": "scr-05",
+   "name": "blocked-store-closed",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-05-cart-checkout.html#state=scr-05/blocked-store-closed",
+   "expect": "Banner quán đóng, tạm ngưng (câu tạm, OQ-2); nút disabled + lý do (câu tạm, OQ-2)",
+   "sources": [
+    "BR-11",
+    "BR-04",
+    "S4.2:KHONG_DAT_DUOC"
+   ]
+  },
+  "scr-05/blocked-empty": {
+   "screen": "scr-05",
+   "name": "blocked-empty",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-05-cart-checkout.html#state=scr-05/blocked-empty",
+   "expect": "Mọi dòng món mờ, nhãn \"Hết món\"; tạm tính 0 ₫; ẩn dòng Phí đơn nhỏ và gợi ý SCR-05#10; Tổng hiện \"—\"; không hiện MSG-07 (câu có \"Tổng mới\"); link \"Thêm món\" (#6) vẫn hiện; nút disabled + lý do (câu tạm, OQ-2). Giả định: không dựng empty state riêng (OQ Giỏ rỗng trên SCR-05)",
+   "sources": [
+    "S4.2:KHONG_DAT_DUOC",
+    "BR-11"
+   ]
+  },
+  "scr-05/blocked-over-limit": {
+   "screen": "scr-05",
+   "name": "blocked-over-limit",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-05-cart-checkout.html#state=scr-05/blocked-over-limit",
+   "expect": "MSG-09 inline dưới bảng phí; nút disabled, lý do = câu MSG-09 (Giả định, OQ-2)",
+   "sources": [
+    "BR-15",
+    "MSG-09",
+    "UC-03#E3",
+    "S4.2:KHONG_DAT_DUOC"
+   ]
+  },
+  "scr-05/small-order": {
+   "screen": "scr-05",
+   "name": "small-order",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-05-cart-checkout.html#state=scr-05/small-order",
+   "expect": "Bảng phí có dòng Phí đơn nhỏ 5.000 ₫; SCR-05#10 hiện gợi ý kèm nút \"Thêm món\"",
+   "sources": [
+    "BR-14",
+    "UC-03#A4"
+   ]
+  },
+  "scr-05/fees-full": {
+   "screen": "scr-05",
+   "name": "fees-full",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-05-cart-checkout.html#state=scr-05/fees-full",
+   "expect": "Bảng phí có thêm dòng Phụ phí và Quán giảm phí giao (số âm)",
+   "sources": [
+    "BR-13",
+    "SCR-05#9"
+   ]
+  },
+  "scr-05/fee-info-sheet": {
+   "screen": "scr-05",
+   "name": "fee-info-sheet",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-05-cart-checkout.html#state=scr-05/fee-info-sheet",
+   "expect": "Bottom sheet giải thích dòng đó, câu nguyên văn BR-21 (thay {km} bằng distance_km); Tạm tính, Quán giảm phí giao dùng câu tạm (OQ-3)",
+   "sources": [
+    "BR-21",
+    "UC-03#A3"
+   ]
+  },
+  "scr-05/receiver-sheet": {
+   "screen": "scr-05",
+   "name": "receiver-sheet",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-05-cart-checkout.html#state=scr-05/receiver-sheet",
+   "expect": "Bottom sheet 2 ô Tên, Số điện thoại, điền sẵn theo tài khoản; nút lưu",
+   "sources": [
+    "BR-17",
+    "UC-03#A2"
+   ]
+  },
+  "scr-05/receiver-invalid": {
+   "screen": "scr-05",
+   "name": "receiver-invalid",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-05-cart-checkout.html#state=scr-05/receiver-invalid",
+   "expect": "Ô số điện thoại viền lỗi + câu lỗi inline (câu tạm, OQ-6); nút lưu không đóng sheet",
+   "sources": [
+    "BR-17"
+   ]
+  },
+  "scr-05/payment-sheet": {
+   "screen": "scr-05",
+   "name": "payment-sheet",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-05-cart-checkout.html#state=scr-05/payment-sheet",
+   "expect": "Bottom sheet: Tiền mặt, Ví liên kết (số dư từ [WalletBalance])",
+   "sources": [
+    "BR-16",
+    "SCR-05#11"
+   ]
+  },
+  "scr-05/cash-over-limit": {
+   "screen": "scr-05",
+   "name": "cash-over-limit",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-05-cart-checkout.html#state=scr-05/cash-over-limit",
+   "expect": "Trong sheet và ở SCR-05#11: ẩn lựa chọn Tiền mặt, hiện MSG-10 (nhánh câu đầu) inline",
+   "sources": [
+    "BR-16",
+    "MSG-10",
+    "UC-03#E4",
+    "PRD:US6.2/AC01"
+   ]
+  },
+  "scr-05/cash-locked": {
+   "screen": "scr-05",
+   "name": "cash-locked",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-05-cart-checkout.html#state=scr-05/cash-locked",
+   "expect": "Trong sheet: ẩn Tiền mặt, hiện MSG-35 inline với {ngày}. MSG-35 chỉ hiện từ lúc khách chạm Thanh toán (BR-43 \"khi chọn thanh toán\"); sau đó giữ ở SCR-05#11. Giả định: dùng MSG-35, không dùng nhánh 2 của MSG-10 (OQ-7)",
+   "sources": [
+    "BR-43",
+    "MSG-35",
+    "BR-16"
+   ]
+  },
+  "scr-05/requoting": {
+   "screen": "scr-05",
+   "name": "requoting",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-05-cart-checkout.html#state=scr-05/requoting",
+   "expect": "Skeleton ở SCR-05#3 và bảng phí, Tổng; nút disabled (Giả định, OQ-11)",
+   "sources": [
+    "UC-03#B5",
+    "BR-20"
+   ]
+  },
+  "scr-05/load-error": {
+   "screen": "scr-05",
+   "name": "load-error",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-05-cart-checkout.html#state=scr-05/load-error",
+   "expect": "Toast MSG-16; skeleton giữ nguyên (lỗi CartValidate: skeleton dòng món và bảng phí; lỗi DeliveryQuote: dòng món vẫn hiện, skeleton giờ giao và bảng phí); nút \"Thử lại\" trong vùng bảng phí gọi lại đúng API vừa lỗi (câu tạm, Giả định, OQ-11)",
+   "sources": [
+    "MSG-16"
+   ]
+  },
+  "scr-05/item-removed-undo": {
+   "screen": "scr-05",
+   "name": "item-removed-undo",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-05-cart-checkout.html#state=scr-05/item-removed-undo",
+   "expect": "Dòng món biến mất, tạm tính và phí tính lại; snackbar có nút Hoàn tác (câu tạm, OQ-12)",
+   "sources": [
+    "PRD:US4.1/AC02"
+   ]
+  },
+  "scr-05/reorder-entry": {
+   "screen": "scr-05",
+   "name": "reorder-entry",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-05-cart-checkout.html#state=scr-05/reorder-entry",
+   "expect": "Như scr-05/ready + toast MSG-05 (nhánh Đặt lại)",
+   "sources": [
+    "BR-44",
+    "MSG-05"
+   ]
+  },
+  "scr-05/placing": {
+   "screen": "scr-05",
+   "name": "placing",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-05-cart-checkout.html#state=scr-05/placing",
+   "expect": "Nút loading, không bấm lại được; mọi phần tử khác vẫn hiện",
+   "sources": [
+    "S4.2:DANG_DAT",
+    "UC-04#B2",
+    "BR-19"
+   ]
+  },
+  "scr-05/error-store-closed": {
+   "screen": "scr-05",
+   "name": "error-store-closed",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-05-cart-checkout.html#state=scr-05/error-store-closed",
+   "expect": "Dialog MSG-11 (nút đóng: câu tạm, OQ-13)",
+   "sources": [
+    "MSG-11",
+    "UC-04#E1",
+    "BR-19"
+   ]
+  },
+  "scr-05/error-wallet": {
+   "screen": "scr-05",
+   "name": "error-wallet",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-05-cart-checkout.html#state=scr-05/error-wallet",
+   "expect": "Dialog MSG-12 với 2 nút [Nạp tiền vào ví] [Dùng tiền mặt]",
+   "sources": [
+    "MSG-12",
+    "BR-22",
+    "UC-04#E2"
+   ]
+  },
+  "scr-05/error-order-limit": {
+   "screen": "scr-05",
+   "name": "error-order-limit",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-05-cart-checkout.html#state=scr-05/error-order-limit",
+   "expect": "Dialog MSG-13 (nút đóng: câu tạm, OQ-13)",
+   "sources": [
+    "MSG-13",
+    "UC-04#E3",
+    "BR-19"
+   ]
+  },
+  "scr-05/error-refunded": {
+   "screen": "scr-05",
+   "name": "error-refunded",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-05-cart-checkout.html#state=scr-05/error-refunded",
+   "expect": "Dialog MSG-15 với {tổng} (nút đóng: câu tạm, OQ-13)",
+   "sources": [
+    "MSG-15",
+    "BR-22",
+    "UC-04#E4"
+   ]
+  },
+  "scr-05/error-offline": {
+   "screen": "scr-05",
+   "name": "error-offline",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-05-cart-checkout.html#state=scr-05/error-offline",
+   "expect": "Toast MSG-16; nút giữ loading; có mạng lại thì tự gửi lại cùng idempotency key (Giả định, OQ-10)",
+   "sources": [
+    "MSG-16",
+    "UC-04#E5",
+    "BR-19"
+   ]
+  },
+  "scr-06/saved-list": {
+   "screen": "scr-06",
+   "name": "saved-list",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-06-delivery-address.html#state=scr-06/saved-list",
+   "expect": "Ô tìm (#1) trống; danh sách địa chỉ đã lưu (#2), địa chỉ đang dùng đánh dấu chọn; mỗi dòng có menu Sửa, Xoá",
+   "sources": [
+    "SCR-06#1",
+    "SCR-06#2",
+    "BR-12"
+   ]
+  },
+  "scr-06/suggestions": {
+   "screen": "scr-06",
+   "name": "suggestions",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-06-delivery-address.html#state=scr-06/suggestions",
+   "expect": "Danh sách gợi ý thay danh sách đã lưu; dưới 2 ký tự không gợi ý",
+   "sources": [
+    "SCR-06#1"
+   ]
+  },
+  "scr-06/no-results": {
+   "screen": "scr-06",
+   "name": "no-results",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-06-delivery-address.html#state=scr-06/no-results",
+   "expect": "Câu tạm \"không tìm thấy\" (OQ tìm địa chỉ không có kết quả đã có); danh sách đã lưu ẩn",
+   "sources": [
+    "SCR-06#1"
+   ]
+  },
+  "scr-06/pin-form": {
+   "screen": "scr-06",
+   "name": "pin-form",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-06-delivery-address.html#state=scr-06/pin-form",
+   "expect": "Bản đồ có ghim cố định giữa (#3), tên đường, phường; ô Chi tiết (#4), Ghi chú cho tài xế (#5), Lưu địa chỉ (#6), nút \"Xác nhận địa chỉ\" (#7). Chọn địa chỉ đã lưu thì điền sẵn chi tiết, ghi chú",
+   "sources": [
+    "SCR-06#3",
+    "SCR-06#4",
+    "SCR-06#5",
+    "SCR-06#7",
+    "UC-03#B4",
+    "UC-03#A1"
+   ]
+  },
+  "scr-06/save-address": {
+   "screen": "scr-06",
+   "name": "save-address",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-06-delivery-address.html#state=scr-06/save-address",
+   "expect": "Hiện chip Nhà, Công ty, Khác; chọn Khác thì hiện ô tên ≤ 30 ký tự (Giả định: theo SCR-06#6, OQ tên địa chỉ đã có)",
+   "sources": [
+    "SCR-06#6",
+    "BR-12"
+   ]
+  },
+  "scr-06/saved-limit": {
+   "screen": "scr-06",
+   "name": "saved-limit",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-06-delivery-address.html#state=scr-06/saved-limit",
+   "expect": "Checkbox \"Lưu địa chỉ\" disabled kèm câu tạm (Giả định, OQ-14)",
+   "sources": [
+    "BR-12",
+    "SCR-06#2"
+   ]
+  },
+  "scr-06/edit-saved": {
+   "screen": "scr-06",
+   "name": "edit-saved",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-06-delivery-address.html#state=scr-06/edit-saved",
+   "expect": "Như scr-06/pin-form, điền sẵn mọi trường và tên; xác nhận thì cập nhật địa chỉ đó (Giả định, OQ-15)",
+   "sources": [
+    "SCR-06#2"
+   ]
+  },
+  "scr-06/confirming": {
+   "screen": "scr-06",
+   "name": "confirming",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-06-delivery-address.html#state=scr-06/confirming",
+   "expect": "Nút loading trong lúc kiểm tra bán kính (Giả định, data-src=\"none\")",
+   "sources": [
+    "SCR-06#7"
+   ]
+  },
+  "scr-06/too-far": {
+   "screen": "scr-06",
+   "name": "too-far",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-06-delivery-address.html#state=scr-06/too-far",
+   "expect": "MSG-08 inline ngay trên nút #7; ở lại SCR-06",
+   "sources": [
+    "MSG-08",
+    "BR-12",
+    "UC-03#E2"
+   ]
+  },
+  "stub/scr-01": {
+   "screen": "scr-01",
+   "name": "scr-01",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-01-home.html#state=stub/scr-01",
+   "expect": "Tên màn, \"Chưa làm\", thanh giỏ bấm được → SCR-05",
+   "sources": [
+    "SRS mục 6"
+   ]
+  },
+  "stub/scr-03": {
+   "screen": "scr-03",
+   "name": "scr-03",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-03-store.html#state=stub/scr-03",
+   "expect": "Tên màn, \"Chưa làm\", thanh giỏ bấm được → SCR-05",
+   "sources": [
+    "SRS mục 6"
+   ]
+  },
+  "stub/scr-04": {
+   "screen": "scr-04",
+   "name": "scr-04",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-04-item-options.html#state=stub/scr-04",
+   "expect": "Tên màn, \"Chưa làm\", nút quay lại SCR-05",
+   "sources": [
+    "UC-03#A5"
+   ]
+  },
+  "stub/wallet-topup": {
+   "screen": "wallet-topup",
+   "name": "wallet-topup",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/wallet-topup.html#state=stub/wallet-topup",
+   "expect": "\"Ví liên kết · ngoài phạm vi\", nút quay lại SCR-05",
+   "sources": [
+    "SRS mục 1"
+   ]
+  },
+  "scr-07/awaiting-store": {
+   "screen": "scr-07",
+   "name": "awaiting-store",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/awaiting-store",
+   "expect": "#1 \"Chờ quán xác nhận\"; #2 mốc 1; #3 đồng hồ đếm ngược mm:ss (từ 3:00 khi vừa đặt); link \"Huỷ đơn\" (#10) ngay dưới #3; #9, #11; không bản đồ, không card tài xế",
+   "sources": [
+    "S4.3:CHO_QUAN_XAC_NHAN",
+    "BR-24",
+    "UC-05#B1",
+    "UC-04#B4",
+    "MSG-14",
+    "PRD:UC7/AC03",
+    "PRD:US8.2/AC01"
+   ]
+  },
+  "scr-07/preparing": {
+   "screen": "scr-07",
+   "name": "preparing",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/preparing",
+   "expect": "#1 \"Quán đang chuẩn bị\"; #2 mốc 2; #3 \"12:30–12:40\"; dòng \"Quán đã bắt đầu chuẩn bị\" + \"Cần hỗ trợ\" thay chỗ link Huỷ đơn; push MSG-17",
+   "sources": [
+    "S4.3:DANG_CHUAN_BI",
+    "UC-05#B2",
+    "UC-05#B3",
+    "BR-25",
+    "BR-35",
+    "MSG-17",
+    "PRD:US11.2/AC01"
+   ]
+  },
+  "scr-07/eta-extended": {
+   "screen": "scr-07",
+   "name": "eta-extended",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/eta-extended",
+   "expect": "Như scr-07/preparing, #3 hiện giờ mới thay giờ cũ (Giả định: không thêm nhãn, OQ \"Giờ dự kiến trễ…\"); push MSG-20",
+   "sources": [
+    "BR-27",
+    "UC-05#A2",
+    "MSG-20",
+    "PRD:US9.2/AC01"
+   ]
+  },
+  "scr-07/item-out": {
+   "screen": "scr-07",
+   "name": "item-out",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/item-out",
+   "expect": "#1 \"Món {tên} đã hết\"; dialog MSG-19 với 2 nút [Bỏ món] [Huỷ đơn]; nếu trả ví, dưới câu MSG-19 có dòng số tiền sẽ hoàn khi bỏ món (câu tạm, OQ-T3); nút đang gửi thì loading",
+   "sources": [
+    "S4.3:DANG_CHUAN_BI",
+    "BR-26",
+    "MSG-19",
+    "UC-05#A1",
+    "PRD:US9.1/AC01"
+   ]
+  },
+  "scr-07/item-decision-error": {
+   "screen": "scr-07",
+   "name": "item-decision-error",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/item-decision-error",
+   "expect": "Dialog MSG-19 giữ nguyên, 2 nút bấm lại được; snackbar câu tạm (Giả định, OQ-T7)",
+   "sources": [
+    "BR-26",
+    "SRS mục 8.3"
+   ]
+  },
+  "scr-07/item-removed": {
+   "screen": "scr-07",
+   "name": "item-removed",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/item-removed",
+   "expect": "Về giai đoạn trước đó (#1, #2 như trước); #9 mở sẵn: dòng món bị bỏ gạch ngang (Giả định), tổng mới, dòng số tiền hoàn nếu trả ví (câu tạm)",
+   "sources": [
+    "BR-26",
+    "UC-05#A1",
+    "PRD:US9.1/AC02"
+   ]
+  },
+  "scr-07/finding-driver": {
+   "screen": "scr-07",
+   "name": "finding-driver",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/finding-driver",
+   "expect": "#1 \"Đang tìm tài xế\"; dòng phụ \"Đã tìm {n} phút\"; #2 mốc 2; #3 giờ dự kiến",
+   "sources": [
+    "S4.3:DANG_CHUAN_BI",
+    "BR-28",
+    "UC-05#B4"
+   ]
+  },
+  "scr-07/driver-to-store": {
+   "screen": "scr-07",
+   "name": "driver-to-store",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/driver-to-store",
+   "expect": "#1 \"{Tên tài xế} đang tới quán\"; dòng phụ biển số, giờ tới quán (câu tạm, OQ-T15); #4 bản đồ (tài xế, quán, điểm giao); #5 card tài xế; push MSG-22",
+   "sources": [
+    "S4.3:DANG_CHUAN_BI",
+    "BR-29",
+    "UC-05#B5",
+    "UC-05#B6",
+    "MSG-22",
+    "PRD:US10.1/AC01"
+   ]
+  },
+  "scr-07/driver-changed": {
+   "screen": "scr-07",
+   "name": "driver-changed",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/driver-changed",
+   "expect": "Như scr-07/driver-to-store với tài xế mới; toast \"Đã đổi tài xế\"",
+   "sources": [
+    "BR-29"
+   ]
+  },
+  "scr-07/delivering": {
+   "screen": "scr-07",
+   "name": "delivering",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/delivering",
+   "expect": "#1 \"Đang giao tới bạn\"; #2 mốc 3; #3 giờ tới; #4, #5; push MSG-23",
+   "sources": [
+    "S4.3:DANG_GIAO",
+    "UC-06#B1",
+    "UC-06#B2",
+    "MSG-23"
+   ]
+  },
+  "scr-07/delivering-cash": {
+   "screen": "scr-07",
+   "name": "delivering-cash",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/delivering-cash",
+   "expect": "Như scr-07/delivering + #7 \"Chuẩn bị {tổng} ₫\" ngay dưới #3",
+   "sources": [
+    "BR-32",
+    "UC-06#A3",
+    "SCR-07#7"
+   ]
+  },
+  "scr-07/eta-delayed": {
+   "screen": "scr-07",
+   "name": "eta-delayed",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/eta-delayed",
+   "expect": "Như scr-07/delivering, #3 giờ mới; push MSG-20. Trễ ≤ 5 phút: giờ cập nhật, không push, không đổi state",
+   "sources": [
+    "BR-25",
+    "MSG-20",
+    "PRD:US8.1/AC02"
+   ]
+  },
+  "scr-07/location-stale": {
+   "screen": "scr-07",
+   "name": "location-stale",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/location-stale",
+   "expect": "Marker tài xế giữ vị trí cuối; nhãn \"Cập nhật {n} giây trước\" trên bản đồ",
+   "sources": [
+    "BR-29",
+    "UC-06#E2",
+    "PRD:US10.1/AC01"
+   ]
+  },
+  "scr-07/driver-arrived": {
+   "screen": "scr-07",
+   "name": "driver-arrived",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/driver-arrived",
+   "expect": "#1 \"Tài xế đã tới\"; phụ \"Vui lòng ra nhận\"; đồng hồ \"Tài xế đã chờ {mm:ss}\" thay chỗ #3 (Giả định); nút Gọi nổi bật (Filled button cỡ lớn) trong #5; #7 vẫn hiện nếu tiền mặt; push MSG-24",
+   "sources": [
+    "S4.3:DANG_GIAO",
+    "BR-31",
+    "UC-06#B4",
+    "UC-06#B5",
+    "MSG-24",
+    "PRD:US10.3/AC01"
+   ]
+  },
+  "scr-07/chat-sheet": {
+   "screen": "scr-07",
+   "name": "chat-sheet",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/chat-sheet",
+   "expect": "Bottom sheet #6: tin đã gửi trong phiên (Giả định, OQ-T8), 3 tin nhắn nhanh, ô nhập có bộ đếm 0/200",
+   "sources": [
+    "SCR-07#6",
+    "BR-30",
+    "UC-06#B3",
+    "PRD:US10.2/AC01"
+   ]
+  },
+  "scr-07/chat-send-error": {
+   "screen": "scr-07",
+   "name": "chat-send-error",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/chat-send-error",
+   "expect": "Trong sheet: bong bóng tin vừa gửi ghi lỗi + chạm để gửi lại (câu tạm, OQ-T8)",
+   "sources": [
+    "BR-30",
+    "SRS mục 8.3"
+   ]
+  },
+  "scr-07/calling": {
+   "screen": "scr-07",
+   "name": "calling",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/calling",
+   "expect": "Lớp giả lập màn gọi của hệ điều hành, không hiện số nào (câu tạm, data-src=\"none\"); nút kết thúc",
+   "sources": [
+    "BR-30",
+    "UC-06#A2"
+   ]
+  },
+  "scr-07/call-error": {
+   "screen": "scr-07",
+   "name": "call-error",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/call-error",
+   "expect": "Toast \"Chưa gọi được, hãy nhắn tin cho tài xế\"; nút Nhắn tin vẫn bấm được",
+   "sources": [
+    "UC-06#E3"
+   ]
+  },
+  "scr-07/delivered": {
+   "screen": "scr-07",
+   "name": "delivered",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/delivered",
+   "expect": "#1 \"Đã giao\"; #2 mốc 4; ẩn #3, #4 (Giả định, OQ-T9); #5 giữ nút Gọi, Nhắn (BR-30, 1 giờ); nút \"Đánh giá\" (#12) ở thanh đáy; push MSG-26",
+   "sources": [
+    "S4.3:DA_GIAO",
+    "UC-06#B6",
+    "UC-06#B7",
+    "BR-32",
+    "MSG-26",
+    "S4.4:DA_GIAO"
+   ]
+  },
+  "scr-07/delivered-photo": {
+   "screen": "scr-07",
+   "name": "delivered-photo",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/delivered-photo",
+   "expect": "Như scr-07/delivered + #8 ảnh giao ngay dưới #1",
+   "sources": [
+    "SCR-07#8",
+    "BR-32",
+    "UC-06#A1",
+    "PRD:US10.3/AC02"
+   ]
+  },
+  "scr-07/delivery-failed": {
+   "screen": "scr-07",
+   "name": "delivery-failed",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/delivery-failed",
+   "expect": "#1 \"Giao không thành công\"; lý do = câu MSG-25 (Giả định, OQ-T15); ẩn #2 (Giả định, OQ \"Stepper…\"), #3, #4; #5 giữ Gọi, Nhắn; link \"Cần hỗ trợ\", link \"Báo sự cố\"; push MSG-25",
+   "sources": [
+    "S4.3:GIAO_THAT_BAI",
+    "BR-31",
+    "UC-06#E1",
+    "MSG-25",
+    "PRD:US10.3/AC03",
+    "S4.4:GIAO_THAT_BAI"
+   ]
+  },
+  "scr-07/store-rejected": {
+   "screen": "scr-07",
+   "name": "store-rejected",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/store-rejected",
+   "expect": "Màn scr-07/cancelled phía sau; dialog MSG-18 với [Xem quán khác] và nút đóng (câu tạm, OQ-T6)",
+   "sources": [
+    "S4.3:DA_HUY",
+    "BR-24",
+    "MSG-18",
+    "UC-05#E1",
+    "PRD:US8.2/AC01"
+   ]
+  },
+  "scr-07/no-driver": {
+   "screen": "scr-07",
+   "name": "no-driver",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/no-driver",
+   "expect": "Màn scr-07/cancelled phía sau; dialog MSG-21 với [Đặt lại] và nút đóng (câu tạm, OQ-T6)",
+   "sources": [
+    "S4.3:DA_HUY",
+    "BR-28",
+    "MSG-21",
+    "UC-05#E3",
+    "PRD:US10.1/AC02"
+   ]
+  },
+  "scr-07/cancelled": {
+   "screen": "scr-07",
+   "name": "cancelled",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/cancelled",
+   "expect": "#1 \"Đơn đã huỷ\"; khối lý do (câu tạm theo nguyên nhân, OQ-T2) + số tiền hoàn về ví (chỉ khi trả ví); ẩn #2, #3, #4, #5; [Đặt lại] ở thanh đáy; #9",
+   "sources": [
+    "S4.3:DA_HUY",
+    "BR-24",
+    "BR-26",
+    "BR-28",
+    "BR-37",
+    "UC-05#E2",
+    "UC-07#B6",
+    "S4.4:DA_HUY"
+   ]
+  },
+  "scr-07/reconnecting": {
+   "screen": "scr-07",
+   "name": "reconnecting",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/reconnecting",
+   "expect": "Banner \"Đang kết nối lại…\" dính dưới top app bar; giữ nội dung state cuối; thời điểm cập nhật cuối (câu tạm, OQ-T15)",
+   "sources": [
+    "UC-05#E4"
+   ]
+  },
+  "scr-07/detail-expanded": {
+   "screen": "scr-07",
+   "name": "detail-expanded",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/detail-expanded",
+   "expect": "Accordion mở: mã đơn, món, tổng, thanh toán, địa chỉ, ghi chú; không có nút sửa",
+   "sources": [
+    "SCR-07#9",
+    "BR-33"
+   ]
+  },
+  "scr-07/cancel-sheet": {
+   "screen": "scr-07",
+   "name": "cancel-sheet",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/cancel-sheet",
+   "expect": "Bottom sheet: tiêu đề (câu tạm, OQ-A); 6 lý do dạng radio; dòng số tiền sẽ hoàn \"{tổng} ₫\" khi trả ví (câu tạm, OQ-A), ẩn khi tiền mặt; nút \"Xác nhận huỷ\" disabled tới khi chọn lý do (Giả định, OQ-A)",
+   "sources": [
+    "UC-07#B2",
+    "BR-36",
+    "BR-37",
+    "PRD:US11.1/AC01"
+   ]
+  },
+  "scr-07/cancel-reason-other": {
+   "screen": "scr-07",
+   "name": "cancel-reason-other",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/cancel-reason-other",
+   "expect": "Ô nhập ngay dưới \"Khác\", bộ đếm 100; nút bật khi ô có ít nhất 1 ký tự (Giả định, OQ-A)",
+   "sources": [
+    "BR-36"
+   ]
+  },
+  "scr-07/cancel-submitting": {
+   "screen": "scr-07",
+   "name": "cancel-submitting",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/cancel-submitting",
+   "expect": "Nút loading, sheet không đóng được (Giả định, data-src=\"none\")",
+   "sources": [
+    "UC-07#B4"
+   ]
+  },
+  "scr-07/cancel-done": {
+   "screen": "scr-07",
+   "name": "cancel-done",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/cancel-done",
+   "expect": "Sheet đóng; nền scr-07/cancelled của Bước 3; toast MSG-27 (nhánh \"Nếu trả ví\" theo scenario)",
+   "sources": [
+    "UC-07#B5",
+    "UC-07#B6",
+    "MSG-27",
+    "BR-37",
+    "S4.4:DA_HUY"
+   ]
+  },
+  "scr-07/cancel-too-late": {
+   "screen": "scr-07",
+   "name": "cancel-too-late",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/cancel-too-late",
+   "expect": "Sheet đóng; dialog MSG-28 với 2 nút [Cần hỗ trợ] [Đóng]",
+   "sources": [
+    "UC-07#E1",
+    "MSG-28",
+    "BR-35",
+    "PRD:US11.1/AC02",
+    "S4.4:DANG_CHUAN_BI"
+   ]
+  },
+  "scr-07/cancel-offline": {
+   "screen": "scr-07",
+   "name": "cancel-offline",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-07-order-tracking.html#state=scr-07/cancel-offline",
+   "expect": "Toast MSG-36; sheet giữ nguyên lý do đã chọn, nút bấm lại được (Giả định)",
+   "sources": [
+    "UC-07#E2",
+    "MSG-36"
+   ]
+  },
+  "scr-08/empty": {
+   "screen": "scr-08",
+   "name": "empty",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-08-rate-tip.html#state=scr-08/empty",
+   "expect": "#1 header; sao quán trống; ẩn #3, #6; #7 sao tài xế trống; #8 khối tip với số dư ví; nút \"Gửi\" disabled",
+   "sources": [
+    "SCR-08#1",
+    "SCR-08#9",
+    "UC-08#B1",
+    "PRD:US12.1/AC01",
+    "S4.4:DA_GIAO"
+   ]
+  },
+  "scr-08/rated-high": {
+   "screen": "scr-08",
+   "name": "rated-high",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-08-rate-tip.html#state=scr-08/rated-high",
+   "expect": "#3 hiện bộ nhãn 4–5 sao, không bắt buộc; nút \"Gửi\" bật",
+   "sources": [
+    "SCR-08#2",
+    "SCR-08#3",
+    "BR-38",
+    "UC-08#B2"
+   ]
+  },
+  "scr-08/rated-low": {
+   "screen": "scr-08",
+   "name": "rated-low",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-08-rate-tip.html#state=scr-08/rated-low",
+   "expect": "#3 hiện bộ nhãn 1–3 sao; bắt buộc khi 1–2 sao, không bắt buộc khi 3 sao (Giả định, OQ nhãn bắt buộc ở SCR-08 đã có)",
+   "sources": [
+    "SCR-08#3",
+    "BR-38",
+    "PRD:US12.1/AC03"
+   ]
+  },
+  "scr-08/tags-required": {
+   "screen": "scr-08",
+   "name": "tags-required",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-08-rate-tip.html#state=scr-08/tags-required",
+   "expect": "Lỗi inline \"Chọn ít nhất 1 lý do\" dưới #3; không gửi",
+   "sources": [
+    "UC-08#E3",
+    "PRD:US12.1/AC03"
+   ]
+  },
+  "scr-08/issue-suggestion": {
+   "screen": "scr-08",
+   "name": "issue-suggestion",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-08-rate-tip.html#state=scr-08/issue-suggestion",
+   "expect": "#6 hiện ngay dưới #3: câu BR-45 nguyên văn + nút \"Báo sự cố\"",
+   "sources": [
+    "SCR-08#6",
+    "BR-45",
+    "UC-08#A3",
+    "PRD:US12.1/AC03"
+   ]
+  },
+  "scr-08/photo-source-sheet": {
+   "screen": "scr-08",
+   "name": "photo-source-sheet",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-08-rate-tip.html#state=scr-08/photo-source-sheet",
+   "expect": "Bottom sheet 2 lựa chọn chụp ảnh, chọn từ thư viện (câu tạm, OQ-I)",
+   "sources": [
+    "SCR-08#5",
+    "BR-38"
+   ]
+  },
+  "scr-08/photo-too-large": {
+   "screen": "scr-08",
+   "name": "photo-too-large",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-08-rate-tip.html#state=scr-08/photo-too-large",
+   "expect": "Ảnh không được thêm; lỗi inline dưới #5 (câu tạm, OQ-G)",
+   "sources": [
+    "BR-38"
+   ]
+  },
+  "scr-08/driver-rated": {
+   "screen": "scr-08",
+   "name": "driver-rated",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-08-rate-tip.html#state=scr-08/driver-rated",
+   "expect": "#7 hiện bộ nhãn tài xế theo số sao (Giả định: 4–5 sao bộ khen, 1–3 sao bộ chê, OQ-E); không bắt buộc",
+   "sources": [
+    "SCR-08#7",
+    "BR-38"
+   ]
+  },
+  "scr-08/tip-selected": {
+   "screen": "scr-08",
+   "name": "tip-selected",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-08-rate-tip.html#state=scr-08/tip-selected",
+   "expect": "Chip được chọn; số dư ví giữ dưới khối",
+   "sources": [
+    "SCR-08#8",
+    "BR-39",
+    "PRD:US12.2/AC01"
+   ]
+  },
+  "scr-08/tip-other": {
+   "screen": "scr-08",
+   "name": "tip-other",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-08-rate-tip.html#state=scr-08/tip-other",
+   "expect": "Ô nhập số tiền (bàn phím số), đơn vị ₫",
+   "sources": [
+    "SCR-08#8",
+    "BR-39"
+   ]
+  },
+  "scr-08/tip-invalid": {
+   "screen": "scr-08",
+   "name": "tip-invalid",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-08-rate-tip.html#state=scr-08/tip-invalid",
+   "expect": "Ô viền lỗi + câu lỗi inline (câu tạm, OQ-F); \"Gửi\" không gửi tip",
+   "sources": [
+    "BR-39"
+   ]
+  },
+  "scr-08/tip-hidden": {
+   "screen": "scr-08",
+   "name": "tip-hidden",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-08-rate-tip.html#state=scr-08/tip-hidden",
+   "expect": "Ẩn khối #8 (Giả định, OQ-F)",
+   "sources": [
+    "BR-39"
+   ]
+  },
+  "scr-08/tip-only": {
+   "screen": "scr-08",
+   "name": "tip-only",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-08-rate-tip.html#state=scr-08/tip-only",
+   "expect": "Chỉ hiện #1, #8, #9; \"Gửi\" bật khi đã chọn mức tip hợp lệ (Giả định, OQ-F)",
+   "sources": [
+    "UC-08#A2",
+    "S4.4:DA_GIAO"
+   ]
+  },
+  "scr-08/submitting": {
+   "screen": "scr-08",
+   "name": "submitting",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-08-rate-tip.html#state=scr-08/submitting",
+   "expect": "Nút loading; form khoá (Giả định, data-src=\"none\")",
+   "sources": [
+    "UC-08#B4",
+    "UC-08#B5"
+   ]
+  },
+  "scr-08/submitted": {
+   "screen": "scr-08",
+   "name": "submitted",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-08-rate-tip.html#state=scr-08/submitted",
+   "expect": "Toast MSG-30; sau khi toast ẩn, về màn đã mở SCR-08 (Giả định)",
+   "sources": [
+    "UC-08#B6",
+    "UC-08#B7",
+    "MSG-30"
+   ]
+  },
+  "scr-08/tip-sent": {
+   "screen": "scr-08",
+   "name": "tip-sent",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-08-rate-tip.html#state=scr-08/tip-sent",
+   "expect": "Toast câu tạm (OQ-F); về màn đã mở SCR-08",
+   "sources": [
+    "BR-39",
+    "UC-08#A2"
+   ]
+  },
+  "scr-08/tip-failed": {
+   "screen": "scr-08",
+   "name": "tip-failed",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-08-rate-tip.html#state=scr-08/tip-failed",
+   "expect": "Toast MSG-31; về màn đã mở SCR-08; đơn vẫn còn \"Tip\" ở SCR-10 nếu ≤ 24 giờ (Giả định)",
+   "sources": [
+    "UC-08#E1",
+    "MSG-31",
+    "PRD:US12.2/AC02"
+   ]
+  },
+  "scr-08/expired": {
+   "screen": "scr-08",
+   "name": "expired",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-08-rate-tip.html#state=scr-08/expired",
+   "expect": "Dialog MSG-32 nhánh \"đánh giá: 7 ngày\"; một nút đóng (câu tạm, OQ-K)",
+   "sources": [
+    "UC-08#E2",
+    "MSG-32",
+    "BR-38"
+   ]
+  },
+  "scr-08/offline": {
+   "screen": "scr-08",
+   "name": "offline",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-08-rate-tip.html#state=scr-08/offline",
+   "expect": "Toast MSG-36; giữ mọi dữ liệu đã nhập, \"Gửi\" bấm lại được (Giả định)",
+   "sources": [
+    "MSG-36"
+   ]
+  },
+  "scr-09/type-select": {
+   "screen": "scr-09",
+   "name": "type-select",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-09-report-issue.html#state=scr-09/type-select",
+   "expect": "#1 radio 5 loại, chưa chọn; ẩn #2, #3, #5; #4 và #6 hiện",
+   "sources": [
+    "SCR-09#1",
+    "UC-09#B1",
+    "UC-09#B2",
+    "S4.4:DA_GIAO"
+   ]
+  },
+  "scr-09/item-issue": {
+   "screen": "scr-09",
+   "name": "item-issue",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-09-report-issue.html#state=scr-09/item-issue",
+   "expect": "Hiện #2 checklist món + stepper, #3 ô ảnh (nhãn bắt buộc), #4, #5 card số tiền cập nhật theo món, số lượng",
+   "sources": [
+    "SCR-09#2",
+    "SCR-09#3",
+    "SCR-09#5",
+    "BR-40",
+    "BR-41",
+    "UC-09#B3",
+    "UC-09#B4",
+    "PRD:US13.1/AC01",
+    "PRD:US13.1/AC02"
+   ]
+  },
+  "scr-09/not-received": {
+   "screen": "scr-09",
+   "name": "not-received",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-09-report-issue.html#state=scr-09/not-received",
+   "expect": "Ẩn #2, #3; #5 hiện tổng đơn kèm câu chờ hỗ trợ xem xét (câu tạm, OQ-H)",
+   "sources": [
+    "UC-09#A2",
+    "BR-41",
+    "PRD:US13.2/AC01"
+   ]
+  },
+  "scr-09/failed-delivery": {
+   "screen": "scr-09",
+   "name": "failed-delivery",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-09-report-issue.html#state=scr-09/failed-delivery",
+   "expect": "Như scr-09/not-received; #1 chỉ có \"Không nhận được đơn\", đã chọn sẵn (Giả định)",
+   "sources": [
+    "S4.4:GIAO_THAT_BAI",
+    "BR-40"
+   ]
+  },
+  "scr-09/prefilled": {
+   "screen": "scr-09",
+   "name": "prefilled",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-09-report-issue.html#state=scr-09/prefilled",
+   "expect": "Như scr-09/item-issue, #1 chọn sẵn loại theo nhãn đã chọn ở SCR-08 (Giả định: nhãn chọn trước, OQ-M)",
+   "sources": [
+    "UC-09#A3",
+    "BR-45"
+   ]
+  },
+  "scr-09/photo-source-sheet": {
+   "screen": "scr-09",
+   "name": "photo-source-sheet",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-09-report-issue.html#state=scr-09/photo-source-sheet",
+   "expect": "Bottom sheet chụp ảnh, chọn từ thư viện (câu tạm, OQ-I)",
+   "sources": [
+    "SCR-09#3"
+   ]
+  },
+  "scr-09/missing-type": {
+   "screen": "scr-09",
+   "name": "missing-type",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-09-report-issue.html#state=scr-09/missing-type",
+   "expect": "Lỗi inline dưới #1 (câu tạm, OQ nút \"Gửi\" của màn báo sự cố đã có)",
+   "sources": [
+    "SCR-09#1",
+    "SCR-09#6"
+   ]
+  },
+  "scr-09/missing-items": {
+   "screen": "scr-09",
+   "name": "missing-items",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-09-report-issue.html#state=scr-09/missing-items",
+   "expect": "Lỗi inline dưới #2 (câu tạm, OQ nút \"Gửi\" của màn báo sự cố đã có)",
+   "sources": [
+    "SCR-09#2",
+    "SCR-09#6"
+   ]
+  },
+  "scr-09/missing-photo": {
+   "screen": "scr-09",
+   "name": "missing-photo",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-09-report-issue.html#state=scr-09/missing-photo",
+   "expect": "Lỗi inline \"Vui lòng chụp ít nhất 1 ảnh\" dưới #3",
+   "sources": [
+    "UC-09#E2",
+    "SCR-09#3"
+   ]
+  },
+  "scr-09/submitting": {
+   "screen": "scr-09",
+   "name": "submitting",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-09-report-issue.html#state=scr-09/submitting",
+   "expect": "Nút loading; form khoá (Giả định, data-src=\"none\")",
+   "sources": [
+    "UC-09#B5",
+    "UC-09#B6",
+    "S4.4:DA_GUI"
+   ]
+  },
+  "scr-09/upload-error": {
+   "screen": "scr-09",
+   "name": "upload-error",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-09-report-issue.html#state=scr-09/upload-error",
+   "expect": "Toast MSG-36; giữ ảnh, món, mô tả; \"Gửi\" gửi lại cùng idempotency key",
+   "sources": [
+    "UC-09#E3",
+    "MSG-36"
+   ]
+  },
+  "scr-09/result-refunded": {
+   "screen": "scr-09",
+   "name": "result-refunded",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-09-report-issue.html#state=scr-09/result-refunded",
+   "expect": "Overlay #7 MSG-33 với {số tiền}; một nút đóng (câu tạm, OQ-K)",
+   "sources": [
+    "SCR-09#7",
+    "UC-09#B7",
+    "UC-09#B8",
+    "MSG-33",
+    "BR-42",
+    "PRD:US13.1/AC03",
+    "S4.4:DA_HOAN_TIEN"
+   ]
+  },
+  "scr-09/result-pending": {
+   "screen": "scr-09",
+   "name": "result-pending",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-09-report-issue.html#state=scr-09/result-pending",
+   "expect": "Overlay #7 MSG-34; một nút đóng (câu tạm, OQ-K)",
+   "sources": [
+    "SCR-09#7",
+    "UC-09#A1",
+    "MSG-34",
+    "BR-42",
+    "PRD:US13.1/AC03",
+    "S4.4:CHO_DUYET"
+   ]
+  },
+  "scr-09/expired": {
+   "screen": "scr-09",
+   "name": "expired",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-09-report-issue.html#state=scr-09/expired",
+   "expect": "Dialog MSG-32 nhánh \"báo sự cố: 2 giờ\"; một nút đóng (câu tạm, OQ-K)",
+   "sources": [
+    "UC-09#E1",
+    "MSG-32",
+    "BR-40"
+   ]
+  },
+  "scr-10/tab-active": {
+   "screen": "scr-10",
+   "name": "tab-active",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-10-order-history.html#state=scr-10/tab-active",
+   "expect": "Tab \"Đang giao\" chọn; thẻ đơn chưa kết thúc (Giả định: CHO_QUAN_XAC_NHAN, DANG_CHUAN_BI, DANG_GIAO, OQ-O)",
+   "sources": [
+    "SCR-10#1",
+    "SCR-10#2",
+    "BR-44",
+    "PRD:UC14/AC01"
+   ]
+  },
+  "scr-10/tab-delivered": {
+   "screen": "scr-10",
+   "name": "tab-delivered",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-10-order-history.html#state=scr-10/tab-delivered",
+   "expect": "Thẻ đơn DA_GIAO và GIAO_THAT_BAI (Giả định, OQ-O), mới nhất trước, 6 tháng",
+   "sources": [
+    "SCR-10#1",
+    "SCR-10#2",
+    "BR-44"
+   ]
+  },
+  "scr-10/tab-cancelled": {
+   "screen": "scr-10",
+   "name": "tab-cancelled",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-10-order-history.html#state=scr-10/tab-cancelled",
+   "expect": "Thẻ đơn DA_HUY, mới nhất trước, 6 tháng",
+   "sources": [
+    "SCR-10#1",
+    "SCR-10#2",
+    "BR-44"
+   ]
+  },
+  "scr-10/tab-empty": {
+   "screen": "scr-10",
+   "name": "tab-empty",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-10-order-history.html#state=scr-10/tab-empty",
+   "expect": "Câu tạm, không có nút (OQ-N)",
+   "sources": [
+    "SCR-10#1"
+   ]
+  },
+  "scr-10/detail-delivered": {
+   "screen": "scr-10",
+   "name": "detail-delivered",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-10-order-history.html#state=scr-10/detail-delivered",
+   "expect": "#3 đủ phần; #4 theo hạn: ≤ 2 giờ \"Đánh giá\", \"Tip\", \"Báo sự cố\", \"Đặt lại\"; ≤ 24 giờ bỏ \"Báo sự cố\"; ≤ 7 ngày bỏ thêm \"Tip\"; > 7 ngày chỉ \"Đặt lại\"",
+   "sources": [
+    "SCR-10#3",
+    "SCR-10#4",
+    "S4.4:DA_GIAO",
+    "PRD:US12.1/AC01"
+   ]
+  },
+  "scr-10/detail-reviewed": {
+   "screen": "scr-10",
+   "name": "detail-reviewed",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-10-order-history.html#state=scr-10/detail-reviewed",
+   "expect": "#3 có khối đánh giá đã gửi (sao, nhãn, bình luận, ảnh); không có \"Đánh giá\"; \"Tip\" còn khi ≤ 24 giờ và chưa tip",
+   "sources": [
+    "SCR-10#3",
+    "SCR-10#4",
+    "BR-38"
+   ]
+  },
+  "scr-10/detail-failed": {
+   "screen": "scr-10",
+   "name": "detail-failed",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-10-order-history.html#state=scr-10/detail-failed",
+   "expect": "#3 có trạng thái \"Giao không thành công\" (tiêu đề S4.3); #4 \"Báo sự cố\" khi ≤ 2 giờ và chưa có yêu cầu, \"Đặt lại\"",
+   "sources": [
+    "SCR-10#3",
+    "SCR-10#4",
+    "S4.4:GIAO_THAT_BAI"
+   ]
+  },
+  "scr-10/detail-cancelled": {
+   "screen": "scr-10",
+   "name": "detail-cancelled",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-10-order-history.html#state=scr-10/detail-cancelled",
+   "expect": "#3 có lý do huỷ, số tiền hoàn khi trả ví (Giả định, OQ-P); #4 chỉ \"Đặt lại\"",
+   "sources": [
+    "SCR-10#3",
+    "SCR-10#4",
+    "S4.4:DA_HUY"
+   ]
+  },
+  "scr-10/detail-issue-sent": {
+   "screen": "scr-10",
+   "name": "detail-issue-sent",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-10-order-history.html#state=scr-10/detail-issue-sent",
+   "expect": "Khối yêu cầu sự cố đầu #3: nhãn trạng thái (câu tạm, OQ-L), loại, số tiền; không có \"Báo sự cố\"",
+   "sources": [
+    "SCR-10#3",
+    "S4.4:DA_GUI"
+   ]
+  },
+  "scr-10/detail-issue-pending": {
+   "screen": "scr-10",
+   "name": "detail-issue-pending",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-10-order-history.html#state=scr-10/detail-issue-pending",
+   "expect": "Như trên, nhãn chờ duyệt + \"phản hồi trong 24 giờ\" theo MSG-34 (Giả định: hiện lại câu MSG-34)",
+   "sources": [
+    "SCR-10#3",
+    "S4.4:CHO_DUYET",
+    "BR-42"
+   ]
+  },
+  "scr-10/detail-issue-refunded": {
+   "screen": "scr-10",
+   "name": "detail-issue-refunded",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-10-order-history.html#state=scr-10/detail-issue-refunded",
+   "expect": "Như trên, số tiền đã hoàn (toàn bộ hoặc một phần theo scenario)",
+   "sources": [
+    "SCR-10#3",
+    "S4.4:DA_HOAN_TIEN",
+    "BR-37"
+   ]
+  },
+  "scr-10/detail-issue-rejected": {
+   "screen": "scr-10",
+   "name": "detail-issue-rejected",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-10-order-history.html#state=scr-10/detail-issue-rejected",
+   "expect": "Như trên, lý do từ chối (dữ liệu mẫu, OQ-L)",
+   "sources": [
+    "SCR-10#3",
+    "S4.4:TU_CHOI"
+   ]
+  },
+  "scr-10/issue-expired": {
+   "screen": "scr-10",
+   "name": "issue-expired",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-10-order-history.html#state=scr-10/issue-expired",
+   "expect": "Dialog MSG-32 nhánh \"báo sự cố: 2 giờ\"; đóng thì ẩn nút \"Báo sự cố\"",
+   "sources": [
+    "UC-09#E1",
+    "MSG-32"
+   ]
+  },
+  "scr-10/reorder-replace-cart": {
+   "screen": "scr-10",
+   "name": "reorder-replace-cart",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-10-order-history.html#state=scr-10/reorder-replace-cart",
+   "expect": "Dialog MSG-04 với {quán cũ}, {quán mới} (Giả định, OQ-Q)",
+   "sources": [
+    "BR-44",
+    "BR-09",
+    "MSG-04"
+   ]
+  },
+  "scr-10/reorder-all-out": {
+   "screen": "scr-10",
+   "name": "reorder-all-out",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-10-order-history.html#state=scr-10/reorder-all-out",
+   "expect": "Toast MSG-05 không nhánh \"Nếu Đặt lại\", ở lại chi tiết đơn (Giả định, OQ-R)",
+   "sources": [
+    "BR-44",
+    "MSG-05"
+   ]
+  },
+  "scr-10/offline": {
+   "screen": "scr-10",
+   "name": "offline",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-10-order-history.html#state=scr-10/offline",
+   "expect": "Toast MSG-36; nút \"Thử lại\" (câu tạm) ở vùng nội dung gọi lại đúng API vừa lỗi",
+   "sources": [
+    "MSG-36"
+   ]
+  },
+  "stub/scr-10": {
+   "screen": "scr-10",
+   "name": "scr-10",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/scr-10-order-history.html#state=stub/scr-10",
+   "expect": "Mở scr-10/detail-delivered của đơn có Trà chanh (scenario reorder), có nút \"Đặt lại\" (Giả định, giữ link cũ không gãy)",
+   "sources": [
+    "SCR-10#4",
+    "BR-44"
+   ]
+  },
+  "stub/support": {
+   "screen": "support",
+   "name": "support",
+   "url": "app/design/features/F001-food-ordering/prototype/screens/support.html#state=stub/support",
+   "expect": "\"Kênh hỗ trợ\", \"Chưa làm\", nút quay lại màn trước",
+   "sources": [
+    "BR-33",
+    "MSG-28"
+   ]
+  }
+ },
+ "flows": [
+  {
+   "id": "UC-01",
+   "label": "UC-01",
+   "name": "Chọn địa chỉ và tìm quán",
+   "group": "Khám phá quán & món",
+   "steps": [
+    {
+     "label": 1,
+     "title": "Mở app",
+     "text": "Mở app",
+     "tag": "Khách",
+     "states": [
+      "scr-01/loading"
+     ]
+    },
+    {
+     "label": 2,
+     "title": "Định vị, chọn địa chỉ giao theo BR-01",
+     "text": "Định vị, chọn địa chỉ giao theo BR-01; gọi [StoreFeed]",
+     "tag": "App",
+     "states": [
+      "scr-01/loading"
+     ]
+    },
+    {
+     "label": 3,
+     "title": "Hiện Trang chủ: địa chỉ giao, danh mục, Đặt lại, Quán gần bạn",
+     "text": "Hiện SCR-01: địa chỉ giao, danh mục, Đặt lại, Quán gần bạn",
+     "tag": "App",
+     "states": [
+      "scr-01/ready"
+     ]
+    },
+    {
+     "label": 4,
+     "title": "Chạm ô tìm, gõ \"bun bo\"",
+     "text": "Chạm ô tìm, gõ \"bun bo\"",
+     "tag": "Khách",
+     "states": [
+      "scr-02/suggestions"
+     ]
+    },
+    {
+     "label": 5,
+     "title": "Hiện Tìm kiếm kết quả nhóm theo quán",
+     "text": "Gọi [Search]; hiện SCR-02 kết quả nhóm theo quán",
+     "tag": "App",
+     "states": [
+      "scr-02/searching",
+      "scr-02/results"
+     ]
+    },
+    {
+     "label": 6,
+     "title": "Chạm một quán → Trang quán",
+     "text": "Chạm một quán → SCR-03",
+     "tag": "Khách",
+     "states": []
+    }
+   ],
+   "branches": [
+    {
+     "label": "A1",
+     "kind": "alternative",
+     "title": "Đổi địa chỉ giao",
+     "text": "Chạm địa chỉ đầu trang → chọn đã lưu hoặc tìm mới (dùng chung SCR-06, Bước 2) → tải lại danh sách",
+     "from": [
+      3
+     ],
+     "states": []
+    },
+    {
+     "label": "A2",
+     "kind": "alternative",
+     "title": "Chạm danh mục",
+     "text": "Danh sách quán có món thuộc danh mục; cùng bộ lọc, sắp xếp như tìm kiếm",
+     "from": [],
+     "states": [
+      "scr-02/category"
+     ]
+    },
+    {
+     "label": "A3",
+     "kind": "alternative",
+     "title": "Đặt lại",
+     "text": "Thêm món của đơn cũ vào giỏ (bỏ món hết, báo MSG-05) → SCR-05 (Bước 2)",
+     "from": [
+      3
+     ],
+     "states": []
+    },
+    {
+     "label": "A4",
+     "kind": "alternative",
+     "title": "Từ chối quyền vị trí",
+     "text": "Khách chọn địa chỉ thủ công",
+     "from": [
+      1,
+      2
+     ],
+     "states": [
+      "scr-01/location-denied"
+     ]
+    },
+    {
+     "label": "E1",
+     "kind": "exception",
+     "title": "Ngoài vùng phục vụ",
+     "text": "MSG-01",
+     "from": [
+      1,
+      2
+     ],
+     "states": [
+      "scr-01/out-of-area"
+     ]
+    },
+    {
+     "label": "E2",
+     "kind": "exception",
+     "title": "Không có quán nào trong 10 km",
+     "text": "Empty state \"Chưa có quán giao tới khu vực này\"",
+     "from": [
+      1,
+      2
+     ],
+     "states": [
+      "scr-01/no-stores"
+     ]
+    },
+    {
+     "label": "E3",
+     "kind": "exception",
+     "title": "Tìm 0 kết quả",
+     "text": "MSG-02, gợi ý danh mục",
+     "from": [
+      5
+     ],
+     "states": [
+      "scr-02/no-results"
+     ]
+    },
+    {
+     "label": "E4",
+     "kind": "exception",
+     "title": "Lỗi mạng",
+     "text": "MSG-06",
+     "from": [
+      1,
+      2,
+      5
+     ],
+     "states": [
+      "scr-01/load-error",
+      "scr-02/load-error"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UC-02",
+   "label": "UC-02",
+   "name": "Xem menu và thêm món",
+   "group": "Khám phá quán & món",
+   "steps": [
+    {
+     "label": 1,
+     "title": "Hiện Trang quán: thông tin quán, thanh nhóm món, danh sách món",
+     "text": "Gọi [StoreMenu]; hiện SCR-03: thông tin quán, thanh nhóm món, danh sách món",
+     "tag": "App",
+     "states": [
+      "scr-03/loading",
+      "scr-03/open"
+     ]
+    },
+    {
+     "label": 2,
+     "title": "Chạm món \"Trà sữa trân châu\"",
+     "text": "Chạm món \"Trà sữa trân châu\"",
+     "tag": "Khách",
+     "states": []
+    },
+    {
+     "label": 3,
+     "title": "Mở Tuỳ chọn món với nhóm Size (bắt buộc), Đường, Đá, Topping",
+     "text": "Mở SCR-04 với nhóm Size (bắt buộc), Đường, Đá, Topping",
+     "tag": "App",
+     "states": [
+      "scr-04/missing-choice"
+     ]
+    },
+    {
+     "label": 4,
+     "title": "Chọn size L, 2 topping, số lượng 2",
+     "text": "Chọn size L, 2 topping, số lượng 2",
+     "tag": "Khách",
+     "states": [
+      "scr-04/ready"
+     ]
+    },
+    {
+     "label": 5,
+     "title": "Cập nhật \"Thêm vào giỏ · 98.000 ₫\"",
+     "text": "Cập nhật \"Thêm vào giỏ · 98.000 ₫\"",
+     "tag": "App",
+     "states": [
+      "scr-04/ready"
+     ]
+    },
+    {
+     "label": 6,
+     "title": "Bấm Thêm vào giỏ",
+     "text": "Bấm Thêm vào giỏ",
+     "tag": "Khách",
+     "states": [
+      "scr-04/adding"
+     ]
+    },
+    {
+     "label": 7,
+     "title": "Đóng Tuỳ chọn món; thanh giỏ \"2 món · 98.000 ₫ · Xem giỏ\"",
+     "text": "Gọi [CartAdd]; đóng SCR-04; thanh giỏ \"2 món · 98.000 ₫ · Xem giỏ\"",
+     "tag": "App",
+     "states": [
+      "scr-03/with-cart",
+      "scr-04/adding"
+     ]
+    }
+   ],
+   "branches": [
+    {
+     "label": "A1",
+     "kind": "alternative",
+     "title": "Món không có nhóm tuỳ chọn",
+     "text": "Nút \"+\" trên dòng món thêm thẳng 1 món",
+     "from": [
+      1,
+      7
+     ],
+     "states": []
+    },
+    {
+     "label": "A2",
+     "kind": "alternative",
+     "title": "Món đã trong giỏ",
+     "text": "Dòng món hiện số lượng; \"−\" \"+\" sửa nhanh",
+     "from": [
+      7
+     ],
+     "states": [
+      "scr-03/with-cart"
+     ]
+    },
+    {
+     "label": "A3",
+     "kind": "alternative",
+     "title": "Lựa chọn hết",
+     "text": "Lựa chọn mờ, ghi \"Hết\"",
+     "from": [
+      1,
+      7
+     ],
+     "states": [
+      "scr-04/option-sold-out"
+     ]
+    },
+    {
+     "label": "A4",
+     "kind": "alternative",
+     "title": "Giỏ có quán khác",
+     "text": "MSG-04 (BR-09)",
+     "from": [
+      1,
+      4,
+      5,
+      7
+     ],
+     "states": [
+      "scr-03/switch-cart-dialog",
+      "scr-04/switch-cart-dialog"
+     ]
+    },
+    {
+     "label": "E1",
+     "kind": "exception",
+     "title": "Quán vừa đóng, tạm ngưng",
+     "text": "MSG-03, nút disabled",
+     "from": [
+      1,
+      6,
+      7
+     ],
+     "states": [
+      "scr-03/closed",
+      "scr-04/store-just-closed"
+     ]
+    },
+    {
+     "label": "E2",
+     "kind": "exception",
+     "title": "Món vừa hết khi bấm thêm",
+     "text": "MSG-05",
+     "from": [
+      1,
+      6,
+      7
+     ],
+     "states": [
+      "scr-03/item-just-sold-out",
+      "scr-04/blocked-sold-out"
+     ]
+    },
+    {
+     "label": "E3",
+     "kind": "exception",
+     "title": "Lỗi mạng",
+     "text": "MSG-06",
+     "from": [
+      1,
+      6,
+      7
+     ],
+     "states": [
+      "scr-03/load-error",
+      "scr-03/add-error",
+      "scr-04/add-error"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UC-03",
+   "label": "UC-03",
+   "name": "Xác nhận giỏ, địa chỉ và thanh toán",
+   "group": "Giỏ hàng & đặt đơn",
+   "steps": [
+    {
+     "label": 1,
+     "title": "Chạm thanh giỏ → Giỏ hàng & xác nhận đơn",
+     "text": "Chạm thanh giỏ → SCR-05",
+     "tag": "Khách",
+     "states": []
+    },
+    {
+     "label": 2,
+     "title": "Hiện món, địa chỉ mặc định, phí, thời gian dự kiến",
+     "text": "Gọi [CartValidate]; hiện món, địa chỉ mặc định, phí (BR-13–15), thời gian dự kiến",
+     "tag": "App",
+     "states": [
+      "scr-05/checking"
+     ]
+    },
+    {
+     "label": 3,
+     "title": "Sửa số lượng một món; nhập ghi chú cho quán",
+     "text": "Sửa số lượng một món; nhập ghi chú cho quán",
+     "tag": "Khách",
+     "states": []
+    },
+    {
+     "label": 4,
+     "title": "Chạm địa chỉ → Địa chỉ giao; chọn \"Công ty\", nhập chi tiết \"Toà B, tầng 12\"",
+     "text": "Chạm địa chỉ → SCR-06; chọn \"Công ty\", nhập chi tiết \"Toà B, tầng 12\"",
+     "tag": "Khách",
+     "states": [
+      "scr-06/pin-form"
+     ]
+    },
+    {
+     "label": 5,
+     "title": "Tính lại phí giao, thời gian",
+     "text": "Gọi [DeliveryQuote] tính lại phí giao, thời gian",
+     "tag": "App",
+     "states": [
+      "scr-05/requoting"
+     ]
+    },
+    {
+     "label": 6,
+     "title": "Chọn Ví liên kết",
+     "text": "Chọn Ví liên kết",
+     "tag": "Khách",
+     "states": [
+      "scr-05/missing-payment"
+     ]
+    },
+    {
+     "label": 7,
+     "title": "Nút \"Đặt đơn · {tổng} ₫\" ở SAN_SANG",
+     "text": "Nút \"Đặt đơn · {tổng} ₫\" ở SAN_SANG",
+     "tag": "App",
+     "states": [
+      "scr-05/ready"
+     ]
+    }
+   ],
+   "branches": [
+    {
+     "label": "A1",
+     "kind": "alternative",
+     "title": "Thêm địa chỉ mới",
+     "text": "SCR-06: tìm địa chỉ → kéo ghim → chi tiết, ghi chú → tuỳ chọn lưu với tên",
+     "from": [],
+     "states": [
+      "scr-06/pin-form"
+     ]
+    },
+    {
+     "label": "A2",
+     "kind": "alternative",
+     "title": "Đổi người nhận",
+     "text": "Chạm \"Người nhận\" → nhập tên, số điện thoại (BR-17)",
+     "from": [
+      7
+     ],
+     "states": [
+      "scr-05/receiver-sheet"
+     ]
+    },
+    {
+     "label": "A3",
+     "kind": "alternative",
+     "title": "Chạm ⓘ cạnh phí",
+     "text": "Bottom sheet giải thích (BR-21)",
+     "from": [
+      7
+     ],
+     "states": [
+      "scr-05/fee-info-sheet"
+     ]
+    },
+    {
+     "label": "A4",
+     "kind": "alternative",
+     "title": "Có phí đơn nhỏ",
+     "text": "Gợi ý \"Thêm {x} ₫…\" + nút \"Thêm món\" về SCR-03",
+     "from": [
+      7
+     ],
+     "states": [
+      "scr-05/small-order"
+     ]
+    },
+    {
+     "label": "A5",
+     "kind": "alternative",
+     "title": "Sửa tuỳ chọn món",
+     "text": "Mở SCR-04 với lựa chọn hiện tại",
+     "from": [
+      7
+     ],
+     "states": [
+      "scr-04/edit-from-cart"
+     ]
+    },
+    {
+     "label": "E1",
+     "kind": "exception",
+     "title": "Món hết, giá đổi",
+     "text": "Nhãn trên dòng (BR-11), MSG-07",
+     "from": [
+      2
+     ],
+     "states": [
+      "scr-05/items-changed"
+     ]
+    },
+    {
+     "label": "E2",
+     "kind": "exception",
+     "title": "Địa chỉ quá xa quán",
+     "text": "MSG-08",
+     "from": [],
+     "states": [
+      "scr-06/too-far"
+     ]
+    },
+    {
+     "label": "E3",
+     "kind": "exception",
+     "title": "Vượt giới hạn đơn",
+     "text": "MSG-09",
+     "from": [
+      2
+     ],
+     "states": [
+      "scr-05/blocked-over-limit"
+     ]
+    },
+    {
+     "label": "E4",
+     "kind": "exception",
+     "title": "Tiền mặt không khả dụng",
+     "text": "MSG-10",
+     "from": [
+      6,
+      7
+     ],
+     "states": [
+      "scr-05/cash-over-limit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UC-04",
+   "label": "UC-04",
+   "name": "Đặt đơn",
+   "group": "Giỏ hàng & đặt đơn",
+   "steps": [
+    {
+     "label": 1,
+     "title": "Bấm \"Đặt đơn · {tổng} ₫\"",
+     "text": "Bấm \"Đặt đơn · {tổng} ₫\"",
+     "tag": "Khách",
+     "states": []
+    },
+    {
+     "label": 2,
+     "title": "Với idempotency key; nút DANG_DAT",
+     "text": "Gọi [OrderCreate] với idempotency key; nút DANG_DAT",
+     "tag": "App",
+     "states": [
+      "scr-05/placing"
+     ]
+    },
+    {
+     "label": 3,
+     "title": "Kiểm tra BR-19; trừ ví (nếu ví); tạo đơn; gửi tới quán",
+     "text": "Kiểm tra BR-19; trừ ví (nếu ví); tạo đơn; gửi tới quán",
+     "tag": "Máy chủ",
+     "states": []
+    },
+    {
+     "label": 4,
+     "title": "Mở Theo dõi đơn trạng thái \"Chờ quán xác nhận\"; MSG-14",
+     "text": "Mở SCR-07 trạng thái \"Chờ quán xác nhận\"; MSG-14",
+     "tag": "App",
+     "states": [
+      "scr-07/awaiting-store"
+     ]
+    }
+   ],
+   "branches": [
+    {
+     "label": "A1",
+     "kind": "alternative",
+     "title": "Mạng chậm, gửi lại",
+     "text": "Gửi lại cùng key; máy chủ trả đơn đã tạo",
+     "from": [
+      2
+     ],
+     "states": []
+    },
+    {
+     "label": "A2",
+     "kind": "alternative",
+     "title": "Giá đổi lúc đặt",
+     "text": "MSG-07 kèm tổng mới; khách bấm đặt lại",
+     "from": [
+      2
+     ],
+     "states": [
+      "scr-05/items-changed"
+     ]
+    },
+    {
+     "label": "E1",
+     "kind": "exception",
+     "title": "Quán vừa đóng",
+     "text": "MSG-11",
+     "from": [
+      2
+     ],
+     "states": [
+      "scr-05/error-store-closed"
+     ]
+    },
+    {
+     "label": "E2",
+     "kind": "exception",
+     "title": "Ví lỗi, không đủ tiền",
+     "text": "MSG-12",
+     "from": [
+      2
+     ],
+     "states": [
+      "scr-05/error-wallet"
+     ]
+    },
+    {
+     "label": "E3",
+     "kind": "exception",
+     "title": "Đủ 3 đơn chưa kết thúc",
+     "text": "MSG-13",
+     "from": [
+      2
+     ],
+     "states": [
+      "scr-05/error-order-limit"
+     ]
+    },
+    {
+     "label": "E4",
+     "kind": "exception",
+     "title": "Tạo đơn lỗi sau khi trừ ví",
+     "text": "Hoàn ví, MSG-15",
+     "from": [
+      2
+     ],
+     "states": [
+      "scr-05/error-refunded"
+     ]
+    },
+    {
+     "label": "E5",
+     "kind": "exception",
+     "title": "Mất mạng hoàn toàn",
+     "text": "MSG-16; khi có mạng gọi lại cùng key",
+     "from": [
+      2
+     ],
+     "states": [
+      "scr-05/error-offline"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UC-05",
+   "label": "UC-05",
+   "name": "Theo dõi đơn tới khi có tài xế",
+   "group": "Theo dõi đơn",
+   "steps": [
+    {
+     "label": 1,
+     "title": "Sau khi đặt, mở Theo dõi đơn: \"Chờ quán xác nhận\", đếm ngược 3 phút",
+     "text": "Sau khi đặt, mở SCR-07: \"Chờ quán xác nhận\", đếm ngược 3 phút (BR-24)",
+     "tag": "App",
+     "states": [
+      "scr-07/awaiting-store"
+     ]
+    },
+    {
+     "label": 2,
+     "title": "Quán nhận → đơn DANG_CHUAN_BI; gửi MSG-17 kèm giờ giao dự kiến",
+     "text": "Quán nhận → đơn DANG_CHUAN_BI; gửi MSG-17 kèm giờ giao dự kiến (BR-25)",
+     "tag": "Máy chủ",
+     "states": [
+      "scr-07/preparing"
+     ]
+    },
+    {
+     "label": 3,
+     "title": "Tiêu đề \"Quán đang chuẩn bị\", stepper bước 2",
+     "text": "Tiêu đề \"Quán đang chuẩn bị\", stepper bước 2",
+     "tag": "App",
+     "states": [
+      "scr-07/preparing"
+     ]
+    },
+    {
+     "label": 4,
+     "title": "Tới giờ tìm tài xế → App hiện \"Đang tìm tài xế\"",
+     "text": "Tới giờ tìm tài xế (BR-28) → App hiện \"Đang tìm tài xế\"",
+     "tag": "Máy chủ",
+     "states": [
+      "scr-07/finding-driver"
+     ]
+    },
+    {
+     "label": 5,
+     "title": "Có tài xế → gửi MSG-22",
+     "text": "Có tài xế → gửi MSG-22",
+     "tag": "Máy chủ",
+     "states": [
+      "scr-07/driver-to-store"
+     ]
+    },
+    {
+     "label": 6,
+     "title": "Hiện card tài xế và bản đồ",
+     "text": "Hiện card tài xế và bản đồ (BR-29)",
+     "tag": "App",
+     "states": [
+      "scr-07/driver-to-store"
+     ]
+    }
+   ],
+   "branches": [
+    {
+     "label": "A1",
+     "kind": "alternative",
+     "title": "Quán báo hết món",
+     "text": "Popup MSG-19 (BR-26); khách chọn [Bỏ món] → [OrderItemDecision], tổng mới cập nhật trong chi tiết đơn",
+     "from": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "states": [
+      "scr-07/item-out",
+      "scr-07/item-removed"
+     ]
+    },
+    {
+     "label": "A2",
+     "kind": "alternative",
+     "title": "Quán gia hạn",
+     "text": "Giờ dự kiến mới, MSG-20 (BR-27)",
+     "from": [
+      2,
+      3
+     ],
+     "states": [
+      "scr-07/eta-extended"
+     ]
+    },
+    {
+     "label": "A3",
+     "kind": "alternative",
+     "title": "Khách muốn huỷ khi còn chờ quán",
+     "text": "Nút Huỷ đơn → Bước 4 UC-07",
+     "from": [
+      1
+     ],
+     "states": []
+    },
+    {
+     "label": "A4",
+     "kind": "alternative",
+     "title": "Khách thoát app",
+     "text": "Push MSG-17, MSG-19 … MSG-22; chạm → SCR-07 (BR-34)",
+     "from": [],
+     "states": []
+    },
+    {
+     "label": "E1",
+     "kind": "exception",
+     "title": "Quán từ chối hoặc quá 3 phút",
+     "text": "DA_HUY, MSG-18, [Xem quán khác]",
+     "from": [
+      1
+     ],
+     "states": [
+      "scr-07/store-rejected"
+     ]
+    },
+    {
+     "label": "E2",
+     "kind": "exception",
+     "title": "Khách chọn Huỷ khi món hết, hoặc mọi món hết",
+     "text": "DA_HUY, hoàn toàn bộ",
+     "from": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "states": [
+      "scr-07/cancelled"
+     ]
+    },
+    {
+     "label": "E3",
+     "kind": "exception",
+     "title": "Quá 25 phút không có tài xế",
+     "text": "DA_HUY, MSG-21, [Đặt lại]",
+     "from": [
+      4
+     ],
+     "states": [
+      "scr-07/no-driver"
+     ]
+    },
+    {
+     "label": "E4",
+     "kind": "exception",
+     "title": "Mất mạng",
+     "text": "Banner \"Đang kết nối lại…\", giữ trạng thái cuối, thời điểm cập nhật",
+     "from": [],
+     "states": [
+      "scr-07/reconnecting"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UC-06",
+   "label": "UC-06",
+   "name": "Theo dõi giao hàng và nhận đồ",
+   "group": "Theo dõi đơn",
+   "steps": [
+    {
+     "label": 1,
+     "title": "Tài xế lấy món → đơn DANG_GIAO; gửi MSG-23",
+     "text": "Tài xế lấy món → đơn DANG_GIAO; gửi MSG-23",
+     "tag": "Máy chủ",
+     "states": [
+      "scr-07/delivering"
+     ]
+    },
+    {
+     "label": 2,
+     "title": "Tiêu đề \"Đang giao tới bạn\"; bản đồ, giờ tới tính lại mỗi 30 giây",
+     "text": "Tiêu đề \"Đang giao tới bạn\"; bản đồ, giờ tới tính lại mỗi 30 giây (BR-25, BR-29)",
+     "tag": "App",
+     "states": [
+      "scr-07/delivering"
+     ]
+    },
+    {
+     "label": 3,
+     "title": "Chạm \"Nhắn tin\" → chọn \"Gọi khi tới nhé\"",
+     "text": "Chạm \"Nhắn tin\" → chọn \"Gọi khi tới nhé\" (BR-30)",
+     "tag": "Khách",
+     "states": [
+      "scr-07/chat-sheet"
+     ]
+    },
+    {
+     "label": 4,
+     "title": "Tài xế trong 150 m → gửi MSG-24",
+     "text": "Tài xế trong 150 m → gửi MSG-24",
+     "tag": "Máy chủ",
+     "states": [
+      "scr-07/driver-arrived"
+     ]
+    },
+    {
+     "label": 5,
+     "title": "Tiêu đề \"Tài xế đã tới\", nút gọi nổi bật, đồng hồ chờ",
+     "text": "Tiêu đề \"Tài xế đã tới\", nút gọi nổi bật, đồng hồ chờ (BR-31)",
+     "tag": "App",
+     "states": [
+      "scr-07/driver-arrived"
+     ]
+    },
+    {
+     "label": 6,
+     "title": "Ra nhận đồ; tài xế xác nhận đã giao trên app tài xế",
+     "text": "Ra nhận đồ; tài xế xác nhận đã giao trên app tài xế",
+     "tag": "Khách",
+     "states": [
+      "scr-07/delivered"
+     ]
+    },
+    {
+     "label": 7,
+     "title": "Đơn DA_GIAO, MSG-26; nút \"Đánh giá\" mở Đánh giá & tip (Bước 4)",
+     "text": "Đơn DA_GIAO, MSG-26; nút \"Đánh giá\" mở SCR-08 (Bước 4)",
+     "tag": "App",
+     "states": [
+      "scr-07/delivered"
+     ]
+    }
+   ],
+   "branches": [
+    {
+     "label": "A1",
+     "kind": "alternative",
+     "title": "Giao để ở bảo vệ, lễ tân theo ghi chú",
+     "text": "Ảnh xác nhận hiện trên SCR-07 (BR-32)",
+     "from": [
+      1,
+      2,
+      4,
+      5
+     ],
+     "states": [
+      "scr-07/delivered-photo"
+     ]
+    },
+    {
+     "label": "A2",
+     "kind": "alternative",
+     "title": "Gọi tài xế",
+     "text": "[MaskedCall] → gọi qua số trung gian",
+     "from": [],
+     "states": [
+      "scr-07/calling"
+     ]
+    },
+    {
+     "label": "A3",
+     "kind": "alternative",
+     "title": "Đơn tiền mặt",
+     "text": "Nhắc \"Chuẩn bị {tổng} ₫\" (BR-32)",
+     "from": [],
+     "states": [
+      "scr-07/delivering-cash"
+     ]
+    },
+    {
+     "label": "A4",
+     "kind": "alternative",
+     "title": "Khách cần đổi địa chỉ",
+     "text": "Không có chức năng; nhắn tài xế hoặc \"Cần hỗ trợ\" (BR-33)",
+     "from": [],
+     "states": []
+    },
+    {
+     "label": "E1",
+     "kind": "exception",
+     "title": "Không ra nhận 10 phút, tài xế đã gọi ≥ 2 lần",
+     "text": "GIAO_THAT_BAI, MSG-25 (BR-31)",
+     "from": [
+      4,
+      5
+     ],
+     "states": [
+      "scr-07/delivery-failed"
+     ]
+    },
+    {
+     "label": "E2",
+     "kind": "exception",
+     "title": "Vị trí tài xế không cập nhật > 15 giây",
+     "text": "\"Cập nhật {n} giây trước\" (BR-29)",
+     "from": [
+      1,
+      2
+     ],
+     "states": [
+      "scr-07/location-stale"
+     ]
+    },
+    {
+     "label": "E3",
+     "kind": "exception",
+     "title": "Số trung gian lỗi",
+     "text": "Toast \"Chưa gọi được, hãy nhắn tin cho tài xế\"; tin nhắn vẫn dùng được",
+     "from": [],
+     "states": [
+      "scr-07/call-error"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UC-07",
+   "label": "UC-07",
+   "name": "Huỷ đơn",
+   "group": "Huỷ, đánh giá & sự cố",
+   "steps": [
+    {
+     "label": 1,
+     "title": "Ở Theo dõi đơn bấm \"Huỷ đơn\"",
+     "text": "Ở SCR-07 bấm \"Huỷ đơn\"",
+     "tag": "Khách",
+     "states": []
+    },
+    {
+     "label": 2,
+     "title": "Bottom sheet lý do, số tiền sẽ hoàn (nếu trả ví)",
+     "text": "Bottom sheet lý do (BR-36), số tiền sẽ hoàn (nếu trả ví)",
+     "tag": "App",
+     "states": [
+      "scr-07/cancel-sheet"
+     ]
+    },
+    {
+     "label": 3,
+     "title": "Chọn lý do, bấm \"Xác nhận huỷ\"",
+     "text": "Chọn lý do, bấm \"Xác nhận huỷ\"",
+     "tag": "Khách",
+     "states": []
+    },
+    {
+     "label": 4,
+     "title": "Gọi [OrderCancel]",
+     "text": "Gọi [OrderCancel]",
+     "tag": "App",
+     "states": [
+      "scr-07/cancel-submitting"
+     ]
+    },
+    {
+     "label": 5,
+     "title": "Kiểm tra trạng thái; huỷ; hoàn ví; báo quán qua ứng dụng quán (ngoài phạm vi)",
+     "text": "Kiểm tra trạng thái; huỷ; hoàn ví; báo quán qua ứng dụng quán (ngoài phạm vi)",
+     "tag": "Máy chủ",
+     "states": [
+      "scr-07/cancel-done"
+     ]
+    },
+    {
+     "label": 6,
+     "title": "MSG-27; Theo dõi đơn hiện \"Đã huỷ\" và nút \"Đặt lại\"",
+     "text": "MSG-27; SCR-07 hiện \"Đã huỷ\" và nút \"Đặt lại\"",
+     "tag": "App",
+     "states": [
+      "scr-07/cancelled",
+      "scr-07/cancel-done"
+     ]
+    }
+   ],
+   "branches": [
+    {
+     "label": "E1",
+     "kind": "exception",
+     "title": "Quán vừa nhận đơn",
+     "text": "MSG-28, nút \"Cần hỗ trợ\"",
+     "from": [
+      4
+     ],
+     "states": [
+      "scr-07/cancel-too-late"
+     ]
+    },
+    {
+     "label": "E2",
+     "kind": "exception",
+     "title": "Lỗi mạng",
+     "text": "MSG-36",
+     "from": [
+      4
+     ],
+     "states": [
+      "scr-07/cancel-offline"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UC-08",
+   "label": "UC-08",
+   "name": "Đánh giá và tip",
+   "group": "Huỷ, đánh giá & sự cố",
+   "steps": [
+    {
+     "label": 1,
+     "title": "Đơn DA_GIAO → mở Đánh giá & tip một lần (khách đóng được)",
+     "text": "Đơn DA_GIAO → mở SCR-08 một lần (khách đóng được)",
+     "tag": "App",
+     "states": [
+      "scr-08/empty"
+     ]
+    },
+    {
+     "label": 2,
+     "title": "Chọn 5 sao cho quán, nhãn \"Ngon\", \"Đóng gói cẩn thận\"",
+     "text": "Chọn 5 sao cho quán, nhãn \"Ngon\", \"Đóng gói cẩn thận\"",
+     "tag": "Khách",
+     "states": [
+      "scr-08/rated-high"
+     ]
+    },
+    {
+     "label": 3,
+     "title": "Chọn 5 sao cho tài xế, tip 10.000 ₫",
+     "text": "Chọn 5 sao cho tài xế, tip 10.000 ₫",
+     "tag": "Khách",
+     "states": []
+    },
+    {
+     "label": 4,
+     "title": "Bấm \"Gửi\"",
+     "text": "Bấm \"Gửi\"",
+     "tag": "Khách",
+     "states": [
+      "scr-08/submitting"
+     ]
+    },
+    {
+     "label": 5,
+     "title": "Và [TipSend]",
+     "text": "Gọi [ReviewSubmit] và [TipSend]",
+     "tag": "App",
+     "states": [
+      "scr-08/submitting"
+     ]
+    },
+    {
+     "label": 6,
+     "title": "Lưu đánh giá; trừ ví, chuyển tip; push tài xế",
+     "text": "Lưu đánh giá; trừ ví, chuyển tip; push tài xế",
+     "tag": "Máy chủ",
+     "states": [
+      "scr-08/submitted"
+     ]
+    },
+    {
+     "label": 7,
+     "title": "MSG-30",
+     "text": "MSG-30",
+     "tag": "App",
+     "states": [
+      "scr-08/submitted"
+     ]
+    }
+   ],
+   "branches": [
+    {
+     "label": "A1",
+     "kind": "alternative",
+     "title": "Đánh giá sau",
+     "text": "Đóng SCR-08; chi tiết đơn có nút \"Đánh giá\" trong 7 ngày",
+     "from": [],
+     "states": []
+    },
+    {
+     "label": "A2",
+     "kind": "alternative",
+     "title": "Chỉ tip, không đánh giá",
+     "text": "Cho phép, trong 24 giờ",
+     "from": [],
+     "states": [
+      "scr-08/tip-only",
+      "scr-08/tip-sent"
+     ]
+    },
+    {
+     "label": "A3",
+     "kind": "alternative",
+     "title": "Đánh giá thấp có nhãn sự cố",
+     "text": "BR-45",
+     "from": [],
+     "states": [
+      "scr-08/issue-suggestion"
+     ]
+    },
+    {
+     "label": "E1",
+     "kind": "exception",
+     "title": "Ví không đủ khi tip",
+     "text": "MSG-31; đánh giá vẫn được lưu",
+     "from": [
+      4,
+      5
+     ],
+     "states": [
+      "scr-08/tip-failed"
+     ]
+    },
+    {
+     "label": "E2",
+     "kind": "exception",
+     "title": "Quá 7 ngày",
+     "text": "MSG-32",
+     "from": [
+      4,
+      5
+     ],
+     "states": [
+      "scr-08/expired"
+     ]
+    },
+    {
+     "label": "E3",
+     "kind": "exception",
+     "title": "Thiếu nhãn khi ≤ 2 sao",
+     "text": "Lỗi inline \"Chọn ít nhất 1 lý do\"",
+     "from": [],
+     "states": [
+      "scr-08/tags-required"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "UC-09",
+   "label": "UC-09",
+   "name": "Báo sự cố",
+   "group": "Huỷ, đánh giá & sự cố",
+   "steps": [
+    {
+     "label": 1,
+     "title": "Mở chi tiết đơn → \"Báo sự cố\"",
+     "text": "Mở chi tiết đơn → \"Báo sự cố\"",
+     "tag": "Khách",
+     "states": [
+      "scr-09/type-select"
+     ]
+    },
+    {
+     "label": 2,
+     "title": "Mở Báo sự cố, danh sách loại",
+     "text": "Mở SCR-09, danh sách loại",
+     "tag": "App",
+     "states": [
+      "scr-09/type-select"
+     ]
+    },
+    {
+     "label": 3,
+     "title": "Chọn \"Thiếu món\"; chọn \"Trà sữa trân châu × 1\"; chụp ảnh túi đồ ăn",
+     "text": "Chọn \"Thiếu món\"; chọn \"Trà sữa trân châu × 1\"; chụp ảnh túi đồ ăn",
+     "tag": "Khách",
+     "states": [
+      "scr-09/item-issue"
+     ]
+    },
+    {
+     "label": 4,
+     "title": "Hiện \"Bạn sẽ được hoàn 49.000 ₫ vào ví\"",
+     "text": "Hiện \"Bạn sẽ được hoàn 49.000 ₫ vào ví\"",
+     "tag": "App",
+     "states": [
+      "scr-09/item-issue"
+     ]
+    },
+    {
+     "label": 5,
+     "title": "Bấm \"Gửi\"",
+     "text": "Bấm \"Gửi\"",
+     "tag": "Khách",
+     "states": [
+      "scr-09/submitting"
+     ]
+    },
+    {
+     "label": 6,
+     "title": "Gọi [IssueCreate]",
+     "text": "Gọi [IssueCreate]",
+     "tag": "App",
+     "states": [
+      "scr-09/submitting"
+     ]
+    },
+    {
+     "label": 7,
+     "title": "Đủ điều kiện tự động → hoàn ví; trừ tiền quán; báo quán",
+     "text": "Đủ điều kiện tự động → hoàn ví; trừ tiền quán (BR-46); báo quán",
+     "tag": "Máy chủ",
+     "states": [
+      "scr-09/result-refunded"
+     ]
+    },
+    {
+     "label": 8,
+     "title": "MSG-33",
+     "text": "MSG-33",
+     "tag": "App",
+     "states": [
+      "scr-09/result-refunded"
+     ]
+    }
+   ],
+   "branches": [
+    {
+     "label": "A1",
+     "kind": "alternative",
+     "title": "Không đủ điều kiện tự động",
+     "text": "CHO_DUYET, MSG-34; kết quả qua push",
+     "from": [
+      5,
+      6
+     ],
+     "states": [
+      "scr-09/result-pending"
+     ]
+    },
+    {
+     "label": "A2",
+     "kind": "alternative",
+     "title": "Không nhận được đơn",
+     "text": "Không cần chọn món, ảnh; luôn CHO_DUYET",
+     "from": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "states": [
+      "scr-09/not-received"
+     ]
+    },
+    {
+     "label": "A3",
+     "kind": "alternative",
+     "title": "Mở từ gợi ý ở đánh giá",
+     "text": "Điền sẵn loại (BR-45)",
+     "from": [],
+     "states": [
+      "scr-09/prefilled"
+     ]
+    },
+    {
+     "label": "E1",
+     "kind": "exception",
+     "title": "Quá 2 giờ, đã có yêu cầu",
+     "text": "MSG-32",
+     "from": [
+      5,
+      6
+     ],
+     "states": [
+      "scr-09/expired",
+      "scr-10/issue-expired"
+     ]
+    },
+    {
+     "label": "E2",
+     "kind": "exception",
+     "title": "Thiếu ảnh",
+     "text": "Lỗi inline \"Vui lòng chụp ít nhất 1 ảnh\"",
+     "from": [
+      3,
+      4
+     ],
+     "states": [
+      "scr-09/missing-photo"
+     ]
+    },
+    {
+     "label": "E3",
+     "kind": "exception",
+     "title": "Lỗi mạng khi tải ảnh",
+     "text": "MSG-36; giữ dữ liệu, cho gửi lại",
+     "from": [
+      5,
+      6
+     ],
+     "states": [
+      "scr-09/upload-error"
+     ]
+    }
+   ]
+  }
+ ],
+ "criteria": [
+  {
+   "id": "US1.1/AC01",
+   "screen": "scr-01",
+   "text": "Mở app tự định vị; hiện địa chỉ ở đầu trang chủ, chạm để đổi.",
+   "source": "PRD:US1.1/AC01",
+   "state": "scr-01/loading"
+  },
+  {
+   "id": "US1.1/AC04",
+   "screen": "scr-01",
+   "text": "Địa chỉ ngoài vùng phục vụ → báo rõ, không hiện quán.",
+   "source": "PRD:US1.1/AC04",
+   "state": "scr-01/out-of-area"
+  },
+  {
+   "id": "US1.2/AC01",
+   "screen": "scr-01",
+   "text": "Trang chủ có danh mục, Quán gần bạn, Đặt lại (đơn đã giao gần đây).",
+   "source": "PRD:US1.2/AC01",
+   "state": "scr-01/ready"
+  },
+  {
+   "id": "US1.2/AC02",
+   "screen": "scr-01",
+   "text": "Mỗi thẻ quán có thời gian dự kiến, phí giao, khoảng cách, trạng thái, điểm đánh giá.",
+   "source": "PRD:US1.2/AC02",
+   "state": "scr-01/ready"
+  },
+  {
+   "id": "US1.2/AC03",
+   "screen": "scr-01",
+   "text": "Quán đóng cửa xếp cuối, ghi giờ mở cửa lại.",
+   "source": "PRD:US1.2/AC03",
+   "state": "scr-01/ready"
+  },
+  {
+   "id": "US2.1/AC01",
+   "screen": "scr-02",
+   "text": "Tìm theo tên quán và tên món, không dấu.",
+   "source": "PRD:US2.1/AC01",
+   "state": "scr-02/suggestions"
+  },
+  {
+   "id": "US2.1/AC02",
+   "screen": "scr-02",
+   "text": "Kết quả nhóm theo quán, hiện món khớp trong quán.",
+   "source": "PRD:US2.1/AC02",
+   "state": "scr-02/results"
+  },
+  {
+   "id": "US2.1/AC03",
+   "screen": "scr-02",
+   "text": "Lọc: Đang mở, Miễn phí giao, ≤ 3 km; sắp xếp: Phù hợp, Gần nhất, Giao nhanh nhất, Đánh giá cao.",
+   "source": "PRD:US2.1/AC03"
+  },
+  {
+   "id": "US3.1/AC01",
+   "screen": "scr-03",
+   "text": "Menu theo nhóm do quán đặt; thanh nhóm dính đầu trang, chạm để nhảy tới nhóm.",
+   "source": "PRD:US3.1/AC01",
+   "state": "scr-03/open"
+  },
+  {
+   "id": "US3.1/AC02",
+   "screen": "scr-03",
+   "text": "Món hết hiện mờ, ghi \"Hết món\".",
+   "source": "PRD:US3.1/AC02",
+   "state": "scr-03/open"
+  },
+  {
+   "id": "US3.1/AC03 @SCR-03",
+   "screen": "scr-03",
+   "text": "Quán đóng cửa vẫn xem được menu, không thêm giỏ được.",
+   "source": "PRD:US3.1/AC03"
+  },
+  {
+   "id": "US3.1/AC03 @SCR-04",
+   "screen": "scr-04",
+   "text": "Quán đóng cửa vẫn xem được menu, không thêm giỏ được.",
+   "source": "PRD:US3.1/AC03",
+   "state": "scr-04/blocked-store-closed"
+  },
+  {
+   "id": "US3.2/AC02",
+   "screen": "scr-04",
+   "text": "Mỗi lựa chọn có giá cộng thêm; tổng cập nhật theo số lượng.",
+   "source": "PRD:US3.2/AC02",
+   "state": "scr-04/ready"
+  },
+  {
+   "id": "US3.2/AC03",
+   "screen": "scr-04",
+   "text": "Thiếu nhóm bắt buộc → nút Thêm vào giỏ chỉ rõ nhóm còn thiếu.",
+   "source": "PRD:US3.2/AC03",
+   "state": "scr-04/missing-choice"
+  },
+  {
+   "id": "US3.2/AC04",
+   "screen": "scr-04",
+   "text": "Giỏ đang có món của quán khác → hỏi thay giỏ mới hay giữ giỏ cũ.",
+   "source": "PRD:US3.2/AC04",
+   "state": "scr-04/switch-cart-dialog"
+  },
+  {
+   "id": "US4.1/AC02",
+   "screen": "scr-05",
+   "text": "Giảm số lượng về 0 → xoá, có Hoàn tác.",
+   "source": "PRD:US4.1/AC02",
+   "state": "scr-05/item-removed-undo"
+  },
+  {
+   "id": "US6.2/AC01",
+   "screen": "scr-05",
+   "text": "Bấm \"Đặt đơn\" chỉ tạo 1 đơn dù bấm nhiều lần.",
+   "source": "PRD:US6.2/AC01",
+   "state": "scr-05/cash-over-limit"
+  },
+  {
+   "id": "US8.1/AC02",
+   "screen": "scr-07",
+   "text": "Giờ giao dự kiến dạng khoảng (\"12:25–12:35\"); trễ hơn 5 phút so với lần báo trước → push.",
+   "source": "PRD:US8.1/AC02",
+   "state": "scr-07/eta-delayed"
+  },
+  {
+   "id": "US8.2/AC01",
+   "screen": "scr-07",
+   "text": "Đếm ngược 3 phút chờ quán; quán từ chối hoặc hết giờ → báo lý do, hoàn tiền nếu đã trả ví, gợi ý quán khác.",
+   "source": "PRD:US8.2/AC01"
+  },
+  {
+   "id": "US9.1/AC01",
+   "screen": "scr-07",
+   "text": "Popup nêu món hết, số tiền sẽ hoàn nếu bỏ món; nút \"Bỏ món\", \"Huỷ đơn\".",
+   "source": "PRD:US9.1/AC01",
+   "state": "scr-07/item-out"
+  },
+  {
+   "id": "US9.1/AC02",
+   "screen": "scr-07",
+   "text": "3 phút không chọn → món tự được bỏ; mọi món đều hết → đơn huỷ, hoàn toàn bộ.",
+   "source": "PRD:US9.1/AC02",
+   "state": "scr-07/item-removed"
+  },
+  {
+   "id": "US9.2/AC01",
+   "screen": "scr-07",
+   "text": "Push giờ giao mới; màn theo dõi cập nhật.",
+   "source": "PRD:US9.2/AC01",
+   "state": "scr-07/eta-extended"
+  },
+  {
+   "id": "US10.1/AC01",
+   "screen": "scr-07",
+   "text": "Khi có tài xế: ảnh, tên, biển số; bản đồ vị trí cập nhật mỗi 5 giây; \"Cập nhật {n} giây trước\" khi mất tín hiệu.",
+   "source": "PRD:US10.1/AC01"
+  },
+  {
+   "id": "US10.1/AC02",
+   "screen": "scr-07",
+   "text": "Không tìm được tài xế sau 25 phút → đơn huỷ, hoàn tiền, xin lỗi kèm nút đặt lại.",
+   "source": "PRD:US10.1/AC02",
+   "state": "scr-07/no-driver"
+  },
+  {
+   "id": "US10.2/AC01",
+   "screen": "scr-07",
+   "text": "Gọi qua số trung gian; nhắn tin trong app với tin nhắn nhanh (\"Tôi đang xuống\", \"Để ở bảo vệ giúp tôi\").",
+   "source": "PRD:US10.2/AC01",
+   "state": "scr-07/chat-sheet"
+  },
+  {
+   "id": "US10.3/AC01",
+   "screen": "scr-07",
+   "text": "Tài xế tới → push, màn theo dõi đổi sang \"Tài xế đã tới\", nút gọi nổi bật.",
+   "source": "PRD:US10.3/AC01",
+   "state": "scr-07/driver-arrived"
+  },
+  {
+   "id": "US10.3/AC02",
+   "screen": "scr-07",
+   "text": "Giao để ở bảo vệ, lễ tân → ảnh xác nhận hiện trên màn.",
+   "source": "PRD:US10.3/AC02",
+   "state": "scr-07/delivered-photo"
+  },
+  {
+   "id": "US10.3/AC03",
+   "screen": "scr-07",
+   "text": "Không ra nhận trong 10 phút và tài xế đã gọi ít nhất 2 lần → giao thất bại, đơn vẫn tính tiền.",
+   "source": "PRD:US10.3/AC03",
+   "state": "scr-07/delivery-failed"
+  },
+  {
+   "id": "US11.1/AC01",
+   "screen": "scr-07",
+   "text": "Đơn chờ quán xác nhận → nút \"Huỷ đơn\"; chọn lý do; huỷ ngay, hoàn ví.",
+   "source": "PRD:US11.1/AC01",
+   "state": "scr-07/cancel-sheet"
+  },
+  {
+   "id": "US11.1/AC02",
+   "screen": "scr-07",
+   "text": "Quán vừa nhận đúng lúc khách bấm huỷ → báo không huỷ được nữa.",
+   "source": "PRD:US11.1/AC02",
+   "state": "scr-07/cancel-too-late"
+  },
+  {
+   "id": "US11.2/AC01",
+   "screen": "scr-07",
+   "text": "Quán đã nhận → không có nút huỷ; hiện \"Quán đã bắt đầu chuẩn bị\" và nút \"Cần hỗ trợ\".",
+   "source": "PRD:US11.2/AC01",
+   "state": "scr-07/preparing"
+  },
+  {
+   "id": "US12.1/AC01 @SCR-08",
+   "screen": "scr-08",
+   "text": "Sau khi giao, màn đánh giá hiện tự động một lần; vào lại được từ chi tiết đơn trong 7 ngày.",
+   "source": "PRD:US12.1/AC01",
+   "state": "scr-08/empty"
+  },
+  {
+   "id": "US12.1/AC01 @SCR-10",
+   "screen": "scr-10",
+   "text": "Sau khi giao, màn đánh giá hiện tự động một lần; vào lại được từ chi tiết đơn trong 7 ngày.",
+   "source": "PRD:US12.1/AC01",
+   "state": "scr-10/detail-delivered"
+  },
+  {
+   "id": "US12.1/AC03",
+   "screen": "scr-08",
+   "text": "Quán ≤ 2 sao → bắt buộc chọn ít nhất 1 nhãn; nhãn Thiếu món, Sai món → gợi ý báo sự cố.",
+   "source": "PRD:US12.1/AC03"
+  },
+  {
+   "id": "US12.2/AC01",
+   "screen": "scr-08",
+   "text": "Chọn mức tip; trừ ví; tài xế nhận 100%.",
+   "source": "PRD:US12.2/AC01",
+   "state": "scr-08/tip-selected"
+  },
+  {
+   "id": "US12.2/AC02",
+   "screen": "scr-08",
+   "text": "Ví không đủ → báo; không ảnh hưởng đánh giá.",
+   "source": "PRD:US12.2/AC02",
+   "state": "scr-08/tip-failed"
+  },
+  {
+   "id": "US13.1/AC01",
+   "screen": "scr-09",
+   "text": "Chọn vấn đề, chọn món và số lượng bị ảnh hưởng, chụp ảnh (bắt buộc).",
+   "source": "PRD:US13.1/AC01",
+   "state": "scr-09/item-issue"
+  },
+  {
+   "id": "US13.1/AC02",
+   "screen": "scr-09",
+   "text": "Hiện số tiền hoàn trước khi gửi.",
+   "source": "PRD:US13.1/AC02",
+   "state": "scr-09/item-issue"
+  },
+  {
+   "id": "US13.1/AC03",
+   "screen": "scr-09",
+   "text": "Đủ điều kiện → hoàn ví ngay, báo thành công; không đủ → hỗ trợ duyệt trong 24 giờ.",
+   "source": "PRD:US13.1/AC03"
+  },
+  {
+   "id": "US13.2/AC01",
+   "screen": "scr-09",
+   "text": "Lịch sử 6 tháng; mỗi đơn: quán, ngày, món, tổng, trạng thái.",
+   "source": "PRD:US13.2/AC01",
+   "state": "scr-09/not-received"
+  }
+ ],
+ "sources": {
+  "PRD:UC1": {
+   "doc": "prd",
+   "anchor": "PRD:UC1"
+  },
+  "PRD:US1.1": {
+   "doc": "prd",
+   "anchor": "PRD:US1.1"
+  },
+  "PRD:US1.1/AC01": {
+   "doc": "prd",
+   "anchor": "PRD:US1.1/AC01"
+  },
+  "PRD:US1.1/AC02": {
+   "doc": "prd",
+   "anchor": "PRD:US1.1/AC02"
+  },
+  "PRD:US1.1/AC03": {
+   "doc": "prd",
+   "anchor": "PRD:US1.1/AC03"
+  },
+  "PRD:US1.1/AC04": {
+   "doc": "prd",
+   "anchor": "PRD:US1.1/AC04"
+  },
+  "PRD:US1.2": {
+   "doc": "prd",
+   "anchor": "PRD:US1.2"
+  },
+  "PRD:US1.2/AC01": {
+   "doc": "prd",
+   "anchor": "PRD:US1.2/AC01"
+  },
+  "PRD:US1.2/AC02": {
+   "doc": "prd",
+   "anchor": "PRD:US1.2/AC02"
+  },
+  "PRD:US1.2/AC03": {
+   "doc": "prd",
+   "anchor": "PRD:US1.2/AC03"
+  },
+  "PRD:UC2": {
+   "doc": "prd",
+   "anchor": "PRD:UC2"
+  },
+  "PRD:US2.1": {
+   "doc": "prd",
+   "anchor": "PRD:US2.1"
+  },
+  "PRD:US2.1/AC01": {
+   "doc": "prd",
+   "anchor": "PRD:US2.1/AC01"
+  },
+  "PRD:US2.1/AC02": {
+   "doc": "prd",
+   "anchor": "PRD:US2.1/AC02"
+  },
+  "PRD:US2.1/AC03": {
+   "doc": "prd",
+   "anchor": "PRD:US2.1/AC03"
+  },
+  "PRD:UC3": {
+   "doc": "prd",
+   "anchor": "PRD:UC3"
+  },
+  "PRD:US3.1": {
+   "doc": "prd",
+   "anchor": "PRD:US3.1"
+  },
+  "PRD:US3.1/AC01": {
+   "doc": "prd",
+   "anchor": "PRD:US3.1/AC01"
+  },
+  "PRD:US3.1/AC02": {
+   "doc": "prd",
+   "anchor": "PRD:US3.1/AC02"
+  },
+  "PRD:US3.1/AC03": {
+   "doc": "prd",
+   "anchor": "PRD:US3.1/AC03"
+  },
+  "PRD:US3.2": {
+   "doc": "prd",
+   "anchor": "PRD:US3.2"
+  },
+  "PRD:US3.2/AC01": {
+   "doc": "prd",
+   "anchor": "PRD:US3.2/AC01"
+  },
+  "PRD:US3.2/AC02": {
+   "doc": "prd",
+   "anchor": "PRD:US3.2/AC02"
+  },
+  "PRD:US3.2/AC03": {
+   "doc": "prd",
+   "anchor": "PRD:US3.2/AC03"
+  },
+  "PRD:US3.2/AC04": {
+   "doc": "prd",
+   "anchor": "PRD:US3.2/AC04"
+  },
+  "PRD:UC4": {
+   "doc": "prd",
+   "anchor": "PRD:UC4"
+  },
+  "PRD:US4.1": {
+   "doc": "prd",
+   "anchor": "PRD:US4.1"
+  },
+  "PRD:US4.1/AC01": {
+   "doc": "prd",
+   "anchor": "PRD:US4.1/AC01"
+  },
+  "PRD:US4.1/AC02": {
+   "doc": "prd",
+   "anchor": "PRD:US4.1/AC02"
+  },
+  "PRD:US4.1/AC03": {
+   "doc": "prd",
+   "anchor": "PRD:US4.1/AC03"
+  },
+  "PRD:US4.2": {
+   "doc": "prd",
+   "anchor": "PRD:US4.2"
+  },
+  "PRD:US4.2/AC01": {
+   "doc": "prd",
+   "anchor": "PRD:US4.2/AC01"
+  },
+  "PRD:US4.2/AC02": {
+   "doc": "prd",
+   "anchor": "PRD:US4.2/AC02"
+  },
+  "PRD:UC5": {
+   "doc": "prd",
+   "anchor": "PRD:UC5"
+  },
+  "PRD:US5.1": {
+   "doc": "prd",
+   "anchor": "PRD:US5.1"
+  },
+  "PRD:US5.1/AC01": {
+   "doc": "prd",
+   "anchor": "PRD:US5.1/AC01"
+  },
+  "PRD:US5.1/AC02": {
+   "doc": "prd",
+   "anchor": "PRD:US5.1/AC02"
+  },
+  "PRD:US5.1/AC03": {
+   "doc": "prd",
+   "anchor": "PRD:US5.1/AC03"
+  },
+  "PRD:US5.2": {
+   "doc": "prd",
+   "anchor": "PRD:US5.2"
+  },
+  "PRD:US5.2/AC01": {
+   "doc": "prd",
+   "anchor": "PRD:US5.2/AC01"
+  },
+  "PRD:UC6": {
+   "doc": "prd",
+   "anchor": "PRD:UC6"
+  },
+  "PRD:US6.1": {
+   "doc": "prd",
+   "anchor": "PRD:US6.1"
+  },
+  "PRD:US6.1/AC01": {
+   "doc": "prd",
+   "anchor": "PRD:US6.1/AC01"
+  },
+  "PRD:US6.1/AC02": {
+   "doc": "prd",
+   "anchor": "PRD:US6.1/AC02"
+  },
+  "PRD:US6.1/AC03": {
+   "doc": "prd",
+   "anchor": "PRD:US6.1/AC03"
+  },
+  "PRD:US6.2": {
+   "doc": "prd",
+   "anchor": "PRD:US6.2"
+  },
+  "PRD:US6.2/AC01": {
+   "doc": "prd",
+   "anchor": "PRD:US6.2/AC01"
+  },
+  "PRD:US6.2/AC02": {
+   "doc": "prd",
+   "anchor": "PRD:US6.2/AC02"
+  },
+  "PRD:UC7": {
+   "doc": "prd",
+   "anchor": "PRD:UC7"
+  },
+  "PRD:UC7/AC01": {
+   "doc": "prd",
+   "anchor": "PRD:UC7/AC01"
+  },
+  "PRD:UC7/AC02": {
+   "doc": "prd",
+   "anchor": "PRD:UC7/AC02"
+  },
+  "PRD:UC7/AC03": {
+   "doc": "prd",
+   "anchor": "PRD:UC7/AC03"
+  },
+  "PRD:UC8": {
+   "doc": "prd",
+   "anchor": "PRD:UC8"
+  },
+  "PRD:US8.1": {
+   "doc": "prd",
+   "anchor": "PRD:US8.1"
+  },
+  "PRD:US8.1/AC01": {
+   "doc": "prd",
+   "anchor": "PRD:US8.1/AC01"
+  },
+  "PRD:US8.1/AC02": {
+   "doc": "prd",
+   "anchor": "PRD:US8.1/AC02"
+  },
+  "PRD:US8.1/AC03": {
+   "doc": "prd",
+   "anchor": "PRD:US8.1/AC03"
+  },
+  "PRD:US8.2": {
+   "doc": "prd",
+   "anchor": "PRD:US8.2"
+  },
+  "PRD:US8.2/AC01": {
+   "doc": "prd",
+   "anchor": "PRD:US8.2/AC01"
+  },
+  "PRD:UC9": {
+   "doc": "prd",
+   "anchor": "PRD:UC9"
+  },
+  "PRD:US9.1": {
+   "doc": "prd",
+   "anchor": "PRD:US9.1"
+  },
+  "PRD:US9.1/AC01": {
+   "doc": "prd",
+   "anchor": "PRD:US9.1/AC01"
+  },
+  "PRD:US9.1/AC02": {
+   "doc": "prd",
+   "anchor": "PRD:US9.1/AC02"
+  },
+  "PRD:US9.2": {
+   "doc": "prd",
+   "anchor": "PRD:US9.2"
+  },
+  "PRD:US9.2/AC01": {
+   "doc": "prd",
+   "anchor": "PRD:US9.2/AC01"
+  },
+  "PRD:UC10": {
+   "doc": "prd",
+   "anchor": "PRD:UC10"
+  },
+  "PRD:US10.1": {
+   "doc": "prd",
+   "anchor": "PRD:US10.1"
+  },
+  "PRD:US10.1/AC01": {
+   "doc": "prd",
+   "anchor": "PRD:US10.1/AC01"
+  },
+  "PRD:US10.1/AC02": {
+   "doc": "prd",
+   "anchor": "PRD:US10.1/AC02"
+  },
+  "PRD:US10.2": {
+   "doc": "prd",
+   "anchor": "PRD:US10.2"
+  },
+  "PRD:US10.2/AC01": {
+   "doc": "prd",
+   "anchor": "PRD:US10.2/AC01"
+  },
+  "PRD:US10.3": {
+   "doc": "prd",
+   "anchor": "PRD:US10.3"
+  },
+  "PRD:US10.3/AC01": {
+   "doc": "prd",
+   "anchor": "PRD:US10.3/AC01"
+  },
+  "PRD:US10.3/AC02": {
+   "doc": "prd",
+   "anchor": "PRD:US10.3/AC02"
+  },
+  "PRD:US10.3/AC03": {
+   "doc": "prd",
+   "anchor": "PRD:US10.3/AC03"
+  },
+  "PRD:UC11": {
+   "doc": "prd",
+   "anchor": "PRD:UC11"
+  },
+  "PRD:US11.1": {
+   "doc": "prd",
+   "anchor": "PRD:US11.1"
+  },
+  "PRD:US11.1/AC01": {
+   "doc": "prd",
+   "anchor": "PRD:US11.1/AC01"
+  },
+  "PRD:US11.1/AC02": {
+   "doc": "prd",
+   "anchor": "PRD:US11.1/AC02"
+  },
+  "PRD:US11.2": {
+   "doc": "prd",
+   "anchor": "PRD:US11.2"
+  },
+  "PRD:US11.2/AC01": {
+   "doc": "prd",
+   "anchor": "PRD:US11.2/AC01"
+  },
+  "PRD:UC12": {
+   "doc": "prd",
+   "anchor": "PRD:UC12"
+  },
+  "PRD:US12.1": {
+   "doc": "prd",
+   "anchor": "PRD:US12.1"
+  },
+  "PRD:US12.1/AC01": {
+   "doc": "prd",
+   "anchor": "PRD:US12.1/AC01"
+  },
+  "PRD:US12.1/AC02": {
+   "doc": "prd",
+   "anchor": "PRD:US12.1/AC02"
+  },
+  "PRD:US12.1/AC03": {
+   "doc": "prd",
+   "anchor": "PRD:US12.1/AC03"
+  },
+  "PRD:US12.2": {
+   "doc": "prd",
+   "anchor": "PRD:US12.2"
+  },
+  "PRD:US12.2/AC01": {
+   "doc": "prd",
+   "anchor": "PRD:US12.2/AC01"
+  },
+  "PRD:US12.2/AC02": {
+   "doc": "prd",
+   "anchor": "PRD:US12.2/AC02"
+  },
+  "PRD:UC13": {
+   "doc": "prd",
+   "anchor": "PRD:UC13"
+  },
+  "PRD:US13.1": {
+   "doc": "prd",
+   "anchor": "PRD:US13.1"
+  },
+  "PRD:US13.1/AC01": {
+   "doc": "prd",
+   "anchor": "PRD:US13.1/AC01"
+  },
+  "PRD:US13.1/AC02": {
+   "doc": "prd",
+   "anchor": "PRD:US13.1/AC02"
+  },
+  "PRD:US13.1/AC03": {
+   "doc": "prd",
+   "anchor": "PRD:US13.1/AC03"
+  },
+  "PRD:US13.2": {
+   "doc": "prd",
+   "anchor": "PRD:US13.2"
+  },
+  "PRD:US13.2/AC01": {
+   "doc": "prd",
+   "anchor": "PRD:US13.2/AC01"
+  },
+  "PRD:UC14": {
+   "doc": "prd",
+   "anchor": "PRD:UC14"
+  },
+  "PRD:UC14/AC01": {
+   "doc": "prd",
+   "anchor": "PRD:UC14/AC01"
+  },
+  "PRD:UC14/AC02": {
+   "doc": "prd",
+   "anchor": "PRD:UC14/AC02"
+  },
+  "BR-01": {
+   "doc": "srs",
+   "anchor": "BR-01"
+  },
+  "BR-02": {
+   "doc": "srs",
+   "anchor": "BR-02"
+  },
+  "BR-03": {
+   "doc": "srs",
+   "anchor": "BR-03"
+  },
+  "BR-04": {
+   "doc": "srs",
+   "anchor": "BR-04"
+  },
+  "BR-05": {
+   "doc": "srs",
+   "anchor": "BR-05"
+  },
+  "BR-06": {
+   "doc": "srs",
+   "anchor": "BR-06"
+  },
+  "BR-07": {
+   "doc": "srs",
+   "anchor": "BR-07"
+  },
+  "BR-08": {
+   "doc": "srs",
+   "anchor": "BR-08"
+  },
+  "BR-09": {
+   "doc": "srs",
+   "anchor": "BR-09"
+  },
+  "BR-10": {
+   "doc": "srs",
+   "anchor": "BR-10"
+  },
+  "BR-11": {
+   "doc": "srs",
+   "anchor": "BR-11"
+  },
+  "BR-12": {
+   "doc": "srs",
+   "anchor": "BR-12"
+  },
+  "BR-13": {
+   "doc": "srs",
+   "anchor": "BR-13"
+  },
+  "BR-14": {
+   "doc": "srs",
+   "anchor": "BR-14"
+  },
+  "BR-15": {
+   "doc": "srs",
+   "anchor": "BR-15"
+  },
+  "BR-16": {
+   "doc": "srs",
+   "anchor": "BR-16"
+  },
+  "BR-17": {
+   "doc": "srs",
+   "anchor": "BR-17"
+  },
+  "BR-18": {
+   "doc": "srs",
+   "anchor": "BR-18"
+  },
+  "BR-19": {
+   "doc": "srs",
+   "anchor": "BR-19"
+  },
+  "BR-20": {
+   "doc": "srs",
+   "anchor": "BR-20"
+  },
+  "BR-21": {
+   "doc": "srs",
+   "anchor": "BR-21"
+  },
+  "BR-22": {
+   "doc": "srs",
+   "anchor": "BR-22"
+  },
+  "BR-23": {
+   "doc": "srs",
+   "anchor": "BR-23"
+  },
+  "BR-24": {
+   "doc": "srs",
+   "anchor": "BR-24"
+  },
+  "BR-25": {
+   "doc": "srs",
+   "anchor": "BR-25"
+  },
+  "BR-26": {
+   "doc": "srs",
+   "anchor": "BR-26"
+  },
+  "BR-27": {
+   "doc": "srs",
+   "anchor": "BR-27"
+  },
+  "BR-28": {
+   "doc": "srs",
+   "anchor": "BR-28"
+  },
+  "BR-29": {
+   "doc": "srs",
+   "anchor": "BR-29"
+  },
+  "BR-30": {
+   "doc": "srs",
+   "anchor": "BR-30"
+  },
+  "BR-31": {
+   "doc": "srs",
+   "anchor": "BR-31"
+  },
+  "BR-32": {
+   "doc": "srs",
+   "anchor": "BR-32"
+  },
+  "BR-33": {
+   "doc": "srs",
+   "anchor": "BR-33"
+  },
+  "BR-34": {
+   "doc": "srs",
+   "anchor": "BR-34"
+  },
+  "BR-35": {
+   "doc": "srs",
+   "anchor": "BR-35"
+  },
+  "BR-36": {
+   "doc": "srs",
+   "anchor": "BR-36"
+  },
+  "BR-37": {
+   "doc": "srs",
+   "anchor": "BR-37"
+  },
+  "BR-38": {
+   "doc": "srs",
+   "anchor": "BR-38"
+  },
+  "BR-39": {
+   "doc": "srs",
+   "anchor": "BR-39"
+  },
+  "BR-40": {
+   "doc": "srs",
+   "anchor": "BR-40"
+  },
+  "BR-41": {
+   "doc": "srs",
+   "anchor": "BR-41"
+  },
+  "BR-42": {
+   "doc": "srs",
+   "anchor": "BR-42"
+  },
+  "BR-43": {
+   "doc": "srs",
+   "anchor": "BR-43"
+  },
+  "BR-44": {
+   "doc": "srs",
+   "anchor": "BR-44"
+  },
+  "BR-45": {
+   "doc": "srs",
+   "anchor": "BR-45"
+  },
+  "BR-46": {
+   "doc": "srs",
+   "anchor": "BR-46"
+  },
+  "UC-01": {
+   "doc": "srs",
+   "anchor": "UC-01"
+  },
+  "UC-01#B1": {
+   "doc": "srs",
+   "anchor": "UC-01#B1"
+  },
+  "UC-01#B2": {
+   "doc": "srs",
+   "anchor": "UC-01#B2"
+  },
+  "UC-01#B3": {
+   "doc": "srs",
+   "anchor": "UC-01#B3"
+  },
+  "UC-01#B4": {
+   "doc": "srs",
+   "anchor": "UC-01#B4"
+  },
+  "UC-01#B5": {
+   "doc": "srs",
+   "anchor": "UC-01#B5"
+  },
+  "UC-01#B6": {
+   "doc": "srs",
+   "anchor": "UC-01#B6"
+  },
+  "UC-01#A1": {
+   "doc": "srs",
+   "anchor": "UC-01#A1"
+  },
+  "UC-01#A2": {
+   "doc": "srs",
+   "anchor": "UC-01#A2"
+  },
+  "UC-01#A3": {
+   "doc": "srs",
+   "anchor": "UC-01#A3"
+  },
+  "UC-01#A4": {
+   "doc": "srs",
+   "anchor": "UC-01#A4"
+  },
+  "UC-01#E1": {
+   "doc": "srs",
+   "anchor": "UC-01#E1"
+  },
+  "UC-01#E2": {
+   "doc": "srs",
+   "anchor": "UC-01#E2"
+  },
+  "UC-01#E3": {
+   "doc": "srs",
+   "anchor": "UC-01#E3"
+  },
+  "UC-01#E4": {
+   "doc": "srs",
+   "anchor": "UC-01#E4"
+  },
+  "UC-02": {
+   "doc": "srs",
+   "anchor": "UC-02"
+  },
+  "UC-02#B1": {
+   "doc": "srs",
+   "anchor": "UC-02#B1"
+  },
+  "UC-02#B2": {
+   "doc": "srs",
+   "anchor": "UC-02#B2"
+  },
+  "UC-02#B3": {
+   "doc": "srs",
+   "anchor": "UC-02#B3"
+  },
+  "UC-02#B4": {
+   "doc": "srs",
+   "anchor": "UC-02#B4"
+  },
+  "UC-02#B5": {
+   "doc": "srs",
+   "anchor": "UC-02#B5"
+  },
+  "UC-02#B6": {
+   "doc": "srs",
+   "anchor": "UC-02#B6"
+  },
+  "UC-02#B7": {
+   "doc": "srs",
+   "anchor": "UC-02#B7"
+  },
+  "UC-02#A1": {
+   "doc": "srs",
+   "anchor": "UC-02#A1"
+  },
+  "UC-02#A2": {
+   "doc": "srs",
+   "anchor": "UC-02#A2"
+  },
+  "UC-02#A3": {
+   "doc": "srs",
+   "anchor": "UC-02#A3"
+  },
+  "UC-02#A4": {
+   "doc": "srs",
+   "anchor": "UC-02#A4"
+  },
+  "UC-02#E1": {
+   "doc": "srs",
+   "anchor": "UC-02#E1"
+  },
+  "UC-02#E2": {
+   "doc": "srs",
+   "anchor": "UC-02#E2"
+  },
+  "UC-02#E3": {
+   "doc": "srs",
+   "anchor": "UC-02#E3"
+  },
+  "UC-03": {
+   "doc": "srs",
+   "anchor": "UC-03"
+  },
+  "UC-03#B1": {
+   "doc": "srs",
+   "anchor": "UC-03#B1"
+  },
+  "UC-03#B2": {
+   "doc": "srs",
+   "anchor": "UC-03#B2"
+  },
+  "UC-03#B3": {
+   "doc": "srs",
+   "anchor": "UC-03#B3"
+  },
+  "UC-03#B4": {
+   "doc": "srs",
+   "anchor": "UC-03#B4"
+  },
+  "UC-03#B5": {
+   "doc": "srs",
+   "anchor": "UC-03#B5"
+  },
+  "UC-03#B6": {
+   "doc": "srs",
+   "anchor": "UC-03#B6"
+  },
+  "UC-03#B7": {
+   "doc": "srs",
+   "anchor": "UC-03#B7"
+  },
+  "UC-03#A1": {
+   "doc": "srs",
+   "anchor": "UC-03#A1"
+  },
+  "UC-03#A2": {
+   "doc": "srs",
+   "anchor": "UC-03#A2"
+  },
+  "UC-03#A3": {
+   "doc": "srs",
+   "anchor": "UC-03#A3"
+  },
+  "UC-03#A4": {
+   "doc": "srs",
+   "anchor": "UC-03#A4"
+  },
+  "UC-03#A5": {
+   "doc": "srs",
+   "anchor": "UC-03#A5"
+  },
+  "UC-03#E1": {
+   "doc": "srs",
+   "anchor": "UC-03#E1"
+  },
+  "UC-03#E2": {
+   "doc": "srs",
+   "anchor": "UC-03#E2"
+  },
+  "UC-03#E3": {
+   "doc": "srs",
+   "anchor": "UC-03#E3"
+  },
+  "UC-03#E4": {
+   "doc": "srs",
+   "anchor": "UC-03#E4"
+  },
+  "UC-04": {
+   "doc": "srs",
+   "anchor": "UC-04"
+  },
+  "UC-04#B1": {
+   "doc": "srs",
+   "anchor": "UC-04#B1"
+  },
+  "UC-04#B2": {
+   "doc": "srs",
+   "anchor": "UC-04#B2"
+  },
+  "UC-04#B3": {
+   "doc": "srs",
+   "anchor": "UC-04#B3"
+  },
+  "UC-04#B4": {
+   "doc": "srs",
+   "anchor": "UC-04#B4"
+  },
+  "UC-04#A1": {
+   "doc": "srs",
+   "anchor": "UC-04#A1"
+  },
+  "UC-04#A2": {
+   "doc": "srs",
+   "anchor": "UC-04#A2"
+  },
+  "UC-04#E1": {
+   "doc": "srs",
+   "anchor": "UC-04#E1"
+  },
+  "UC-04#E2": {
+   "doc": "srs",
+   "anchor": "UC-04#E2"
+  },
+  "UC-04#E3": {
+   "doc": "srs",
+   "anchor": "UC-04#E3"
+  },
+  "UC-04#E4": {
+   "doc": "srs",
+   "anchor": "UC-04#E4"
+  },
+  "UC-04#E5": {
+   "doc": "srs",
+   "anchor": "UC-04#E5"
+  },
+  "UC-05": {
+   "doc": "srs",
+   "anchor": "UC-05"
+  },
+  "UC-05#B1": {
+   "doc": "srs",
+   "anchor": "UC-05#B1"
+  },
+  "UC-05#B2": {
+   "doc": "srs",
+   "anchor": "UC-05#B2"
+  },
+  "UC-05#B3": {
+   "doc": "srs",
+   "anchor": "UC-05#B3"
+  },
+  "UC-05#B4": {
+   "doc": "srs",
+   "anchor": "UC-05#B4"
+  },
+  "UC-05#B5": {
+   "doc": "srs",
+   "anchor": "UC-05#B5"
+  },
+  "UC-05#B6": {
+   "doc": "srs",
+   "anchor": "UC-05#B6"
+  },
+  "UC-05#A1": {
+   "doc": "srs",
+   "anchor": "UC-05#A1"
+  },
+  "UC-05#A2": {
+   "doc": "srs",
+   "anchor": "UC-05#A2"
+  },
+  "UC-05#A3": {
+   "doc": "srs",
+   "anchor": "UC-05#A3"
+  },
+  "UC-05#A4": {
+   "doc": "srs",
+   "anchor": "UC-05#A4"
+  },
+  "UC-05#E1": {
+   "doc": "srs",
+   "anchor": "UC-05#E1"
+  },
+  "UC-05#E2": {
+   "doc": "srs",
+   "anchor": "UC-05#E2"
+  },
+  "UC-05#E3": {
+   "doc": "srs",
+   "anchor": "UC-05#E3"
+  },
+  "UC-05#E4": {
+   "doc": "srs",
+   "anchor": "UC-05#E4"
+  },
+  "UC-06": {
+   "doc": "srs",
+   "anchor": "UC-06"
+  },
+  "UC-06#B1": {
+   "doc": "srs",
+   "anchor": "UC-06#B1"
+  },
+  "UC-06#B2": {
+   "doc": "srs",
+   "anchor": "UC-06#B2"
+  },
+  "UC-06#B3": {
+   "doc": "srs",
+   "anchor": "UC-06#B3"
+  },
+  "UC-06#B4": {
+   "doc": "srs",
+   "anchor": "UC-06#B4"
+  },
+  "UC-06#B5": {
+   "doc": "srs",
+   "anchor": "UC-06#B5"
+  },
+  "UC-06#B6": {
+   "doc": "srs",
+   "anchor": "UC-06#B6"
+  },
+  "UC-06#B7": {
+   "doc": "srs",
+   "anchor": "UC-06#B7"
+  },
+  "UC-06#A1": {
+   "doc": "srs",
+   "anchor": "UC-06#A1"
+  },
+  "UC-06#A2": {
+   "doc": "srs",
+   "anchor": "UC-06#A2"
+  },
+  "UC-06#A3": {
+   "doc": "srs",
+   "anchor": "UC-06#A3"
+  },
+  "UC-06#A4": {
+   "doc": "srs",
+   "anchor": "UC-06#A4"
+  },
+  "UC-06#E1": {
+   "doc": "srs",
+   "anchor": "UC-06#E1"
+  },
+  "UC-06#E2": {
+   "doc": "srs",
+   "anchor": "UC-06#E2"
+  },
+  "UC-06#E3": {
+   "doc": "srs",
+   "anchor": "UC-06#E3"
+  },
+  "UC-07": {
+   "doc": "srs",
+   "anchor": "UC-07"
+  },
+  "UC-07#B1": {
+   "doc": "srs",
+   "anchor": "UC-07#B1"
+  },
+  "UC-07#B2": {
+   "doc": "srs",
+   "anchor": "UC-07#B2"
+  },
+  "UC-07#B3": {
+   "doc": "srs",
+   "anchor": "UC-07#B3"
+  },
+  "UC-07#B4": {
+   "doc": "srs",
+   "anchor": "UC-07#B4"
+  },
+  "UC-07#B5": {
+   "doc": "srs",
+   "anchor": "UC-07#B5"
+  },
+  "UC-07#B6": {
+   "doc": "srs",
+   "anchor": "UC-07#B6"
+  },
+  "UC-07#E1": {
+   "doc": "srs",
+   "anchor": "UC-07#E1"
+  },
+  "UC-07#E2": {
+   "doc": "srs",
+   "anchor": "UC-07#E2"
+  },
+  "UC-08": {
+   "doc": "srs",
+   "anchor": "UC-08"
+  },
+  "UC-08#B1": {
+   "doc": "srs",
+   "anchor": "UC-08#B1"
+  },
+  "UC-08#B2": {
+   "doc": "srs",
+   "anchor": "UC-08#B2"
+  },
+  "UC-08#B3": {
+   "doc": "srs",
+   "anchor": "UC-08#B3"
+  },
+  "UC-08#B4": {
+   "doc": "srs",
+   "anchor": "UC-08#B4"
+  },
+  "UC-08#B5": {
+   "doc": "srs",
+   "anchor": "UC-08#B5"
+  },
+  "UC-08#B6": {
+   "doc": "srs",
+   "anchor": "UC-08#B6"
+  },
+  "UC-08#B7": {
+   "doc": "srs",
+   "anchor": "UC-08#B7"
+  },
+  "UC-08#A1": {
+   "doc": "srs",
+   "anchor": "UC-08#A1"
+  },
+  "UC-08#A2": {
+   "doc": "srs",
+   "anchor": "UC-08#A2"
+  },
+  "UC-08#A3": {
+   "doc": "srs",
+   "anchor": "UC-08#A3"
+  },
+  "UC-08#E1": {
+   "doc": "srs",
+   "anchor": "UC-08#E1"
+  },
+  "UC-08#E2": {
+   "doc": "srs",
+   "anchor": "UC-08#E2"
+  },
+  "UC-08#E3": {
+   "doc": "srs",
+   "anchor": "UC-08#E3"
+  },
+  "UC-09": {
+   "doc": "srs",
+   "anchor": "UC-09"
+  },
+  "UC-09#B1": {
+   "doc": "srs",
+   "anchor": "UC-09#B1"
+  },
+  "UC-09#B2": {
+   "doc": "srs",
+   "anchor": "UC-09#B2"
+  },
+  "UC-09#B3": {
+   "doc": "srs",
+   "anchor": "UC-09#B3"
+  },
+  "UC-09#B4": {
+   "doc": "srs",
+   "anchor": "UC-09#B4"
+  },
+  "UC-09#B5": {
+   "doc": "srs",
+   "anchor": "UC-09#B5"
+  },
+  "UC-09#B6": {
+   "doc": "srs",
+   "anchor": "UC-09#B6"
+  },
+  "UC-09#B7": {
+   "doc": "srs",
+   "anchor": "UC-09#B7"
+  },
+  "UC-09#B8": {
+   "doc": "srs",
+   "anchor": "UC-09#B8"
+  },
+  "UC-09#A1": {
+   "doc": "srs",
+   "anchor": "UC-09#A1"
+  },
+  "UC-09#A2": {
+   "doc": "srs",
+   "anchor": "UC-09#A2"
+  },
+  "UC-09#A3": {
+   "doc": "srs",
+   "anchor": "UC-09#A3"
+  },
+  "UC-09#E1": {
+   "doc": "srs",
+   "anchor": "UC-09#E1"
+  },
+  "UC-09#E2": {
+   "doc": "srs",
+   "anchor": "UC-09#E2"
+  },
+  "UC-09#E3": {
+   "doc": "srs",
+   "anchor": "UC-09#E3"
+  },
+  "SCR-01": {
+   "doc": "srs",
+   "anchor": "SCR-01"
+  },
+  "SCR-02": {
+   "doc": "srs",
+   "anchor": "SCR-02"
+  },
+  "SCR-03": {
+   "doc": "srs",
+   "anchor": "SCR-03"
+  },
+  "SCR-04": {
+   "doc": "srs",
+   "anchor": "SCR-04"
+  },
+  "SCR-05": {
+   "doc": "srs",
+   "anchor": "SCR-05"
+  },
+  "SCR-06": {
+   "doc": "srs",
+   "anchor": "SCR-06"
+  },
+  "SCR-07": {
+   "doc": "srs",
+   "anchor": "SCR-07"
+  },
+  "SCR-08": {
+   "doc": "srs",
+   "anchor": "SCR-08"
+  },
+  "SCR-09": {
+   "doc": "srs",
+   "anchor": "SCR-09"
+  },
+  "SCR-10": {
+   "doc": "srs",
+   "anchor": "SCR-10"
+  },
+  "MSG-01": {
+   "doc": "srs",
+   "anchor": "MSG-01"
+  },
+  "MSG-02": {
+   "doc": "srs",
+   "anchor": "MSG-02"
+  },
+  "MSG-03": {
+   "doc": "srs",
+   "anchor": "MSG-03"
+  },
+  "MSG-04": {
+   "doc": "srs",
+   "anchor": "MSG-04"
+  },
+  "MSG-05": {
+   "doc": "srs",
+   "anchor": "MSG-05"
+  },
+  "MSG-06": {
+   "doc": "srs",
+   "anchor": "MSG-06"
+  },
+  "MSG-07": {
+   "doc": "srs",
+   "anchor": "MSG-07"
+  },
+  "MSG-08": {
+   "doc": "srs",
+   "anchor": "MSG-08"
+  },
+  "MSG-09": {
+   "doc": "srs",
+   "anchor": "MSG-09"
+  },
+  "MSG-10": {
+   "doc": "srs",
+   "anchor": "MSG-10"
+  },
+  "MSG-11": {
+   "doc": "srs",
+   "anchor": "MSG-11"
+  },
+  "MSG-12": {
+   "doc": "srs",
+   "anchor": "MSG-12"
+  },
+  "MSG-13": {
+   "doc": "srs",
+   "anchor": "MSG-13"
+  },
+  "MSG-14": {
+   "doc": "srs",
+   "anchor": "MSG-14"
+  },
+  "MSG-15": {
+   "doc": "srs",
+   "anchor": "MSG-15"
+  },
+  "MSG-16": {
+   "doc": "srs",
+   "anchor": "MSG-16"
+  },
+  "MSG-17": {
+   "doc": "srs",
+   "anchor": "MSG-17"
+  },
+  "MSG-18": {
+   "doc": "srs",
+   "anchor": "MSG-18"
+  },
+  "MSG-19": {
+   "doc": "srs",
+   "anchor": "MSG-19"
+  },
+  "MSG-20": {
+   "doc": "srs",
+   "anchor": "MSG-20"
+  },
+  "MSG-21": {
+   "doc": "srs",
+   "anchor": "MSG-21"
+  },
+  "MSG-22": {
+   "doc": "srs",
+   "anchor": "MSG-22"
+  },
+  "MSG-23": {
+   "doc": "srs",
+   "anchor": "MSG-23"
+  },
+  "MSG-24": {
+   "doc": "srs",
+   "anchor": "MSG-24"
+  },
+  "MSG-25": {
+   "doc": "srs",
+   "anchor": "MSG-25"
+  },
+  "MSG-26": {
+   "doc": "srs",
+   "anchor": "MSG-26"
+  },
+  "MSG-27": {
+   "doc": "srs",
+   "anchor": "MSG-27"
+  },
+  "MSG-28": {
+   "doc": "srs",
+   "anchor": "MSG-28"
+  },
+  "MSG-29": {
+   "doc": "srs",
+   "anchor": "MSG-29"
+  },
+  "MSG-30": {
+   "doc": "srs",
+   "anchor": "MSG-30"
+  },
+  "MSG-31": {
+   "doc": "srs",
+   "anchor": "MSG-31"
+  },
+  "MSG-32": {
+   "doc": "srs",
+   "anchor": "MSG-32"
+  },
+  "MSG-33": {
+   "doc": "srs",
+   "anchor": "MSG-33"
+  },
+  "MSG-34": {
+   "doc": "srs",
+   "anchor": "MSG-34"
+  },
+  "MSG-35": {
+   "doc": "srs",
+   "anchor": "MSG-35"
+  },
+  "MSG-36": {
+   "doc": "srs",
+   "anchor": "MSG-36"
+  }
+ },
+ "docs": [
+  {
+   "id": "prd",
+   "path": "doc/po/prd/F001-food-ordering.md",
+   "file": "docs/prd.html"
+  },
+  {
+   "id": "srs",
+   "path": "doc/ba/srs/F001-food-ordering.md",
+   "file": "docs/srs.html"
+  }
+ ]
+}

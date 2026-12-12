@@ -1,0 +1,49 @@
+/* Prototype OS · Flow map: mọi screen của một tính năng trên một hàng, nối bằng mũi tên theo dữ liệu flow.
+   Nạp sau os-ui.css và viewer.css (dùng lại thanh trên và màu loại luồng). Class riêng mang tiền tố fm-. */
+.fm { display: grid; grid-template-rows: var(--pv-top-h) minmax(0, 1fr); gap: 12px; padding: 12px; height: 100vh; }
+.fm-title { display: flex; align-items: center; gap: 6px; font-weight: 600; white-space: nowrap; }
+.fm-legend { display: flex; gap: 16px; margin: 0 auto; font-size: var(--text-xs); color: var(--muted-foreground); white-space: nowrap; }
+.fm-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.fm-line { display: inline-block; width: 22px; border-top: 2px solid var(--pv-main); }
+.fm-line.other { border-top: 1.5px dashed var(--muted-foreground); }
+.fm-scroll { overflow: auto; min-width: 0; }
+.fm-board { position: relative; }
+.fm-arrows { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+
+/* Stage: nhãn và vạch trên đầu nhóm screen */
+.fm-stage { position: absolute; top: 0; height: 26px; padding: 0 2px; border-bottom: 2px solid var(--border);
+  font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted-foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Card của một screen: tên, ảnh thu nhỏ (iframe của chính file màn), số state theo loại luồng */
+.fm-card { position: absolute; display: block; padding: 8px; text-decoration: none; color: var(--popover-foreground); transition: box-shadow .15s, opacity .15s, border-color .15s; }
+.fm-card:hover, .fm-card:focus-visible, .fm-card.on { border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 35%, transparent), var(--shadow-md); }
+.fm-card-h { display: block; height: 34px; margin-bottom: 6px; line-height: 1.3; overflow: hidden; }
+.fm-card-code { display: block; font: 500 11px var(--font-mono); color: var(--muted-foreground); }
+.fm-card-name { display: block; font-size: var(--text-xs); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fm-thumb { display: block; position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+.fm-thumb iframe { position: absolute; left: 0; top: 0; width: 440px; height: 956px; border: 0; transform-origin: top left; pointer-events: none; }
+.fm-card-f { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 11px; color: var(--muted-foreground); }
+.fm-card-f .pv-dot { margin-right: 3px; }
+.fm-card-f span { display: inline-flex; align-items: center; }
+.fm-card-f .fm-total { margin-right: auto; color: var(--foreground); font-weight: 500; }
+.fm-stub { font-size: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0 4px; }
+
+/* Mũi tên: main flow luôn hiện ở phía trên; transition khác hiện ở phía dưới khi rê vào một screen hoặc bật Show all transitions */
+.fm-link { fill: none; stroke: var(--pv-main); stroke-width: 2; }
+.fm-link.other { stroke: var(--muted-foreground); stroke-width: 1.5; stroke-dasharray: 5 4; display: none; }
+.fm-all .fm-link.other, .fm-link.other.on { display: inline; }
+.fm-link.on { stroke-width: 3; }
+.fm-link.other.on { stroke: var(--foreground); stroke-width: 2; }
+.fm-focus .fm-link:not(.on) { opacity: .15; }
+.fm-focus .fm-card:not(.on) { opacity: .45; }
+.fm-arrowhead.main { fill: var(--pv-main); }
+.fm-arrowhead.other { fill: var(--muted-foreground); }
+
+/* Panel thông tin: transition đi ra, đi vào screen đang rê chuột */
+.fm-info { position: fixed; right: 24px; bottom: 24px; width: 340px; max-height: 46vh; overflow: auto; padding: 12px 14px; font-size: var(--text-xs); z-index: 5; }
+.fm-info h3 { font-size: var(--text-sm); font-weight: 600; margin-bottom: 6px; }
+.fm-info h4 { font-size: var(--text-xs); font-weight: 500; color: var(--muted-foreground); margin: 8px 0 4px; }
+.fm-info ul { list-style: none; margin: 0; padding: 0; }
+.fm-info li { display: flex; gap: 6px; align-items: baseline; padding: 2px 0; }
+.fm-info li b { font: 500 11px var(--font-mono); white-space: nowrap; }
+.fm-info .pv-dot { transform: translateY(-1px); }

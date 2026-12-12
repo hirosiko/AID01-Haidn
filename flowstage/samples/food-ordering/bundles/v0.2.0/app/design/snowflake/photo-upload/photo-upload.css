@@ -1,0 +1,62 @@
+/* Photo upload (custom) · design system 2food · spec: spec.md
+   Lưới ô ảnh: ảnh đã chọn (có nút xoá), ô thêm, ô trống.
+   State ép tĩnh của __add, __remove: .is-hover .is-focus .is-pressed (và .is-disabled của __add). Chỉ dùng token --ds-* khai trong ../tokens/tokens.css. */
+.ds-photo-upload { display: flex; flex-wrap: wrap; gap: var(--ds-space-sm); padding: var(--ds-space-sm) var(--ds-space-lg); }
+.ds-photo-upload__cell {
+  position: relative; overflow: hidden; flex: none; box-sizing: border-box;
+  width: 88px; height: 88px; border-radius: var(--ds-radius-sm);
+  background: var(--ds-color-surface-container-high);
+}
+.ds-photo-upload__cell img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Nút xoá trên ảnh: nền scrim mờ, chữ trên nền tối */
+.ds-photo-upload__remove {
+  position: absolute; isolation: isolate; top: var(--ds-space-xs); right: var(--ds-space-xs);
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--ds-size-icon); height: var(--ds-size-icon); padding: 0; border: 0; cursor: pointer;
+  border-radius: var(--ds-radius-full);
+  background: color-mix(in srgb, var(--ds-color-scrim) 60%, transparent); color: var(--ds-color-inverse-on-surface);
+}
+.ds-photo-upload__remove::after { content: ""; position: absolute; inset: calc(var(--ds-space-sm) * -1); } /* vùng chạm 40 */
+.ds-photo-upload__remove svg, .ds-photo-upload__remove-icon { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); fill: currentColor; }
+.ds-photo-upload__remove::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: currentColor; opacity: 0; pointer-events: none;
+  transition: opacity var(--ds-motion-duration-short-2) var(--ds-motion-easing-standard);
+}
+.ds-photo-upload__remove:hover::before, .ds-photo-upload__remove.is-hover::before { opacity: var(--ds-state-hover-opacity); }
+.ds-photo-upload__remove:focus-visible::before, .ds-photo-upload__remove.is-focus::before { opacity: var(--ds-state-focus-opacity); }
+.ds-photo-upload__remove:active::before, .ds-photo-upload__remove.is-pressed::before { opacity: var(--ds-state-pressed-opacity); }
+.ds-photo-upload__remove:focus-visible, .ds-photo-upload__remove.is-focus { outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring-color); outline-offset: var(--ds-focus-ring-offset); }
+/* Ô thêm: nút viền đứt, icon + */
+.ds-photo-upload__add {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--ds-space-2xs);
+  flex: none; box-sizing: border-box; width: 88px; height: 88px; padding: 0; margin: 0; cursor: pointer;
+  border: var(--ds-card-outline-width) dashed var(--ds-color-outline); border-radius: var(--ds-radius-sm);
+  background: transparent; color: var(--ds-color-primary);
+  font: var(--ds-type-label-medium); letter-spacing: var(--ds-type-label-medium-tracking);
+}
+.ds-photo-upload__add svg, .ds-photo-upload__add-icon { width: var(--ds-size-icon); height: var(--ds-size-icon); fill: currentColor; }
+.ds-photo-upload__add::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: currentColor; opacity: 0; pointer-events: none;
+  transition: opacity var(--ds-motion-duration-short-2) var(--ds-motion-easing-standard);
+}
+.ds-photo-upload__add:hover::before, .ds-photo-upload__add.is-hover::before { opacity: var(--ds-state-hover-opacity); }
+.ds-photo-upload__add:focus-visible::before, .ds-photo-upload__add.is-focus::before { opacity: var(--ds-state-focus-opacity); }
+.ds-photo-upload__add:active::before, .ds-photo-upload__add.is-pressed::before { opacity: var(--ds-state-pressed-opacity); }
+.ds-photo-upload__add:focus-visible, .ds-photo-upload__add.is-focus { outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring-color); outline-offset: var(--ds-focus-ring-offset); }
+.ds-photo-upload__add:disabled, .ds-photo-upload__add.is-disabled {
+  cursor: default;
+  color: color-mix(in srgb, var(--ds-color-on-surface) calc(var(--ds-state-disabled-content-opacity) * 100%), transparent);
+  border-color: color-mix(in srgb, var(--ds-color-on-surface) calc(var(--ds-state-disabled-container-opacity) * 100%), transparent);
+}
+.ds-photo-upload__add:disabled::before, .ds-photo-upload__add.is-disabled::before { opacity: 0; }
+/* Ô trống: giữ chỗ cho số ảnh còn được thêm */
+.ds-photo-upload__slot {
+  flex: none; box-sizing: border-box; width: 88px; height: 88px;
+  border: var(--ds-card-outline-width) dashed var(--ds-color-outline-variant); border-radius: var(--ds-radius-sm);
+}
+/* Lỗi: thiếu ảnh bắt buộc */
+.ds-photo-upload.is-error .ds-photo-upload__add, .ds-photo-upload.is-error .ds-photo-upload__slot { border-color: var(--ds-color-error); color: var(--ds-color-error); }
+.ds-photo-upload__support { width: 100%; margin: 0; font: var(--ds-type-body-small); letter-spacing: var(--ds-type-body-small-tracking); color: var(--ds-color-on-surface-variant); }
+.ds-photo-upload.is-error .ds-photo-upload__support { color: var(--ds-color-error); }

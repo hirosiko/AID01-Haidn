@@ -1,0 +1,37 @@
+/* Progress stepper (custom) · design system core · spec: spec.md
+   Tiến trình qua các mốc: mốc icon + nhãn, đường nối tô màu đoạn đã qua, mốc hiện tại nổi.
+   Chỉ dùng token --ds-* khai trong ../tokens/tokens.css. */
+.ds-progress-stepper { display: flex; align-items: flex-start; margin: 0; padding: var(--ds-space-sm) var(--ds-space-lg); list-style: none; }
+.ds-progress-stepper__step {
+  position: relative; flex: 1; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; gap: var(--ds-space-xs);
+  text-align: center; color: var(--ds-color-on-surface-variant);
+}
+/* Đường nối tới mốc trước */
+.ds-progress-stepper__step + .ds-progress-stepper__step::before {
+  content: ""; position: absolute; top: calc(32px / 2 - var(--ds-progress-linear-height) / 2);
+  right: calc(50% + 32px / 2 + var(--ds-space-xs)); left: calc(-50% + 32px / 2 + var(--ds-space-xs));
+  height: var(--ds-progress-linear-height); border-radius: var(--ds-radius-full);
+  background: var(--ds-color-surface-container-highest);
+}
+.ds-progress-stepper__marker {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  width: 32px; height: 32px; border-radius: var(--ds-radius-full);
+  background: var(--ds-color-surface-container-highest); color: var(--ds-color-on-surface-variant);
+}
+.ds-progress-stepper__marker svg { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); fill: currentColor; }
+.ds-progress-stepper__label { font: var(--ds-type-label-medium); letter-spacing: var(--ds-type-label-medium-tracking); }
+
+/* Đã qua */
+.ds-progress-stepper__step.is-complete .ds-progress-stepper__marker { background: var(--ds-color-primary); color: var(--ds-color-on-primary); }
+.ds-progress-stepper__step.is-complete + .ds-progress-stepper__step::before { background: var(--ds-color-primary); }
+.ds-progress-stepper__step.is-complete { color: var(--ds-color-on-surface); }
+/* Mốc hiện tại */
+.ds-progress-stepper__step.is-current .ds-progress-stepper__marker {
+  background: var(--ds-color-primary-container); color: var(--ds-color-on-primary-container);
+  box-shadow: 0 0 0 var(--ds-space-xs) color-mix(in srgb, var(--ds-color-primary) calc(var(--ds-state-focus-opacity) * 100%), transparent);
+}
+.ds-progress-stepper__step.is-current .ds-progress-stepper__label { color: var(--ds-color-primary); font: var(--ds-type-label-large); letter-spacing: var(--ds-type-label-large-tracking); }
+/* Huỷ / lỗi ở mốc hiện tại */
+.ds-progress-stepper__step.is-error .ds-progress-stepper__marker { background: var(--ds-color-error-container); color: var(--ds-color-on-error-container); box-shadow: none; }
+.ds-progress-stepper__step.is-error .ds-progress-stepper__label { color: var(--ds-color-error); }

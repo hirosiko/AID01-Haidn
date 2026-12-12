@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCR-05 Giỏ hàng & xác nhận đơn · 2food prototype</title>
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/button/button.css">
+<link rel="stylesheet" href="../../../../design-system/text-field/text-field.css">
+<link rel="stylesheet" href="../../../../design-system/snackbar/snackbar.css">
+<link rel="stylesheet" href="../../../../design-system/dialog/dialog.css">
+<link rel="stylesheet" href="../../../../design-system/bottom-sheet/bottom-sheet.css">
+<link rel="stylesheet" href="../../../../design-system/chip/chip.css">
+<link rel="stylesheet" href="../../../../design-system/switch/switch.css">
+<link rel="stylesheet" href="../../../../design-system/checkbox/checkbox.css">
+<link rel="stylesheet" href="../../../../design-system/radio-button/radio-button.css">
+<link rel="stylesheet" href="../../../../design-system/quantity-stepper/quantity-stepper.css">
+<link rel="stylesheet" href="../../../../design-system/icon-button/icon-button.css">
+<link rel="stylesheet" href="../../../../design-system/skeleton/skeleton.css">
+<link rel="stylesheet" href="../../../../design-system/tag/tag.css">
+<link rel="stylesheet" href="../../../../design-system/top-app-bar/top-app-bar.css">
+<link rel="stylesheet" href="../../../../design-system/list-item/list-item.css">
+<link rel="stylesheet" href="../../../../design-system/card/card.css">
+<link rel="stylesheet" href="../../../../design-system/banner/banner.css">
+<link rel="stylesheet" href="../../../../design-system/bottom-action-bar/bottom-action-bar.css">
+<link rel="stylesheet" href="../../../../snowflake/order-summary/order-summary.css">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body data-step="cart-checkout" data-screen="SCR-05"
+  data-states="scr-05/checking scr-05/ready scr-05/missing-address scr-05/missing-payment scr-05/items-changed scr-05/blocked-store-closed scr-05/blocked-empty scr-05/blocked-over-limit scr-05/small-order scr-05/fees-full scr-05/fee-info-sheet scr-05/receiver-sheet scr-05/receiver-invalid scr-05/payment-sheet scr-05/cash-over-limit scr-05/cash-locked scr-05/requoting scr-05/load-error scr-05/item-removed-undo scr-05/reorder-entry scr-05/placing scr-05/error-store-closed scr-05/error-wallet scr-05/error-order-limit scr-05/error-refunded scr-05/error-offline">
+<div class="screen" id="app"></div>
+<script src="../../../../../planning/_generated/code-index/F001-food-ordering.js"></script>
+<script src="../../../../_shared/sample-data/sample-data.js"></script>
+<script src="../data/cart-checkout.js"></script>
+<script src="../assets/logic/common.js"></script>
+<script src="../assets/logic/cart-checkout.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/bridge.js"></script>
+<script>
+(function () {
+  var D = P.data, L = P.L, esc = P.esc, money = L.money, num = L.number;
+  var m = null;          // model của màn
+  var timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function stopTimers() { timers.forEach(clearTimeout); timers = []; }
+  function newKey() { return "k-" + Math.random().toString(36).slice(2, 10); }
+
+  /* State ID → cách mở thẳng: scenario + thao tác dựng sẵn (spec mục Sample Data) */
+  var STATES = {
+    "scr-05/checking": { scenario: "slow-validate" },
+    "scr-05/ready": { scenario: "happy", skip: true },
+    "scr-05/missing-address": { scenario: "no-address", skip: true },
+    "scr-05/missing-payment": { scenario: "no-payment", skip: true },
+    "scr-05/items-changed": { scenario: "changed", skip: true },
+    "scr-05/blocked-store-closed": { scenario: "store-closed", skip: true },
+    "scr-05/blocked-empty": { scenario: "all-out", skip: true },
+    "scr-05/blocked-over-limit": { scenario: "over-qty", skip: true },
+    "scr-05/small-order": { scenario: "small", skip: true },
+    "scr-05/fees-full": { scenario: "fees-full", skip: true },
+    "scr-05/fee-info-sheet": { scenario: "fees-full", skip: true, then: function () { openFee("delivery"); } },
+    "scr-05/receiver-sheet": { scenario: "receiver", skip: true, then: function () { openReceiver(); } },
+    "scr-05/receiver-invalid": { scenario: "receiver", skip: true, then: function () { openReceiver(); m.rcv.phone = D.otherReceiver.badPhone; saveReceiver(); } },
+    "scr-05/payment-sheet": { scenario: "no-payment", skip: true, then: function () { openPayment(); } },
+    "scr-05/cash-over-limit": { scenario: "cash-over", skip: true, then: function () { openPayment(); } },
+    "scr-05/cash-locked": { scenario: "cash-locked", skip: true, then: function () { openPayment(); } },
+    "scr-05/requoting": { scenario: "address-change", skip: true, then: function () { pickAddress(P.clone(D.addresses.work)); } },
+    "scr-05/load-error": { scenario: "validate-fail", skip: true, then: function () { showLoadError(); } },
+    "scr-05/item-removed-undo": { scenario: "remove-item", skip: true, then: function () { removeLine(0); } },
+    "scr-05/reorder-entry": { scenario: "reorder", skip: true },
+    "scr-05/placing": { scenario: "order-slow", skip: true, then: function () { place(); } },
+    "scr-05/error-store-closed": { scenario: "order-store-closed", skip: true, then: function () { place(true); } },
+    "scr-05/error-wallet": { scenario: "order-wallet-fail", skip: true, then: function () { place(true); } },
+    "scr-05/error-order-limit": { scenario: "order-limit", skip: true, then: function () { place(true); } },
+    "scr-05/error-refunded": { scenario: "order-refund", skip: true, then: function () { place(true); } },
+    "scr-05/error-offline": { scenario: "order-offline", skip: true, then: function () { place(true); } }
+  };
+  var SCENARIOS = ["happy", "slow-validate", "validate-fail", "no-address", "no-payment", "changed", "store-closed", "store-paused",
+    "all-out", "over-qty", "over-value", "small", "fees-full", "receiver", "cash-over", "cash-locked", "remove-item", "reorder",
+    "address-change", "quote-fail", "order-slow", "order-store-closed", "order-changed", "order-limit", "order-wallet-fail", "order-refund", "order-offline"];
+
+  /* ---------- Model ---------- */
+  /* Món theo id: tên, giá, ảnh từ thư viện data mẫu dùng chung; màu ô giữ chỗ từ data của bước */
+  function dishOf(id) {
+    var d = P.sd.dish(id) || {};
+    return { name: d.name || id, price: d.price || 0, color: (D.items[id] || {}).color || "var(--ds-color-surface-container-high)", image: P.sd.dishImg(id) };
+  }
+  function linesOf(cartName) {
+    return P.clone(D.carts[cartName]).map(function (l) {
+      var it = dishOf(l.item);
+      l.name = it.name; l.price = it.price; l.color = it.color; l.image = it.image;
+      return l;
+    });
+  }
+  function freshModel(name) {
+    var s = P.scenario(name);
+    var acc = P.clone(D.accounts[s.account]);
+    return {
+      scenario: s.name, s: s, lines: linesOf(s.cart), store: P.clone(D.stores[s.store]),
+      quoteBase: P.clone(D.quotes[s.quote]), address: s.address ? P.clone(D.addresses[s.address]) : null,
+      payment: s.payment, account: acc, wallet: P.clone(D.wallets[s.wallet]),
+      receiver: { name: acc.name, phone: acc.phone }, note: "", cutlery: L.CUTLERY_DEFAULT,
+      key: newKey(), attempts: 0, orderResult: s.order, orderUsed: false, validate: s.validate, requote: s.requote || "ok", errorFrom: null,
+      changedBanner: false, fromOrder: false, reorderToast: s.entry === "reorder",
+      view: "scr-05/checking", overlay: null, feeKey: null, rcv: null, removed: null, toast: null, offline: false
+    };
+  }
+  function quote() {
+    var b = m.quoteBase;
+    var a = m.address;
+    return L.quote({ km: a ? a.km : b.km, peak: b.peak, sponsor: b.sponsor, eta: a ? a.eta : b.eta });
+  }
+  function totals() { return L.totals(m.lines, quote()); }
+  function noItems() { return !L.orderableLines(m.lines).length; }
+  function storeClosed() { return m.store.status === "DONG_CUA" || m.store.status === "TAM_NGUNG"; }
+
+  /* Trạng thái nội dung theo thứ tự S4.2: KHONG_DAT_DUOC trước THIEU_THONG_TIN */
+  function contentState() {
+    var t = totals();
+    if (storeClosed()) return "scr-05/blocked-store-closed";
+    if (noItems()) return "scr-05/blocked-empty";
+    if (L.overLimit(t)) return "scr-05/blocked-over-limit";
+    if (!m.address) return "scr-05/missing-address";
+    if (!m.payment) return "scr-05/missing-payment";
+    if (m.changedBanner) return "scr-05/items-changed";
+    if (m.reorderToast) return "scr-05/reorder-entry";
+    if (t.smallOrderFee) return "scr-05/small-order";
+    if (t.surcharge || t.sponsor) return "scr-05/fees-full";
+    return "scr-05/ready";
+  }
+  function buttonStatus() {
+    var v = m.view;
+    if (v === "scr-05/checking" || v === "scr-05/requoting" || v === "scr-05/load-error") return "DANG_KIEM_TRA";
+    if (v === "scr-05/placing" || v === "scr-05/error-offline") return "DANG_DAT";
+    if (v.indexOf("scr-05/blocked-") === 0) return "KHONG_DAT_DUOC";
+    if (v === "scr-05/missing-address" || v === "scr-05/missing-payment") return "THIEU_THONG_TIN";
+    return "SAN_SANG";
+  }
+  function cashBlock() {
+    if (m.account.cashLockedUntil) return "locked";
+    if (!L.cashAllowed(totals().total, m.account)) return "over";
+    return null;
+  }
+  /* Tính lại sau mỗi thay đổi: tiền mặt hết khả dụng thì bỏ chọn (giả định OQ-8) */
+  function evaluate() {
+    if (m.payment === "cash" && cashBlock()) { m.payment = null; P.log("Tiền mặt không còn khả dụng → bỏ chọn"); }
+    m.view = contentState();
+  }
+
+  /* ---------- Vẽ ---------- */
+  function skel(w, h) { return '<div class="ds-skeleton ds-skeleton--line" style="width:' + w + ";height:" + (h || 14) + 'px"></div>'; }
+  function topBar() {
+    return '<div class="ds-top-app-bar" data-ds="top-app-bar"><button class="ds-icon-button" data-act="back" data-src="SCR-05" aria-label="Quay lại">' + P.icon("back") + "</button>" +
+      '<div class="ds-top-app-bar__title" data-src="SCR-05 UC-03 UC-04">Giỏ hàng &amp; xác nhận đơn</div></div>';
+  }
+  function bannerHtml() {
+    var h = "";
+    var t = totals();
+    if (m.changedBanner && noItems()) {
+      /* Không còn món đặt được: MSG-07 có "Tổng mới" nên không hiện; nhãn Hết món trên dòng vẫn báo (Open Questions: Giỏ rỗng trên SCR-05) */
+    } else if (m.changedBanner && m.fromOrder) {
+      h += '<div class="ds-banner ds-banner--warning" data-ds="banner" data-src="MSG-07 BR-11 UC-04#A2 PRD:UC7/AC02" data-msg="MSG-07">' + P.icon("warning", "ds-banner__icon") + '<span class="ds-banner__body"><span class="ds-banner__text">' + esc(P.msg("MSG-07", { "tổng": num(t.total) }).text) + "</span></span></div>";
+    } else if (m.changedBanner) {
+      h += '<div class="ds-banner ds-banner--warning" data-ds="banner" data-src="MSG-07 BR-11 UC-03#E1 PRD:US4.1/AC03" data-msg="MSG-07">' + P.icon("warning", "ds-banner__icon") + '<span class="ds-banner__body"><span class="ds-banner__text">' + esc(P.msg("MSG-07", { "tổng": num(t.total) }).text) + "</span></span></div>";
+    }
+    if (m.store.status === "DONG_CUA") {
+      h += '<div class="ds-banner ds-banner--error" data-src="BR-11 BR-04" data-ds="banner">' + P.icon("store", "ds-banner__icon") + '<span class="ds-banner__body"><span class="ds-banner__text" data-src="none" data-note="Câu tạm: SRS mục 9 không có câu cho banner quán đóng trên SCR-05. Giả định, xem Open Questions của spec (OQ-2)">Quán đóng cửa tới ' + esc(m.store.opensAt) + ". Giỏ hàng vẫn được giữ</span></span></div>";
+    } else if (m.store.status === "TAM_NGUNG") {
+      h += '<div class="ds-banner ds-banner--error" data-src="BR-11 BR-04" data-ds="banner">' + P.icon("store", "ds-banner__icon") + '<span class="ds-banner__body"><span class="ds-banner__text" data-src="none" data-note="Câu tạm: SRS mục 9 không có câu cho banner quán tạm ngưng trên SCR-05. Giả định, xem Open Questions của spec (OQ-2)">Quán đang tạm ngưng nhận đơn. Giỏ hàng vẫn được giữ</span></span></div>';
+    }
+    return h;
+  }
+  function addressCard() {
+    var a = m.address;
+    var inner = a
+      ? '<div class="ds-list-item__headline">' + esc(a.name) + " · " + esc(a.street) + '</div><div class="ds-list-item__supporting">' + esc([a.detail, a.ward].filter(Boolean).join(", ")) + "</div>" +
+        (a.driverNote ? '<div class="ds-list-item__supporting">' + P.icon("note", "sm") + " " + esc(a.driverNote) + "</div>" : "")
+      : '<div class="ds-list-item__headline">—</div>';
+    return '<div class="ds-card ds-card--outlined" style="margin:8px 16px 0" data-ds="card">' +
+      '<button class="ds-list-item' + (a ? "" : " is-error") + '" data-act="address" data-src="SCR-05#1 BR-12 UC-03#B4 PRD:US5.1/AC01" data-ds="list-item">' +
+      P.icon("place", "ds-list-item__icon") + '<span class="ds-list-item__content"><div class="ds-list-item__overline">Giao đến</div>' + inner + "</span>" +
+      '<span class="ds-list-item__trailing">' + P.icon("chevron") + "</span></button></div>";
+  }
+  function receiverRow() {
+    return '<button class="ds-list-item" data-act="receiver" data-src="SCR-05#2 BR-17 UC-03#A2 PRD:US5.2/AC01" data-ds="list-item">' +
+      P.icon("person", "ds-list-item__icon") + '<span class="ds-list-item__content"><div class="ds-list-item__overline">Người nhận</div>' +
+      '<div class="ds-list-item__headline">' + esc(m.receiver.name) + " · " + esc(m.receiver.phone) + "</div></span>" +
+      '<span class="ds-list-item__trailing">' + P.icon("chevron") + "</span></button>";
+  }
+  function etaRow(loading) {
+    var q = quote();
+    var body = loading ? skel("60%") : '<div class="ds-list-item__headline">Giao lúc ' + esc(L.etaRange(D.clock, q.eta)) + "</div>";
+    if (loading) {
+      return '<div class="ds-list-item" data-src="UC-03#B5 BR-20" data-note="Giả định: skeleton giờ giao và bảng phí trong lúc tính lại phí, xem Open Questions của spec (OQ-11)" data-ds="list-item">' +
+        P.icon("schedule", "ds-list-item__icon") + '<span class="ds-list-item__content"><div class="ds-list-item__overline">Thời gian dự kiến</div>' + body + "</span></div>";
+    }
+    return '<div class="ds-list-item" data-src="SCR-05#3 BR-20 BR-03" data-ds="list-item">' +
+      P.icon("schedule", "ds-list-item__icon") + '<span class="ds-list-item__content"><div class="ds-list-item__overline">Thời gian dự kiến</div>' + body + "</span></div>";
+  }
+  function lineHtml(l, i) {
+    var labels = "";
+    if (l.out) labels += '<span class="label-tag ds-tag ds-tag--sm ds-tag--error" data-src="BR-11 PRD:US4.1/AC03">' + esc(P.quoted("BR-11", 0)) + "</span>";
+    if (l.newPrice != null && !l.out) labels += '<span class="label-tag ds-tag ds-tag--sm ds-tag--warning" data-src="BR-11">' + esc(P.quoted("BR-11", 1)) + "</span>";
+    var meta = (l.options || []).map(function (o) { return o.name + " (+" + num(o.price) + ")"; }).join(", ");
+    var price = (l.newPrice != null && !l.out ? "<s>" + money(L.oldUnitPrice(l) * l.qty) + "</s>" : "") + money(L.lineTotal(l));
+    var info = '<div class="name">' + esc(l.name) + "</div>" + (meta ? '<div class="meta">' + esc(meta) + "</div>" : "") +
+      (l.note ? '<div class="meta">Ghi chú: ' + esc(l.note) + "</div>" : "") + "<div>" + labels + '</div><div class="price">' + price + "</div>";
+    var infoEl = l.out
+      ? '<div class="info">' + info + "</div>"
+      : '<div class="info" data-act="edit-line" data-i="' + i + '" data-src="SCR-05#5 UC-03#A5 PRD:US4.1/AC01" role="button" tabindex="0">' + info + "</div>";
+    var dis = l.out ? " disabled" : "";
+    var plusDis = L.canIncrease(l) ? "" : " disabled";
+    return '<div class="cart-line' + (l.out ? " out" : "") + '"><div class="avatar" style="background:' + l.color + '">' + esc(l.name.charAt(0)) + P.imgTag(l.image || P.sd.dishImg(l.item), l.name) + "</div>" + infoEl +
+      '<div class="ds-quantity-stepper" data-ds="quantity-stepper">' +
+      '<button class="ds-quantity-stepper__button" data-act="dec" data-i="' + i + '" data-src="SCR-05#5 UC-03#B3 PRD:US4.1/AC02" aria-label="Giảm"' + dis + ">" + P.icon("remove", "sm") + "</button>" +
+      '<span class="ds-quantity-stepper__value">' + l.qty + "</span>" +
+      '<button class="ds-quantity-stepper__button" data-act="inc" data-i="' + i + '" data-src="SCR-05#5 BR-10 UC-03#B3" aria-label="Tăng"' + dis + plusDis + ">" + P.icon("add", "sm") + "</button></div></div>";
+  }
+  function infoBtn(key, sourced) {
+    return sourced
+      ? '<button class="ds-icon-button ds-icon-button--small" data-act="fee-info" data-k="' + key + '" data-src="SCR-05#9 BR-21 UC-03#A3 PRD:US6.1/AC02" aria-label="Giải thích">' + P.icon("info", "sm") + "</button>"
+      : '<button class="ds-icon-button ds-icon-button--small" data-act="fee-info" data-k="' + key + '" data-src="SCR-05#9 UC-03#A3 PRD:US6.1/AC02" aria-label="Giải thích">' + P.icon("info", "sm") + "</button>";
+  }
+  function feeTable(loading, requoting) {
+    if (requoting) {
+      return '<div style="padding:8px 16px" data-src="S4.2:DANG_KIEM_TRA UC-03#B5" data-note="Giả định: nút ở DANG_KIEM_TRA và skeleton bảng phí trong lúc tính lại phí sau khi đổi địa chỉ; SRS 4.2 không có state này, xem Open Questions của spec (OQ-11)">' + skel("100%") + skel("100%") + skel("100%") + skel("70%") + "</div>";
+    }
+    if (loading) {
+      return '<div style="padding:8px 16px" data-src="S4.2:DANG_KIEM_TRA">' + skel("100%") + skel("100%") + skel("100%") + skel("70%") + "</div>";
+    }
+    var t = totals();
+    var h = '<div data-ds="list-item">';
+    h += '<div class="fee-row"><span class="f-name" data-src="SCR-05#9 BR-11 PRD:US6.1/AC01">Tạm tính' + infoBtn("subtotal", false) + '</span><span class="f-val">' + money(t.subtotal) + "</span></div>";
+    h += '<div class="fee-row"><span class="f-name" data-src="SCR-05#9 BR-13 BR-05" data-note="Giả định hiển thị: dòng Phí giao là phí theo khoảng cách; Phụ phí, Quán giảm phí giao là dòng riêng (OQ-4)">Phí giao' + infoBtn("delivery", true) + '</span><span class="f-val">' + money(t.distanceFee) + "</span></div>";
+    if (t.surcharge) h += '<div class="fee-row"><span class="f-name" data-src="SCR-05#9 BR-13">Phụ phí' + infoBtn("surcharge", true) + '</span><span class="f-val">' + money(t.surcharge) + "</span></div>";
+    h += '<div class="fee-row"><span class="f-name" data-src="SCR-05#9 BR-14">Phí dịch vụ' + infoBtn("service", true) + '</span><span class="f-val">' + money(t.serviceFee) + "</span></div>";
+    if (t.smallOrderFee && !noItems()) h += '<div class="fee-row"><span class="f-name" data-src="SCR-05#9 BR-14">Phí đơn nhỏ' + infoBtn("small", true) + '</span><span class="f-val">' + money(t.smallOrderFee) + "</span></div>";
+    if (t.sponsor) h += '<div class="fee-row neg"><span class="f-name" data-src="SCR-05#9 BR-13">Quán giảm phí giao' + infoBtn("sponsor", false) + '</span><span class="f-val">' + money(-t.sponsor) + "</span></div>";
+    h += "</div>";
+    return h;
+  }
+  function limitError() {
+    if (!L.overLimit(totals())) return "";
+    return '<div class="inline-error" data-src="MSG-09 BR-15 UC-03#E3" data-msg="MSG-09">' + P.icon("warning", "sm") + "<span>" + esc(P.msg("MSG-09").text) + "</span></div>";
+  }
+  function smallHint() {
+    var t = totals();
+    if (!t.smallOrderFee || noItems()) return "";
+    var text = P.quoted("BR-14", 0).replace("{40.000 − tạm tính}", num(t.smallOrderGap));
+    return '<div class="ds-card ds-card--filled" style="margin:8px 16px;padding:12px 16px;display:flex;align-items:center;gap:8px" data-ds="card">' +
+      '<span style="flex:1" data-src="SCR-05#10 BR-14 UC-03#A4 PRD:US6.1/AC03">' + esc(text) + "</span>" +
+      '<button class="ds-button ds-button--text" data-act="add-more" data-src="SCR-05#10 UC-03#A4" data-ds="button">Thêm món</button></div>';
+  }
+  function cashInline() {
+    var b = cashBlock();
+    if (b === "locked" && m.cashLockSeen) return '<div class="inline-error" data-src="MSG-35 BR-43 BR-16" data-note="Giả định: dùng MSG-35, không dùng nhánh 2 của MSG-10 (OQ-7)" data-msg="MSG-35">' + P.icon("warning", "sm") + "<span>" + esc(P.msg("MSG-35", { "ngày": m.account.cashLockedUntil }).text) + "</span></div>";
+    if (b === "over") return '<div class="inline-error" data-src="MSG-10 BR-16 UC-03#E4 PRD:US6.2/AC01" data-msg="MSG-10">' + P.icon("warning", "sm") + "<span>" + esc(P.msg("MSG-10").text) + "</span></div>";
+    return "";
+  }
+  function paymentRow() {
+    var label = m.payment === "cash" ? "Tiền mặt" : m.payment === "wallet" ? "Ví liên kết · " + money(m.wallet.balance) : "—";
+    return '<button class="ds-list-item' + (m.payment ? "" : " is-error") + '" data-act="payment" data-src="SCR-05#11 BR-16 UC-03#B6" data-ds="list-item">' +
+      P.icon("payment", "ds-list-item__icon") + '<span class="ds-list-item__content"><div class="ds-list-item__overline">Thanh toán</div><div class="ds-list-item__headline">' + esc(label) + "</div></span>" +
+      '<span class="ds-list-item__trailing">' + P.icon("chevron") + "</span></button>" + cashInline();
+  }
+  function retryBlock() {
+    return '<div style="padding:8px 16px"><button class="ds-button ds-button--tonal" data-act="retry" data-src="none" data-note="Câu tạm và hành vi giả định: thử lại khi CartValidate, DeliveryQuote lỗi sau 1 lần retry. Giả định, xem Open Questions của spec (OQ-11)" data-ds="button">Thử lại</button></div>';
+  }
+  function bottomBar() {
+    var st = buttonStatus();
+    var t = totals();
+    var loading = st === "DANG_KIEM_TRA";
+    var h = '<div class="ds-bottom-action-bar" data-ds="bottom-action-bar order-summary">';
+    h += '<div class="ds-order-summary__total"><span class="ds-order-summary__total-label" data-src="SCR-05#12 BR-15">Tổng</span>' +
+      (loading ? '<span style="width:120px">' + skel("100%", 22) + "</span>"
+        : noItems() ? '<span class="ds-order-summary__total-value" data-src="SCR-05#12 BR-15" data-note="Giả định: không còn món đặt được thì Tổng hiện —, ẩn phí đơn nhỏ và gợi ý (Open Questions: Giỏ rỗng trên SCR-05)">—</span>'
+        : '<span class="ds-order-summary__total-value" data-src="SCR-05#12 BR-15">' + money(t.total) + "</span>") + "</div>";
+    if (st === "SAN_SANG") {
+      h += '<button class="ds-button ds-button--filled ds-button--block" data-act="place" data-src="SCR-05#13 S4.2:SAN_SANG UC-03#B7 UC-04#B1 BR-19 PRD:UC7/AC01" data-ds="button">Đặt đơn · ' + money(t.total) + "</button>";
+    } else if (st === "THIEU_THONG_TIN") {
+      var lbl = !m.address ? "Chọn địa chỉ giao" : "Chọn thanh toán";
+      h += '<button class="ds-button ds-button--filled ds-button--block" data-act="fill-missing" data-src="SCR-05#13 S4.2:THIEU_THONG_TIN" data-ds="button">' + lbl + "</button>";
+    } else if (st === "KHONG_DAT_DUOC") {
+      if (m.view === "scr-05/blocked-over-limit") {
+        h += '<button class="ds-button ds-button--filled ds-button--block" disabled data-src="SCR-05#13 S4.2:KHONG_DAT_DUOC MSG-09" data-note="Giả định: lý do trên nút dùng câu MSG-09 (OQ-2)" data-msg="MSG-09" data-ds="button">' + esc(P.msg("MSG-09").text) + "</button>";
+      } else {
+        var reason = m.view === "scr-05/blocked-store-closed" ? (m.store.status === "TAM_NGUNG" ? "Quán đang tạm ngưng nhận đơn" : "Quán đang đóng cửa") : "Giỏ chưa có món đặt được";
+        h += '<button class="ds-button ds-button--filled ds-button--block" disabled data-src="SCR-05#13 S4.2:KHONG_DAT_DUOC" data-ds="button"><span data-src="none" data-note="Câu tạm cho lý do trên nút ở KHONG_DAT_DUOC. Giả định, xem Open Questions của spec (OQ-2)">' + reason + "</span></button>";
+      }
+    } else if (st === "DANG_DAT") {
+      if (m.view === "scr-05/error-offline") {
+        h += '<button class="ds-button ds-button--filled ds-button--block" disabled data-src="SCR-05#13 S4.2:DANG_DAT UC-04#E5 BR-19" data-note="Giả định: giữ loading, tự gửi lại cùng key khi có mạng (OQ-10)" data-ds="button" aria-label="Đang đặt đơn"><span class="spinner"></span></button>';
+      } else {
+        h += '<button class="ds-button ds-button--filled ds-button--block" disabled data-src="SCR-05#13 S4.2:DANG_DAT UC-04#B2 UC-04#B3 UC-04#A1 BR-19 PRD:UC7/AC01" data-ds="button" aria-label="Đang đặt đơn"><span class="spinner"></span></button>';
+      }
+    } else {
+      h += '<button class="ds-button ds-button--filled ds-button--block" disabled data-src="SCR-05#13 S4.2:DANG_KIEM_TRA" data-ds="button">Đặt đơn</button>';
+    }
+    h += "</div>";
+    return h;
+  }
+
+  /* ---------- Overlay: sheet, dialog, snackbar ---------- */
+  var FEE_NAMES = { subtotal: "Tạm tính", delivery: "Phí giao", surcharge: "Phụ phí", service: "Phí dịch vụ", small: "Phí đơn nhỏ", sponsor: "Quán giảm phí giao" };
+  function feeSentence(key) {
+    var all = P.ruleText("BR-21");
+    var re = new RegExp(FEE_NAMES[key] + ' – "([^"]+)"');
+    var mm = all.match(re);
+    return mm ? mm[1] : "";
+  }
+  function feeSheet() {
+    var k = m.feeKey;
+    var body;
+    if (k === "subtotal") {
+      body = '<div class="ds-bottom-sheet__content" data-src="none" data-note="Câu tạm: BR-21 không có câu giải thích cho Tạm tính. Giả định, xem Open Questions của spec (OQ-3)">Tổng giá các món còn bán trong giỏ.</div>';
+    } else if (k === "sponsor") {
+      body = '<div class="ds-bottom-sheet__content" data-src="none" data-note="Câu tạm: BR-21 không có câu giải thích cho Quán giảm phí giao. Giả định, xem Open Questions của spec (OQ-3)">Quán trả giúp bạn một phần phí giao.</div>';
+    } else {
+      var text = feeSentence(k).replace("{km}", String(quote().km).replace(".", ","));
+      body = '<div class="ds-bottom-sheet__content" data-src="BR-21 UC-03#A3">' + esc(text) + "</div>";
+    }
+    return '<div class="ds-bottom-sheet__scrim" data-act="close-overlay" data-src="UC-03#A3" role="button" aria-label="Đóng"></div>' +
+      '<div class="ds-bottom-sheet" data-ds="bottom-sheet"><button class="ds-bottom-sheet__handle" data-act="close-overlay" data-src="UC-03#A3" aria-label="Đóng"></button>' +
+      '<div class="ds-bottom-sheet__headline" data-src="SCR-05#9">' + esc(FEE_NAMES[k]) + "</div>" + body + "</div>";
+  }
+  function receiverSheet() {
+    var r = m.rcv;
+    var err = m.overlay === "scr-05/receiver-invalid";
+    return '<div class="ds-bottom-sheet__scrim" data-act="close-overlay" data-src="UC-03#A2" role="button" aria-label="Đóng"></div>' +
+      '<div class="ds-bottom-sheet" data-ds="bottom-sheet"><button class="ds-bottom-sheet__handle" data-act="close-overlay" data-src="UC-03#A2" aria-label="Đóng"></button>' +
+      '<div class="ds-bottom-sheet__headline" data-src="SCR-05#2">Người nhận</div>' +
+      '<div class="ds-text-field" data-ds="text-field"><input id="rcv-name" data-src="BR-17 UC-03#A2" value="' + esc(r.name) + '"><label>Tên</label></div>' +
+      '<div class="ds-text-field' + (err ? " is-error" : "") + '" data-ds="text-field"><input id="rcv-phone" inputmode="tel" data-src="BR-17 UC-03#A2" value="' + esc(r.phone) + '"><label>Số điện thoại</label>' +
+      (err ? '<div class="ds-text-field__supporting"><span data-src="none" data-note="Câu tạm: SRS mục 9 không có câu lỗi số điện thoại. Giả định: 10 chữ số, bắt đầu bằng 0 (OQ-6)">Số điện thoại cần đủ 10 số, bắt đầu bằng 0</span></div>' : "") + "</div>" +
+      '<div style="padding:16px 16px 0"><button class="ds-button ds-button--filled ds-button--block" data-act="save-receiver" data-src="none" data-note="Câu tạm cho nút lưu của sheet người nhận. Giả định, xem Open Questions của spec" data-ds="button">Lưu</button></div></div>';
+  }
+  function paymentSheet() {
+    var b = cashBlock();
+    var h = '<div class="ds-bottom-sheet__scrim" data-act="close-overlay" data-src="UC-03#B6" role="button" aria-label="Đóng"></div>' +
+      '<div class="ds-bottom-sheet" data-ds="bottom-sheet"><button class="ds-bottom-sheet__handle" data-act="close-overlay" data-src="UC-03#B6" aria-label="Đóng"></button>' +
+      '<div class="ds-bottom-sheet__headline" data-src="SCR-05#11">Thanh toán</div>';
+    if (!b) {
+      h += '<button class="ds-list-item" data-act="pay-cash" data-src="BR-16 UC-03#B6" data-ds="list-item radio-button"><span class="ds-list-item__control"><span class="ds-radio-button' + (m.payment === "cash" ? " is-selected" : "") + '"></span></span>' +
+        P.icon("cash", "ds-list-item__icon") + '<span class="ds-list-item__content"><div class="ds-list-item__headline">Tiền mặt</div></span></button>';
+    } else if (b === "locked") {
+      h += '<div class="inline-error" data-src="MSG-35 BR-43 BR-16" data-note="Giả định: dùng MSG-35, không dùng nhánh 2 của MSG-10 (OQ-7)" data-msg="MSG-35">' + P.icon("warning", "sm") + "<span>" + esc(P.msg("MSG-35", { "ngày": m.account.cashLockedUntil }).text) + "</span></div>";
+    } else {
+      h += '<div class="inline-error" data-src="MSG-10 BR-16 UC-03#E4 PRD:US6.2/AC01" data-msg="MSG-10">' + P.icon("warning", "sm") + "<span>" + esc(P.msg("MSG-10").text) + "</span></div>";
+    }
+    h += '<button class="ds-list-item" data-act="pay-wallet" data-src="BR-16 SCR-05#11 UC-03#B6 PRD:US6.2/AC01" data-ds="list-item radio-button"><span class="ds-list-item__control"><span class="ds-radio-button' + (m.payment === "wallet" ? " is-selected" : "") + '"></span></span>' +
+      P.icon("wallet", "ds-list-item__icon") + '<span class="ds-list-item__content"><div class="ds-list-item__headline">Ví liên kết</div><div class="ds-list-item__supporting">' + money(m.wallet.balance) + "</div></span></button></div>";
+    return h;
+  }
+  function dialog(srcAttr, text, actions) {
+    return '<div class="ds-dialog__scrim"></div><div class="ds-dialog" role="dialog" data-ds="dialog">' + srcAttr.replace("{T}", esc(text)) + '<div class="ds-dialog__actions">' + actions + "</div></div>";
+  }
+  function dialogHtml() {
+    var t = totals();
+    var closeBtn = '<button class="ds-button ds-button--text" data-act="close-dialog" data-src="none" data-note="Câu tạm cho nút đóng popup lỗi đặt đơn. Giả định, xem Open Questions của spec (OQ-13)" data-ds="button">Đóng</button>';
+    switch (m.overlay) {
+      case "scr-05/error-store-closed":
+        return dialog('<div class="ds-dialog__content" data-src="MSG-11 UC-04#E1 BR-19 PRD:UC7/AC02" data-msg="MSG-11">{T}</div>', P.msg("MSG-11", { "Quán": m.store.name }).text, closeBtn);
+      case "scr-05/error-order-limit":
+        return dialog('<div class="ds-dialog__content" data-src="MSG-13 UC-04#E3 BR-19" data-msg="MSG-13">{T}</div>', P.msg("MSG-13").text, closeBtn);
+      case "scr-05/error-refunded":
+        return dialog('<div class="ds-dialog__content" data-src="MSG-15 BR-22 UC-04#E4" data-msg="MSG-15">{T}</div>', P.msg("MSG-15", { "tổng": num(m.chargedTotal || t.total) }).text, closeBtn);
+      case "scr-05/error-wallet":
+        var mw = P.msg("MSG-12");
+        return dialog('<div class="ds-dialog__content" data-src="MSG-12 BR-22 UC-04#E2 PRD:US6.2/AC02" data-msg="MSG-12">{T}</div>', mw.text,
+          '<button class="ds-button ds-button--text" data-act="wallet-topup" data-src="MSG-12" data-msg="MSG-12" data-ds="button">' + esc(mw.buttons[0] || "") + "</button>" +
+          '<button class="ds-button ds-button--text" data-act="use-cash" data-src="MSG-12 BR-16" data-msg="MSG-12" data-note="Giả định: tiền mặt không khả dụng thì mở cash-over-limit hoặc cash-locked (OQ-9)" data-ds="button">' + esc(mw.buttons[1] || "") + "</button>");
+    }
+    return "";
+  }
+  function toastHtml() {
+    if (m.overlay === "scr-05/item-removed-undo" && m.removed) {
+      return '<div class="ds-snackbar" data-ds="snackbar"><span class="ds-snackbar__text" data-src="none" data-note="Câu tạm: SRS mục 9 không có câu cho xoá món, PRD US4.1 AC02 chỉ ghi có Hoàn tác (OQ-12)">Đã xoá ' + esc(m.removed.line.name) + '</span><button class="ds-button ds-button--text ds-snackbar__action" data-act="undo" data-src="PRD:US4.1/AC02">Hoàn tác</button></div>';
+    }
+    if (!m.toast) return "";
+    if (m.toast === "qty-cap") return '<div class="ds-snackbar" data-ds="snackbar"><span class="ds-snackbar__text" data-src="none" data-note="Câu tạm: BR-10 giới hạn 1–20 nhưng SRS mục 9 không có câu báo khi gộp dòng vượt 20; xem Open Questions của spec">Mỗi món tối đa 20 phần, giỏ đã giữ ở 20</span></div>';
+    if (m.toast === "MSG-16") {
+      if (m.view === "scr-05/error-offline") return '<div class="ds-snackbar" data-ds="snackbar"><span class="ds-snackbar__text" data-src="MSG-16 UC-04#E5" data-msg="MSG-16">' + esc(P.msg("MSG-16").text) + "</span></div>";
+      return '<div class="ds-snackbar" data-ds="snackbar"><span class="ds-snackbar__text" data-src="MSG-16" data-msg="MSG-16" data-note="Giả định: toast MSG-16 khi CartValidate, DeliveryQuote lỗi sau 1 lần retry (OQ-11)">' + esc(P.msg("MSG-16").text) + "</span></div>";
+    }
+    if (m.toast === "MSG-05") {
+      var dropped = m.droppedName || dishOf(D.reorderDropped).name;
+      return '<div class="ds-snackbar" data-ds="snackbar"><span class="ds-snackbar__text" data-src="MSG-05 BR-44" data-msg="MSG-05">' + esc(P.msg("MSG-05", { "Tên món": dropped }, { branch: "Đặt lại" }).text) + "</span></div>";
+    }
+    return "";
+  }
+
+  function render() {
+    var st = m.view;
+    var quoteErr = st === "scr-05/load-error" && m.errorFrom === "quote";
+    var checking = st === "scr-05/checking" || (st === "scr-05/load-error" && !quoteErr);
+    var requoting = st === "scr-05/requoting" || quoteErr;
+    var h = P.statusBar() + topBar() + '<div class="screen-body" id="body">';
+    h += bannerHtml();
+    h += addressCard();
+    h += receiverRow();
+    h += etaRow(requoting);
+    h += '<div class="divider"></div>';
+    h += '<button class="ds-list-item" data-act="store" data-src="SCR-05#4" data-ds="list-item">' + P.icon("store", "ds-list-item__icon") + '<span class="ds-list-item__content"><div class="ds-list-item__headline" style="font-weight:500">' + esc(m.store.name) + '</div></span><span class="ds-list-item__trailing">' + P.icon("chevron") + "</span></button>";
+    if (checking) {
+      h += '<div style="padding:8px 16px" data-src="S4.2:DANG_KIEM_TRA BR-11 UC-03#B1 UC-03#B2">' + [1, 2].map(function () { return '<div style="display:flex;gap:12px;margin:10px 0"><div class="ds-skeleton" style="width:56px;height:56px;border-radius:var(--ds-radius-sm)"></div><div style="flex:1">' + skel("70%") + skel("40%") + skel("30%") + "</div></div>"; }).join("") + "</div>";
+    } else {
+      m.lines.forEach(function (l, i) { h += lineHtml(l, i); });
+      if (!m.lines.length) h += '<div class="ds-list-item"><span class="ds-list-item__supporting" data-src="none" data-note="Giả định: giỏ không còn dòng nào sau khi xoá; không dựng empty state riêng (Open Questions: Giỏ rỗng trên SCR-05)">Giỏ chưa có món</span></div>';
+    }
+    h += '<div style="padding:0 8px"><button class="ds-button ds-button--text" data-act="add-more" data-src="SCR-05#6" data-ds="button">' + P.icon("add", "sm") + " Thêm món</button></div>";
+    h += '<div class="ds-text-field" data-ds="text-field"><textarea id="store-note" rows="2" maxlength="200" data-src="SCR-05#7 BR-18 PRD:US4.2/AC01">' + esc(m.note) + '</textarea><label>Ghi chú cho quán</label><div class="ds-text-field__supporting"><span></span><span id="note-count">' + m.note.length + "/200</span></div></div>";
+    h += '<div class="ds-list-item" data-ds="list-item switch">' + P.icon("cutlery", "ds-list-item__icon") + '<span class="ds-list-item__content"><div class="ds-list-item__headline">Dụng cụ ăn uống</div></span>' +
+      '<span class="ds-list-item__trailing"><button class="ds-switch" role="switch" aria-checked="' + m.cutlery + '" aria-label="Dụng cụ ăn uống" data-act="cutlery" data-src="SCR-05#8 BR-18 PRD:US4.2/AC02"><span class="ds-switch__handle"></span></button></span></div>';
+    h += '<div class="divider" style="margin-top:8px"></div>';
+    h += feeTable(checking, requoting);
+    if (st === "scr-05/load-error") h += retryBlock();
+    if (!checking && !requoting) { h += limitError(); h += smallHint(); }
+    h += '<div class="divider"></div>';
+    h += paymentRow();
+    h += '<div style="height:24px"></div></div>';
+    h += bottomBar();
+    h += '<div class="layer" id="overlay">';
+    if (m.overlay === "scr-05/fee-info-sheet") h += feeSheet();
+    if (m.overlay === "scr-05/receiver-sheet" || m.overlay === "scr-05/receiver-invalid") h += receiverSheet();
+    if (m.overlay === "scr-05/payment-sheet" || m.overlay === "scr-05/cash-over-limit" || m.overlay === "scr-05/cash-locked") h += paymentSheet();
+    h += dialogHtml();
+    h += toastHtml();
+    h += "</div>";
+    var body = document.getElementById("body");
+    var scroll = body ? body.scrollTop : 0;
+    document.getElementById("app").innerHTML = h;
+    document.getElementById("body").scrollTop = scroll;
+    P.setState(m.overlay || m.view);
+    save();
+    updateTools();
+    P.rendered();
+  }
+  function save() {
+    var copy = {};
+    Object.keys(m).forEach(function (k) { if (k !== "toast") copy[k] = m[k]; });
+    var patch = { model: copy, scenario: m.scenario };
+    if (m.shared) { var c = P.session().cart; if (c) { c.lines = m.lines; patch.cart = c.lines.length ? c : null; } }
+    P.session(patch);
+  }
+  /* Giỏ do màn quán, tuỳ chọn món ghi vào phiên chung: dòng món, quán, khoảng cách, giờ giao của quán đó */
+  function applyShared(c) {
+    m.lines = P.clone(c.lines);
+    m.store = { name: c.storeName, status: c.status, opensAt: c.opensAt, minutesToClose: c.minutesToClose };
+    if (m.address) { m.address.km = c.km; m.address.eta = c.eta; }
+    m.quoteBase.km = c.km; m.quoteBase.eta = c.eta; m.quoteBase.peak = false;
+    m.quoteBase.sponsor = c.free ? 1e9 : 0;
+    m.shared = true; m.storeKey = c.store;
+    if (c.dropped) { m.droppedName = c.dropped; m.reorderToast = true; }
+  }
+  function toStore() {
+    stopTimers();
+    if (m.shared) { save(); P.goForward("scr-03-store.html#store=" + m.storeKey); return; }
+    P.session({ model: m }); P.goForward("scr-03-store.html");
+  }
+
+  /* ---------- Hành vi ---------- */
+  function startCheck() {
+    stopTimers();
+    m.view = "scr-05/checking"; m.overlay = null;
+    render();
+    var delay = m.validate === "slow" ? 3000 : 700;
+    P.log("CartValidate…");
+    later(function () {
+      if (m.validate === "fail") {
+        P.log("CartValidate lỗi, retry 1 lần…");
+        later(function () { P.log("CartValidate lỗi sau retry"); showLoadError(); }, 700);
+        return;
+      }
+      if (m.lines.some(function (l) { return l.out || l.newPrice != null; })) m.changedBanner = true;
+      evaluate(); render();
+      if (m.reorderToast) { m.toast = "MSG-05"; render(); later(function () { m.toast = null; m.reorderToast = false; evaluate(); render(); }, 4000); }
+    }, delay);
+  }
+  function showLoadError(from) {
+    stopTimers();
+    m.errorFrom = from || "validate";
+    m.view = "scr-05/load-error"; m.overlay = null; m.toast = "MSG-16";
+    render();
+    later(function () { m.toast = null; render(); }, 4000);
+  }
+  function skipCheck() {
+    if (m.lines.some(function (l) { return l.out || l.newPrice != null; })) m.changedBanner = true;
+    evaluate();
+    if (m.reorderToast) { m.toast = "MSG-05"; later(function () { m.toast = null; m.reorderToast = false; evaluate(); render(); }, 4000); }
+  }
+  function changeQty(i, d) {
+    var l = m.lines[i];
+    if (!l || l.out) return;
+    if (d < 0 && l.qty === 1) { removeLine(i); return; }
+    l.qty = L.clampQty(l.qty + d);
+    m.reorderToast = false; m.toast = null; m.changedBanner = false; m.fromOrder = false;
+    evaluate(); render();
+  }
+  function removeLine(i) {
+    stopTimers();
+    var l = m.lines.splice(i, 1)[0];
+    m.removed = { line: l, index: i, banner: m.changedBanner, fromOrder: m.fromOrder };
+    m.changedBanner = false; m.fromOrder = false;
+    evaluate();
+    m.overlay = "scr-05/item-removed-undo";
+    render();
+    later(function () {
+      m.removed = null; m.overlay = null;
+      evaluate(); render();
+    }, 5000);
+  }
+  function undo() {
+    stopTimers();
+    if (m.removed) { m.lines.splice(m.removed.index, 0, m.removed.line); m.changedBanner = m.removed.banner; m.fromOrder = m.removed.fromOrder; }
+    m.removed = null; m.overlay = null;
+    evaluate(); render();
+  }
+  function openFee(key) { m.feeKey = key; m.overlay = "scr-05/fee-info-sheet"; render(); }
+  function openReceiver() { m.rcv = { name: m.receiver.name, phone: m.receiver.phone }; m.overlay = "scr-05/receiver-sheet"; render(); }
+  function saveReceiver() {
+    if (L.validPhone(m.rcv.phone)) {
+      m.receiver = { name: m.rcv.name, phone: m.rcv.phone.replace(/\s+/g, "") };
+      m.overlay = null; P.log("Người nhận: " + m.receiver.name + " · " + m.receiver.phone);
+    } else {
+      m.overlay = "scr-05/receiver-invalid";
+    }
+    render();
+  }
+  function openPayment() {
+    var b = cashBlock();
+    if (b === "locked") m.cashLockSeen = true; // BR-43: MSG-35 hiện khi chọn thanh toán, sau đó giữ ở SCR-05#11
+    m.overlay = b === "locked" ? "scr-05/cash-locked" : b === "over" ? "scr-05/cash-over-limit" : "scr-05/payment-sheet";
+    render();
+  }
+  function choosePayment(p) { m.payment = p; m.overlay = null; evaluate(); render(); }
+  function goAddress() {
+    stopTimers();
+    P.session({ model: m, returnState: m.view });
+    P.go("scr-06-delivery-address.html#state=scr-06/saved-list");
+  }
+  function pickAddress(addr) {
+    stopTimers();
+    m.address = addr;
+    m.view = "scr-05/requoting"; m.overlay = null;
+    render();
+    P.log("DeliveryQuote cho " + addr.name + " (" + addr.km + " km)…");
+    if (m.requote === "fail") {
+      later(function () { P.log("DeliveryQuote lỗi, retry 1 lần…"); }, 900);
+      later(function () { P.log("DeliveryQuote lỗi sau retry"); showLoadError("quote"); }, 1800);
+      return;
+    }
+    later(function () { evaluate(); render(); P.log("Quote mới: phí giao " + money(quote().distanceFee) + ", giao lúc " + L.etaRange(D.clock, quote().eta)); }, 900);
+  }
+
+  /* Đặt đơn: chỉ gửi ở SAN_SANG; máy chủ giả lập kiểm theo thứ tự BR-19, dừng ở lỗi đầu tiên */
+  function place(fast) {
+    if (buttonStatus() !== "SAN_SANG") return;
+    stopTimers();
+    m.overlay = null; m.toast = null; m.view = "scr-05/placing"; m.attempts++;
+    P.log("OrderCreate gửi lần " + m.attempts + " · idempotency key " + m.key);
+    render();
+    var slow = m.orderResult === "slow" && !m.orderUsed;
+    if (slow) later(function () { P.log("Mạng chậm: gửi lại cùng key " + m.key); }, 2000);
+    later(respond, fast ? 0 : slow ? 4500 : 1200);
+  }
+  function respond() {
+    var r = m.orderUsed ? "ok" : m.orderResult;
+    var t = totals();
+    if (r === "offline") {
+      m.view = "scr-05/error-offline"; m.toast = "MSG-16"; m.offline = true;
+      P.log("Mất mạng: giữ loading, chờ có mạng để gửi lại cùng key");
+      render(); return;
+    }
+    if (r === "store-closed") {
+      m.orderUsed = true; evaluate(); m.view = "scr-05/ready";
+      m.overlay = "scr-05/error-store-closed"; P.log("Từ chối: quán SAP_DONG còn " + m.store.minutesToClose + " phút (< 10 phút)");
+      render(); return;
+    }
+    if (r === "items-changed") {
+      m.orderUsed = true;
+      var changed = D.carts.changed;
+      m.lines.forEach(function (l) {
+        changed.forEach(function (c) { if (c.item === l.item) { if (c.out) l.out = true; if (c.newPrice != null) l.newPrice = c.newPrice; } });
+      });
+      m.changedBanner = true; m.fromOrder = true;
+      evaluate(); P.log("Từ chối: món hết, giá đổi; tổng mới " + money(totals().total));
+      render(); return;
+    }
+    if (r === "limit-3") {
+      m.orderUsed = true; evaluate(); m.overlay = "scr-05/error-order-limit"; P.log("Từ chối: đã có 3 đơn chưa kết thúc");
+      render(); return;
+    }
+    if (m.payment === "wallet") {
+      if (r === "wallet-fail" || m.wallet.balance < t.total) {
+        evaluate(); m.overlay = "scr-05/error-wallet"; P.log("Trừ ví lỗi / không đủ số dư (" + money(m.wallet.balance) + " < " + money(t.total) + "): không tạo đơn");
+        render(); return;
+      }
+      if (r === "fail-after-wallet") {
+        m.orderUsed = true; m.chargedTotal = t.total; evaluate(); m.overlay = "scr-05/error-refunded"; P.log("Đã trừ ví nhưng tạo đơn lỗi: hoàn ví " + money(t.total));
+        render(); return;
+      }
+    }
+    m.changedBanner = false; m.fromOrder = false;
+    P.log("Tạo đơn CHO_QUAN_XAC_NHAN (1 đơn cho key " + m.key + ")");
+    var store = m.store.name;
+    /* Đơn vừa đặt cho SCR-07: dòng món (id món, tên, tuỳ chọn, số lượng, giá), thanh toán, ghi chú, địa chỉ */
+    var lines = m.lines.filter(function (l) { return !l.out; }).map(function (l) {
+      return { item: l.item, name: l.name, price: l.newPrice != null ? l.newPrice : l.price, options: P.clone(l.options || []), qty: l.qty, note: l.note || "", color: l.color };
+    });
+    P.session({ model: null, cart: null, lastOrder: { store: store, total: t.total, lines: lines, payment: m.payment, note: m.note || "", address: m.address ? P.clone(m.address) : null } });
+    P.goForward("scr-07-order-tracking.html#store=" + encodeURIComponent(store));
+  }
+  function backOnline() {
+    if (m.view !== "scr-05/error-offline") return;
+    m.offline = false; m.orderUsed = true; m.toast = null;
+    P.log("Có mạng lại: gửi lại OrderCreate cùng key " + m.key);
+    m.view = "scr-05/ready"; evaluate();
+    place();
+  }
+  function closeDialog() {
+    var o = m.overlay;
+    m.overlay = null;
+    if (o === "scr-05/error-store-closed") { m.store.status = "DONG_CUA"; m.store.opensAt = m.store.opensAt || D.stores.closed.opensAt; }
+    evaluate(); render();
+  }
+  function useCash() {
+    m.overlay = null;
+    if (cashBlock()) { openPayment(); return; }
+    choosePayment("cash");
+  }
+
+  document.getElementById("app").addEventListener("click", function (ev) {
+    var el = ev.target.closest("[data-act]");
+    if (!el || el.disabled) return;
+    var act = el.getAttribute("data-act"), i = +el.getAttribute("data-i");
+    switch (act) {
+      case "back": stopTimers(); P.go(P.backTarget("scr-03-store.html")); break;
+      case "address": goAddress(); break;
+      case "receiver": openReceiver(); break;
+      case "store": case "add-more": toStore(); break;
+      case "edit-line": stopTimers(); save(); P.goForward("scr-04-item-options.html#edit=" + i); break;
+      case "inc": changeQty(i, 1); break;
+      case "dec": changeQty(i, -1); break;
+      case "undo": undo(); break;
+      case "cutlery": m.cutlery = !m.cutlery; render(); break;
+      case "fee-info": openFee(el.getAttribute("data-k")); break;
+      case "close-overlay": m.overlay = null; evaluate(); render(); break;
+      case "save-receiver": saveReceiver(); break;
+      case "payment": openPayment(); break;
+      case "pay-cash": choosePayment("cash"); break;
+      case "pay-wallet": choosePayment("wallet"); break;
+      case "fill-missing": if (!m.address) goAddress(); else openPayment(); break;
+      case "retry":
+        P.log("Thử lại (giả lập: lần này thành công)");
+        if (m.errorFrom === "quote") { m.requote = "ok"; pickAddress(m.address); }
+        else { m.validate = "ok"; startCheck(); }
+        break;
+      case "place": place(); break;
+      case "close-dialog": closeDialog(); break;
+      case "wallet-topup": P.session({ model: m }); P.goForward("wallet-topup.html"); break;
+      case "use-cash": useCash(); break;
+    }
+  });
+  document.getElementById("app").addEventListener("input", function (ev) {
+    var t = ev.target;
+    if (t.id === "store-note") { m.note = t.value.slice(0, L.STORE_NOTE_MAX); document.getElementById("note-count").textContent = m.note.length + "/200"; save(); }
+    if (t.id === "rcv-name") m.rcv.name = t.value;
+    if (t.id === "rcv-phone") m.rcv.phone = t.value;
+  });
+
+  /* ---------- Công cụ giả lập ---------- */
+  function updateTools() {
+    P.tools("sim", { title: "Giả lập", items: [
+      { note: "Idempotency key: " + m.key + " · đã gửi " + m.attempts + " lần" },
+      { id: "online", label: "Có mạng lại", tone: "warn", disabled: m.view !== "scr-05/error-offline", run: backOnline }
+    ] });
+  }
+  function enterState(id) {
+    var def = STATES[id];
+    if (!def) return;
+    stopTimers();
+    m = freshModel(def.scenario);
+    P.setScenario(m.scenario);
+    if (def.skip) skipCheck();
+    if (def.then) { render(); def.then(); }
+    else if (def.skip) render();
+    else startCheck();
+  }
+  function startScenario(name) {
+    stopTimers();
+    m = freshModel(name);
+    P.setScenario(m.scenario);
+    startCheck();
+  }
+  function onHash(p) {
+    if (p.state && STATES[p.state]) enterState(p.state);
+    else if (p.scenario) startScenario(p.scenario);
+  }
+
+  var params = P.params();
+  var sess = P.session();
+  P.currentScenario = params.scenario || sess.scenario || "happy";
+  P.init({
+    title: "SCR-05 Giỏ hàng & xác nhận đơn",
+    scenarios: SCENARIOS,
+    onHash: onHash
+  });
+
+  if (params.resume === "1") {
+    if (sess.model) m = sess.model;
+    else { m = freshModel(P.currentScenario); skipCheck(); }
+    m.toast = null; m.overlay = null;
+    P.setScenario(m.scenario);
+    if (params.addr === "1" && sess.pickedAddress) { var a = sess.pickedAddress; P.session({ pickedAddress: null }); pickAddress(a); }
+    else if (params.recheck === "1") startCheck();
+    else { evaluate(); render(); }
+  } else if (params.cart === "1" && sess.cart && sess.cart.lines && sess.cart.lines.length) {
+    /* Mở từ thanh giỏ SCR-01, SCR-03 hoặc Đặt lại: giỏ lấy từ phiên chung */
+    stopTimers();
+    m = freshModel(params.scenario || "happy");
+    applyShared(sess.cart);
+    P.setScenario(m.scenario);
+    startCheck();
+  } else if (params.state && STATES[params.state]) {
+    enterState(params.state);
+  } else {
+    startScenario(P.currentScenario);
+  }
+  /* Sửa dòng ở SCR-04 làm gộp vượt 20: giỏ giữ ở 20, báo snackbar câu tạm */
+  if ((m && m.qtyCap) || sess.qtyCap) {
+    if (m) m.qtyCap = false;
+    P.session({ qtyCap: null });
+    m.toast = "qty-cap"; render();
+    later(function () { if (m.toast === "qty-cap") { m.toast = null; render(); } }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

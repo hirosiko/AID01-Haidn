@@ -1,0 +1,39 @@
+/* Rating (custom) · design system 2food · spec: spec.md
+   5 sao, mỗi sao là một nút toggle dựa trên Icon button. Chỉ dùng token --ds-* khai trong ../tokens/tokens.css. */
+.ds-rating { display: inline-flex; align-items: center; gap: var(--ds-space-xs); }
+.ds-rating__star {
+  position: relative; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: var(--ds-size-touch-target); height: var(--ds-size-touch-target); padding: 0; margin: 0;
+  border: 0; border-radius: var(--ds-icon-button-radius); background: transparent; cursor: pointer;
+  color: var(--ds-color-outline-variant);
+}
+.ds-rating__star svg { width: var(--ds-rating-star-size); height: var(--ds-rating-star-size); fill: currentColor; }
+.ds-rating__star::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: var(--ds-color-on-surface); opacity: 0; pointer-events: none;
+  transition: opacity var(--ds-motion-duration-short-2) var(--ds-motion-easing-standard);
+}
+.ds-rating__star:hover::before, .ds-rating__star.is-hover::before { opacity: var(--ds-state-hover-opacity); }
+.ds-rating__star:focus-visible::before, .ds-rating__star.is-focus::before { opacity: var(--ds-state-focus-opacity); }
+.ds-rating__star:active::before, .ds-rating__star.is-pressed::before { opacity: var(--ds-state-pressed-opacity); }
+.ds-rating__star:focus-visible, .ds-rating__star.is-focus {
+  outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring-color); outline-offset: calc(var(--ds-focus-ring-offset) * -1);
+}
+.ds-rating__star[aria-checked="true"], .ds-rating__star.is-selected { color: var(--ds-color-rating); }
+.ds-rating__star:disabled, .ds-rating__star.is-disabled { cursor: default; opacity: var(--ds-state-disabled-content-opacity); }
+.ds-rating__star:disabled::before, .ds-rating__star.is-disabled::before { opacity: 0; }
+
+/* Cỡ nhỏ (trong dòng, thẻ đơn) */
+.ds-rating--sm .ds-rating__star { width: var(--ds-icon-button-size); height: var(--ds-icon-button-size); }
+.ds-rating--sm .ds-rating__star svg { width: var(--ds-rating-star-size-sm); height: var(--ds-rating-star-size-sm); }
+
+/* Chỉ xem: sao không bấm được, không state layer */
+.ds-rating--readonly { gap: var(--ds-space-2xs); }
+.ds-rating--readonly .ds-rating__star { width: auto; height: auto; cursor: default; pointer-events: none; }
+.ds-rating--readonly .ds-rating__star::before { content: none; }
+.ds-rating--readonly .ds-rating__star svg { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); }
+/* Chỉ xem, cỡ nhỏ: sao bằng cỡ chữ của số điểm */
+.ds-rating--readonly.ds-rating--sm .ds-rating__star { width: auto; height: auto; }
+.ds-rating--readonly.ds-rating--sm .ds-rating__star svg { width: var(--ds-type-label-large-size); height: var(--ds-type-label-large-size); }
+.ds-rating__value { margin-left: var(--ds-space-xs); font: var(--ds-type-label-large); letter-spacing: var(--ds-type-label-large-tracking); color: var(--ds-color-on-surface); }
